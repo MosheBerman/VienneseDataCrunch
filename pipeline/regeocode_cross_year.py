@@ -46,6 +46,9 @@ import math
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_points_min  # noqa: E402
 from collections import Counter, defaultdict
 
 YEARS = [('data', 1938), ('data39', 1939), ('data40', 1940), ('data41', 1941), ('data42', 1942)]
@@ -342,6 +345,8 @@ def main():
             pts = build_points(shards, with_ir)
             with open(pts_path, 'w', encoding='utf-8') as f:
                 f.write(dump(pts))
+            # Keep the small first-load pin files in step with points.geojson.
+            build_points_min.write_for_dir(ydir)
             meta_path = os.path.join(ydir, 'meta.json')
             with open(meta_path, encoding='utf-8') as f:
                 meta = json.load(f)

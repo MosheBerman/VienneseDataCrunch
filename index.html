@@ -25,6 +25,24 @@
 <meta name="twitter:title" content="Viennese Data Crunch — Lehmann's Wohnungsanzeiger 1938–1942">
 <meta name="twitter:description" content="Vienna's historical address books on a map. Search the 1938–1942 directories by name, address, or occupation, follow people across the years, and view the original scans.">
 <meta name="twitter:image" content="https://mosheberman.github.io/VienneseDataCrunch/og-image.png">
+<script>
+// ---- first-load pins: start the download before anything else ---------------
+// The opening year's pins (points.min.json, built from points.geojson by
+// pipeline/build_points_min.py) are the biggest thing a first visit needs.
+// Start the download here, so it runs while Mapbox GL JS, the map style and
+// the first tiles load, instead of after them. loadYearData() takes this
+// result for its first call. The year rule matches the share-link restore
+// and the YEARS manifest below (tests/first-load.test.js checks it).
+(function(){
+  var PTS = {'1938': 'data/points.min.json', '1939': 'data39/points.min.json', '1940': 'data40/points.min.json',
+             '1941': 'data41/points.min.json', '1942': 'data42/points.min.json'};
+  var m = location.hash.match(/^#(1938|1939|1940|1941|1942)\/([\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)/);
+  var url = PTS[m ? m[1] : '1938'];
+  try {
+    window._earlyPoints = {url: url, data: fetch(url).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })};
+  } catch (e) { window._earlyPoints = null; }
+})();
+</script>
 <script src="https://api.mapbox.com/mapbox-gl-js/v3.30.0/mapbox-gl.js"></script>
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.30.0/mapbox-gl.css" rel="stylesheet">
 <style>
@@ -1338,13 +1356,90 @@ const qLabel = m => {
   return t('qFuzzy');
 };
 
+// ---- pins: small file first, who-lives-where right after --------------------
+// The map opens from <dir>/points.min.json (coordinates, tier, counts) and
+// then loads <dir>/points.members.json (the record ids at each pin) in the
+// background; both are built from points.geojson by
+// pipeline/build_points_min.py and keep its feature order. Pins drawn from
+// the small file carry fi (their index) instead of m; pinMembersOf() and
+// featByRec answer once the member lists are in. If either small file is
+// missing or doesn't match, the year loads from points.geojson as before.
+let pinMembersReady = Promise.resolve();
+let pinMembersLoaded = true;
+const pointsMinUrl = geo => geo.replace(/points\.geojson$/, 'points.min.json');
+const pointsMembersUrl = geo => geo.replace(/points\.geojson$/, 'points.members.json');
+function featuresFromMin(p){
+  const n = p.n, sc = p.scale, ir = new Set(p.ir || []);
+  const feats = new Array(n);
+  for (let i = 0; i < n; i++){
+    const props = {q: p.q[i], qc: [p.qc[3 * i], p.qc[3 * i + 1], p.qc[3 * i + 2]], fi: i};
+    if (ir.has(i)) props.ir = 1;
+    feats[i] = {type: 'Feature', geometry: {type: 'Point', coordinates: [p.lo[i] / sc, p.la[i] / sc]}, properties: props};
+  }
+  return feats;
+}
+function membersFromDeltas(rows){
+  return rows.map(d => { const out = new Array(d.length); let v = 0; for (let k = 0; k < d.length; k++) { v += d[k]; out[k] = v; } return out; });
+}
+function validMin(p){
+  return !!p && p.v === 1 && Number.isInteger(p.n) && p.scale > 0 && p.lo && p.lo.length === p.n &&
+    p.la && p.la.length === p.n && p.q && p.q.length === p.n && p.qc && p.qc.length === 3 * p.n;
+}
+function indexMembers(feats){
+  for (const f of feats) if (f.properties.m) for (const id of f.properties.m) featByRec.set(id, f);
+}
+async function loadPinMembers(geo, feats, n){
+  let rows = null;
+  try {
+    const r = await fetch(pointsMembersUrl(geo));
+    if (r.ok) { const j = await r.json(); if (j && j.v === 1 && j.n === n && Array.isArray(j.m) && j.m.length === n) rows = membersFromDeltas(j.m); }
+  } catch (e) {}
+  if (!rows){
+    // Fallback: take the member lists from the full file.
+    try {
+      const gj = await (await fetch(geo)).json();
+      if (gj.features.length === n) rows = gj.features.map(f => f.properties.m);
+    } catch (e) {}
+  }
+  if (allFeatures !== feats) return; // the year changed meanwhile
+  if (rows) for (let i = 0; i < n; i++) feats[i].properties.m = rows[i];
+  indexMembers(feats);
+}
+// The record ids at a pin from the map (rendered features have no m until
+// the member lists are in, only fi).
+async function pinMembersOf(fi){
+  await pinMembersReady;
+  const f = allFeatures[fi];
+  return (f && f.properties.fi === fi && Array.isArray(f.properties.m)) ? f.properties.m : null;
+}
+// Runs fn once featByRec is complete: at once when it already is.
+function whenPinMembers(fn){
+  if (pinMembersLoaded) fn(); else pinMembersReady.then(fn);
+}
+
 async function loadYearData(){
-  const gj = await (await fetch(YC().geojson)).json();
-  allFeatures = gj.features;
+  const geo = YC().geojson, url = pointsMinUrl(geo);
+  // First call: take the download started in <head> (see first-load pins).
+  const early = window._earlyPoints;
+  window._earlyPoints = null;
+  let pins = (early && early.url === url) ? await early.data : null;
+  if (!validMin(pins)) pins = await fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+  const fromMin = validMin(pins);
+  allFeatures = fromMin ? featuresFromMin(pins) : (await (await fetch(geo)).json()).features;
+  const baseN = allFeatures.length;
   await addReady;
   for (const f of addFeaturesFor(CUR_YEAR)) allFeatures.push(f);
   featByRec.clear();
-  for (const f of allFeatures) for (const id of f.properties.m) featByRec.set(id, f);
+  if (fromMin){
+    const feats = allFeatures;
+    for (let i = baseN; i < feats.length; i++) for (const id of feats[i].properties.m) featByRec.set(id, feats[i]);
+    pinMembersLoaded = false;
+    pinMembersReady = loadPinMembers(geo, feats, baseN).finally(() => { if (allFeatures === feats) pinMembersLoaded = true; });
+  } else {
+    indexMembers(allFeatures);
+    pinMembersLoaded = true;
+    pinMembersReady = Promise.resolve();
+  }
   for (const k in shardCache) delete shardCache[k];
   for (const k in shardFlight) delete shardFlight[k];
   searchIdx = null; searchKeys = null; searchFields = null; nameRank = null; searchIdxPromise = null;
@@ -1529,6 +1624,10 @@ map.on('load', async () => {
     // Points render only after the overlay — fade included — has fully played out.
     setTimeout(() => {
       if (map.getSource('places')) map.getSource('places').setData({type: 'FeatureCollection', features: initialFeats});
+      // Warm the cache for the other years' boot covers so a year switch
+      // swaps instantly. Done after the pins are up, so these images don't
+      // compete with the first load.
+      for (const y in YEARS) if (y !== CUR_YEAR && YEARS[y].kind === 'layer') { const im = new Image(); im.src = 'covers/' + y + '.jpg'; }
     }, 450);
   };
   // Snappy intro: finish once the data is idle AND the minimum screen time
@@ -1540,8 +1639,6 @@ map.on('load', async () => {
   // Empty basemap is up (we are inside the map load handler): drop the book
   // toward the viewer, onto the map.
   $('boot').classList.add('mapready');
-  // Warm the cache for the other years' boot covers so a year switch swaps instantly.
-  for (const y in YEARS) if (y !== CUR_YEAR && YEARS[y].kind === 'layer') { const im = new Image(); im.src = 'covers/' + y + '.jpg'; }
   setTimeout(finishIntro, 12000);
 });
 
@@ -2377,6 +2474,7 @@ async function groupPopupHTML(f, highlightId){
   // queryRenderedFeatures. Parse them back before use.
   let ids = f.properties.m;
   if (typeof ids === 'string') { try { ids = JSON.parse(ids); } catch (e) { ids = null; } }
+  if (ids == null && f.properties.fi != null) ids = await pinMembersOf(+f.properties.fi);
   if (!Array.isArray(ids)) ids = (f.properties.i != null ? [f.properties.i] : []);
   const recs = (await Promise.all(ids.map(async id => {
     const r = await getRecord(id);
@@ -2751,26 +2849,28 @@ function selectResRow(row){
     // to the person (popPointDetail scrolls to the highlight, no anim).
     map.jumpTo({center: [+rec.lo, +rec.la], zoom: 16});
     closeInfoSheet();
-    const f = featByRec.get(rid);
-    if (f){
-      lastGroupF = f;
-      groupPopupHTML(f, rid).then(h => {
-        if (h === null){ showPointSheet(groupFailHTML()); return; }
-        pointSheetRoot = h; // stack base: the Back destination
-        const idx = lastSheetRecs.findIndex(r => r._id === rid);
-        pushPointDetail(idx >= 0 ? lastSheetRecs[idx] : rec);
-        const sh = $('pointSheet');
-        sh.style.display = 'block';
-        sh.setAttribute('aria-hidden', 'false');
-        dockFollowPanel();
-      });
-      return;
-    }
-    showPointSheet(popupHTML(rec));
+    whenPinMembers(() => {
+      const f = featByRec.get(rid);
+      if (f){
+        lastGroupF = f;
+        groupPopupHTML(f, rid).then(h => {
+          if (h === null){ showPointSheet(groupFailHTML()); return; }
+          pointSheetRoot = h; // stack base: the Back destination
+          const idx = lastSheetRecs.findIndex(r => r._id === rid);
+          pushPointDetail(idx >= 0 ? lastSheetRecs[idx] : rec);
+          const sh = $('pointSheet');
+          sh.style.display = 'block';
+          sh.setAttribute('aria-hidden', 'false');
+          dockFollowPanel();
+        });
+        return;
+      }
+      showPointSheet(popupHTML(rec));
+    });
     return;
   }
   map.flyTo({center: [+rec.lo, +rec.la], zoom: 16, duration: 1400});
-  map.once('moveend', () => {
+  map.once('moveend', () => whenPinMembers(() => {
     const f = featByRec.get(rid);
     if (f) openGroupPopup(f, rid);
     else {
@@ -2782,7 +2882,7 @@ function selectResRow(row){
         hydrateSnippets(pop.getElement());
       }
     }
-  });
+  }));
 }
 function filteredIds(){
   if (resFilter === 'all' || !resFieldHits) return resIds;
@@ -3782,6 +3882,7 @@ async function fwGoto(st){
   document.querySelector('.fw-alts').style.display = 'none';
   map.flyTo({center: [+rec.lo, +rec.la], zoom: 16, duration: 1100});
   await new Promise(res => { map.once('moveend', res); setTimeout(res, 2600); });
+  await pinMembersReady;
   const f = featByRec.get(st.id);
   document.querySelectorAll('.mapboxgl-popup').forEach(p => p.remove());
   if (f) openGroupPopup(f, st.id);
