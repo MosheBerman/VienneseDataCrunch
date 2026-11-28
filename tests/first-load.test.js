@@ -1,7 +1,8 @@
-// First load: the opening year's pins (points.geojson) start downloading
-// from <head>, before Mapbox GL JS, and loadYearData() takes that result.
-// These tests check the early script picks the same file the app would
-// load for every kind of link, so the early download is never wasted.
+// First load: the opening year's small pins file (points.min.json) starts
+// downloading from <head>, before Mapbox GL JS, and loadYearData() takes
+// that result. The member lists (points.members.json) follow. These tests
+// check the early script picks the same file the app would load for every
+// kind of link, and that the small files match points.geojson exactly.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -55,7 +56,7 @@ test('early script fetches the same pins file the app loads', () => {
     '#1939', '#1939/', '#1941/x/1/2', '#1937/12/48.2/16.37', '#about', '#1941/13/48.2/16.37/extra'];
   for (const h of hashes) {
     const {early, fetched} = runEarly(h);
-    const want = years[mainYearFor(h, years)];
+    const want = years[mainYearFor(h, years)].replace(/points\.geojson$/, 'points.min.json');
     assert.equal(fetched.length, 1, `one fetch for ${JSON.stringify(h)}`);
     assert.equal(fetched[0], want, `hash ${JSON.stringify(h)}`);
     assert.equal(early.url, want);
@@ -81,4 +82,71 @@ test('early script runs before Mapbox GL JS and loadYearData uses it once', () =
   assert.ok(ld, 'loadYearData found');
   assert.ok(ld[1].includes('window._earlyPoints = null'), 'early result is consumed once');
   assert.ok(ld[1].includes('early.url === url'), 'early result only used for the matching year');
+});
+
+// The decoding helpers, run against the committed files: every pin must
+// come back as it is in points.geojson (coordinates within 1e-7 degrees).
+function pinHelpers() {
+  const start = html.indexOf('// ---- pins: small file first');
+  const end = html.indexOf('async function loadYearData()');
+  assert.ok(start > 0 && end > start, 'pin helper block found');
+  const ctx = {allFeatures: [], featByRec: new Map(), fetch: () => Promise.reject(new Error('no network'))};
+  vm.createContext(ctx);
+  vm.runInContext(html.slice(start, end) + '\nthis.featuresFromMin = featuresFromMin; this.membersFromDeltas = membersFromDeltas; this.validMin = validMin;', ctx);
+  return ctx;
+}
+
+test('small pin files match points.geojson for every year (rebuild: python3 pipeline/build_points_min.py)', () => {
+  const h = pinHelpers();
+  const years = yearsManifest();
+  for (const [year, geo] of Object.entries(years)) {
+    const root = path.join(__dirname, '..');
+    const gj = JSON.parse(fs.readFileSync(path.join(root, geo), 'utf8'));
+    const min = JSON.parse(fs.readFileSync(path.join(root, geo.replace(/points\.geojson$/, 'points.min.json')), 'utf8'));
+    const mem = JSON.parse(fs.readFileSync(path.join(root, geo.replace(/points\.geojson$/, 'points.members.json')), 'utf8'));
+    assert.ok(h.validMin(min), `${year}: points.min.json is well formed`);
+    assert.equal(min.n, gj.features.length, `${year}: pin count`);
+    assert.equal(mem.n, gj.features.length, `${year}: member list count`);
+    const feats = h.featuresFromMin(min);
+    const members = h.membersFromDeltas(mem.m);
+    for (let i = 0; i < gj.features.length; i++) {
+      const a = gj.features[i], b = feats[i];
+      const pa = a.properties, pb = b.properties;
+      for (const k of Object.keys(pa)) assert.ok(k === 'm' || k in pb, `${year} pin ${i}: property ${k} kept`);
+      if (Math.abs(a.geometry.coordinates[0] - b.geometry.coordinates[0]) > 1e-7 ||
+          Math.abs(a.geometry.coordinates[1] - b.geometry.coordinates[1]) > 1e-7) assert.fail(`${year} pin ${i}: coordinates differ`);
+      if (pa.q !== pb.q || pa.qc.join() !== pb.qc.join() || (pa.ir || 0) !== (pb.ir || 0) || pb.fi !== i)
+        assert.fail(`${year} pin ${i}: tier, counts, flag or index differ`);
+      if (pa.m.join() !== members[i].join()) assert.fail(`${year} pin ${i}: member ids differ`);
+    }
+  }
+});
+
+test('member lists arrive after the pins, with a fallback to points.geojson', async () => {
+  const min = {v: 1, n: 2, scale: 10, lo: [163, 164], la: [482, 483], q: [0, 2], qc: [1, 0, 0, 0, 0, 2], ir: [1]};
+  const geoFeats = [{properties: {m: [5]}}, {properties: {m: [7, 9]}}];
+  for (const membersOk of [true, false]) {
+    const h = pinHelpers();
+    const urls = [];
+    h.fetch = url => {
+      urls.push(url);
+      if (url.endsWith('points.members.json')) return Promise.resolve(membersOk
+        ? {ok: true, json: async () => ({v: 1, n: 2, m: [[5], [7, 2]]})} : {ok: false});
+      return Promise.resolve({ok: true, json: async () => ({features: geoFeats})});
+    };
+    vm.runInContext(`
+      allFeatures = featuresFromMin(__min);
+      allFeatures.push({properties: {m: ['1938:a1'], q: 3}});
+      pinMembersLoaded = false;
+      pinMembersReady = loadPinMembers('data/points.geojson', allFeatures, 2).finally(() => { pinMembersLoaded = true; });
+    `, Object.assign(h, {__min: min}));
+    assert.equal(h.allFeatures[1].properties.ir, 1);
+    assert.equal(h.allFeatures[1].properties.m, undefined, 'no members before the second file');
+    const ids = await vm.runInContext('pinMembersOf(1)', h);
+    assert.equal(JSON.stringify(ids), '[7,9]');
+    assert.equal(h.featByRec.get(9), h.allFeatures[1]);
+    assert.equal(h.featByRec.get('1938:a1'), h.allFeatures[2], 'added addresses stay indexed');
+    assert.equal(vm.runInContext('pinMembersLoaded', h), true);
+    assert.deepEqual([...urls], membersOk ? ['data/points.members.json'] : ['data/points.members.json', 'data/points.geojson']);
+  }
 });

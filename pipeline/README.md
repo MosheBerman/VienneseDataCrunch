@@ -24,6 +24,13 @@ column extraction, and map building.
 
 - `build_mapbox.py` — Regenerates the site from parsed OCR output.
   Re-inject the Mapbox token after every rebuild (replaces `__MAPBOX_TOKEN__`).
+- `regeocode_cross_year.py` — Places street-only records at their house when
+  another year already placed it (`--write` rewrites records and points).
+- `build_points_min.py` — Builds each year's small first-load pin files
+  (`points.min.json`, `points.members.json`) from its `points.geojson`. The
+  map opens from these. Run it from the repo root whenever a `points.geojson`
+  changes (`regeocode_cross_year.py --write` runs it itself);
+  `npm run test:unit` fails while they are out of date.
 
 ## Data (not in git)
 
