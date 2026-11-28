@@ -22,3 +22,6 @@ node_modules/
 cypress/videos/
 cypress/screenshots/
 cypress/downloads/
+
+# Python bytecode
+__pycache__/
