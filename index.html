@@ -25,6 +25,23 @@
 <meta name="twitter:title" content="Viennese Data Crunch — Lehmann's Wohnungsanzeiger 1938–1942">
 <meta name="twitter:description" content="Vienna's historical address books on a map. Search the 1938–1942 directories by name, address, or occupation, follow people across the years, and view the original scans.">
 <meta name="twitter:image" content="https://mosheberman.github.io/VienneseDataCrunch/og-image.png">
+<script>
+// ---- first-load pins: start the download before anything else ---------------
+// The opening year's points.geojson is the biggest thing a first visit
+// fetches. Start it here, so it downloads while Mapbox GL JS, the map
+// style and the first tiles load, instead of after them. loadYearData()
+// takes this result for its first call. The year rule matches the share-link
+// restore and the YEARS manifest below (tests/first-load.test.js checks it).
+(function(){
+  var PTS = {'1938': 'data/points.geojson', '1939': 'data39/points.geojson', '1940': 'data40/points.geojson',
+             '1941': 'data41/points.geojson', '1942': 'data42/points.geojson'};
+  var m = location.hash.match(/^#(1938|1939|1940|1941|1942)\/([\d.]+)\/(-?[\d.]+)\/(-?[\d.]+)/);
+  var url = PTS[m ? m[1] : '1938'];
+  try {
+    window._earlyPoints = {url: url, data: fetch(url).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })};
+  } catch (e) { window._earlyPoints = null; }
+})();
+</script>
 <script src="https://api.mapbox.com/mapbox-gl-js/v3.30.0/mapbox-gl.js"></script>
 <link href="https://api.mapbox.com/mapbox-gl-js/v3.30.0/mapbox-gl.css" rel="stylesheet">
 <style>
@@ -1339,7 +1356,11 @@ const qLabel = m => {
 };
 
 async function loadYearData(){
-  const gj = await (await fetch(YC().geojson)).json();
+  const url = YC().geojson;
+  // First call: take the download started in <head> (see first-load pins).
+  const early = window._earlyPoints;
+  window._earlyPoints = null;
+  const gj = (early && early.url === url && await early.data) || await (await fetch(url)).json();
   allFeatures = gj.features;
   await addReady;
   for (const f of addFeaturesFor(CUR_YEAR)) allFeatures.push(f);
@@ -1529,6 +1550,10 @@ map.on('load', async () => {
     // Points render only after the overlay — fade included — has fully played out.
     setTimeout(() => {
       if (map.getSource('places')) map.getSource('places').setData({type: 'FeatureCollection', features: initialFeats});
+      // Warm the cache for the other years' boot covers so a year switch
+      // swaps instantly. Done after the pins are up, so these images don't
+      // compete with the first load.
+      for (const y in YEARS) if (y !== CUR_YEAR && YEARS[y].kind === 'layer') { const im = new Image(); im.src = 'covers/' + y + '.jpg'; }
     }, 450);
   };
   // Snappy intro: finish once the data is idle AND the minimum screen time
@@ -1540,8 +1565,6 @@ map.on('load', async () => {
   // Empty basemap is up (we are inside the map load handler): drop the book
   // toward the viewer, onto the map.
   $('boot').classList.add('mapready');
-  // Warm the cache for the other years' boot covers so a year switch swaps instantly.
-  for (const y in YEARS) if (y !== CUR_YEAR && YEARS[y].kind === 'layer') { const im = new Image(); im.src = 'covers/' + y + '.jpg'; }
   setTimeout(finishIntro, 12000);
 });
 
