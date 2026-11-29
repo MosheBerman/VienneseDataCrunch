@@ -22,6 +22,8 @@ and each record popup shows the scanned row it came from.
   reviewed before they appear on the map
 - **Overlays** — Nazi-era street renames traced as lines, and historical sites
   (Sammellager, Aspangbahnhof, Gestapo HQ)
+- **Deportation links** — records matched to a transcribed transport list show
+  the transport (so far Transport 1, Vienna–Opole, 15 February 1941)
 - **Bilingual UI** — English / Deutsch
 
 ## Screenshots
@@ -105,6 +107,7 @@ Beyond the scans, the site is built on these public sources:
 - `index.html` — the site (single-file app)
 - `data/`, `data39/`, `data40/`, `data41/`, `data42/`, … — per-year record shards
 - `layers/` — GeoJSON overlays (street renames, historical sites, street graph)
+- `transports/` — deportation list transcriptions and their links to records
 - `research/` — draft explorers and experiments (unreviewed work in progress)
 - `pipeline/` — build scripts
 
