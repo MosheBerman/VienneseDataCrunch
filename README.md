@@ -98,6 +98,13 @@ Beyond the scans, the site is built on these public sources:
   published as Open Government Data. Cross-checked against the German
   Wikipedia's Vienna street-name lists
   ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+- **District borders** — 1920 to October 1938 outlines from TU Wien: Kral,
+  Sönmez and Reimer, *City boundary and urban district boundaries, Vienna,
+  1920* ([Zenodo 5428983](https://zenodo.org/records/5428983),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). The 1939–42
+  outlines recombine those with today's districts 14 and 22 from Stadt Wien
+  (*Datenquelle: Stadt Wien – data.wien.gv.at*, CC BY 4.0) and are
+  approximate; see `pipeline/districts/build_districts.py`.
 - **Landmark images** — via [Wikimedia Commons](https://commons.wikimedia.org):
   Aspangbahnhof c. 1905 (public domain); Hotel Métropole c. 1873, via the
   Rijksmuseum ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)).
@@ -106,7 +113,7 @@ Beyond the scans, the site is built on these public sources:
 
 - `index.html` — the site (single-file app)
 - `data/`, `data39/`, `data40/`, `data41/`, `data42/`, … — per-year record shards
-- `layers/` — GeoJSON overlays (street renames, historical sites, street graph)
+- `layers/` — GeoJSON overlays (street renames, historical sites, district borders, street graph)
 - `transports/` — deportation list transcriptions and their links to records
 - `research/` — draft explorers and experiments (unreviewed work in progress)
 - `pipeline/` — build scripts
