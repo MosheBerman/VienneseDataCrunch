@@ -21,7 +21,7 @@ and each record popup shows the scanned row it came from.
 - **Corrections** — suggest a correction inline on any record; submissions are
   reviewed before they appear on the map
 - **Overlays** — Nazi-era street renames traced as lines, and historical sites
-  (Sammellager, Aspangbahnhof, Gestapo HQ)
+  (Sammellager, Aspangbahnhof, Gestapo HQ), and Sammelwohnungen (forced shared flats)
 - **Deportation links** — records matched to a transcribed transport list show
   the transport (so far Transport 1, Vienna–Opole, 15 February 1941)
 - **Bilingual UI** — English / Deutsch
@@ -105,6 +105,16 @@ Beyond the scans, the site is built on these public sources:
   outlines recombine those with today's districts 14 and 22 from Stadt Wien
   (*Datenquelle: Stadt Wien – data.wien.gv.at*, CC BY 4.0) and are
   approximate; see `pipeline/districts/build_districts.py`.
+- **Sammelwohnungen** — houses where Jews were forced into shared flats
+  before deportation (1939–42). Memorial entries naming a house's
+  Sammelwohnungen in the [Wien Geschichte Wiki](https://www.geschichtewiki.wien.gv.at)
+  (Stadt Wien; entry data published as Open Government Data,
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), and addresses
+  cited from Michaela Raggam-Blesch, „‚Sammelwohnungen‘ für Jüdinnen und Juden
+  als Zwischenstation vor der Deportation, Wien 1938–1942“,
+  [DÖW Jahrbuch 2018](https://www.doew.at/cms/download/6cpms/jb2018_raggam-blesch.pdf),
+  pp. 81–100. Pins are placed from this map's own directory addresses; see
+  `pipeline/sammelwohnungen/`. The list is far from complete.
 - **Landmark images** — via [Wikimedia Commons](https://commons.wikimedia.org):
   Aspangbahnhof c. 1905 (public domain); Hotel Métropole c. 1873, via the
   Rijksmuseum ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)).
@@ -113,7 +123,7 @@ Beyond the scans, the site is built on these public sources:
 
 - `index.html` — the site (single-file app)
 - `data/`, `data39/`, `data40/`, `data41/`, `data42/`, … — per-year record shards
-- `layers/` — GeoJSON overlays (street renames, historical sites, district borders, street graph)
+- `layers/` — GeoJSON overlays (street renames, historical sites, Sammelwohnungen, district borders, street graph)
 - `transports/` — deportation list transcriptions and their links to records
 - `research/` — draft explorers and experiments (unreviewed work in progress)
 - `pipeline/` — build scripts
