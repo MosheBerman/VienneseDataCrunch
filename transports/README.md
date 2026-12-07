@@ -60,3 +60,24 @@ Example, Transport 1, page 1:
 Transport 1: Deportation from Vienna to Opole, 1941/02/15,
 1.2.1.1/130500826/ ITS Digital Archive, Arolsen Archives
 (originals: Austrian State Archive).
+
+## Research layers and link review (v1.7.0)
+
+Each transport can have a `people.json` (one per transport folder), named
+by its `people` path in `links.json`. It lists every person on the list
+with the directory addresses that could be theirs, grouped by address and
+tiered `one` / `several` / `none`. Build it from a candidates CSV:
+
+    python3 pipeline/build_transport_people.py --transport 2 \
+        --candidates transport-02-candidates.csv \
+        --out transports/transport-02-.../people.json [--manifest .../manifest.json]
+
+On the map, Settings shows a switch per transport (solid pins: confirmed
+links; hollow pins: one possible address, not reviewed) and a **Review
+transport links** button. The review panel shows one person at a time
+with their possible addresses; "This address" or "None of these" is kept
+in the browser until **Download links.json**, which writes the new
+`links.json` (confirmed links plus a `none` list) to commit here.
+Confirmed links also drive the "Deported on …" line in record popups.
+Rebuild a transport's `people.json` after committing links if a confirmed
+record was not among its candidates.

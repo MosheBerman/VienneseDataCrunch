@@ -483,6 +483,27 @@ header>*{pointer-events:auto;}
   #layersFab{top:108px;}
   #layersPanel{top:152px;}
 }
+.tl-dot{display:inline-block;width:9px;height:9px;border-radius:50%;border:2.5px solid;margin-right:6px;vertical-align:-1px;background:#fff;}
+.tl-review{position:fixed;z-index:40;right:12px;top:64px;width:380px;max-width:calc(100vw - 24px);max-height:calc(100vh - 88px);overflow:auto;background:#fff;color:#111827;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:12px 14px;font-size:13px;}
+.tl-review[hidden]{display:none;}
+@media (max-width:640px){.tl-review{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:55vh;}}
+.tl-rv-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:15px;}
+.tl-rv-head button{border:0;background:none;font-size:16px;cursor:pointer;}
+.tl-rv-ctl{display:flex;gap:6px;flex-wrap:wrap;}.tl-rv-ctl select{flex:1;min-width:0;font-size:13px;}
+.tl-counts,.tl-prog,.tl-flags,.tl-occ,.tl-empty{color:#6b7280;font-size:12px;}
+.tl-counts{margin:6px 0;}
+.tl-person{margin:6px 0 4px;}
+.tl-st{font-size:12px;margin:4px 0;padding-left:6px;border-left:3px solid #9ca3af;}
+.tl-st-confirmed{border-color:#15803d;}.tl-st-likely{border-color:#d97706;}.tl-st-rejected{border-color:#6b7280;}
+.tl-cand{border:1px solid #e5e7eb;border-radius:8px;padding:6px 8px;margin:6px 0;}
+.tl-chosen{border-color:#15803d;background:#f0fdf4;}
+.tl-addr{font-weight:600;}.tl-rec{font-size:12px;}
+.tl-cbtns,.tl-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
+.tl-btn{font-size:12px;padding:4px 9px;border:1px solid #d1d5db;border-radius:6px;background:#f9fafb;cursor:pointer;color:#111827;}
+.tl-btn:disabled{opacity:.5;cursor:default;}
+.tl-pick{background:#111827;color:#fff;border-color:#111827;}
+.tl-rv-foot{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;border-top:1px solid #e5e7eb;padding-top:8px;}
+.tl-rv-foot span{flex:1;color:#6b7280;font-size:12px;}
 </style>
 </head>
 <body>
@@ -528,6 +549,14 @@ header>*{pointer-events:auto;}
   <div class="fw-years"></div>
   <div class="fw-deport"></div>
   <div class="fw-alts" style="display:none"></div>
+</div>
+<div id="tlReview" class="tl-review" hidden role="dialog" aria-labelledby="tlRvTitle">
+  <div class="tl-rv-head"><b id="tlRvTitle" data-i18n="tlRvTitle">Review transport links</b><button id="tlRvClose" aria-label="Close" data-i18n-aria="tlClose">&#10005;</button></div>
+  <div class="tl-rv-ctl"><select id="tlRvT" aria-label="Transport"></select>
+  <select id="tlRvF" aria-label="Show" data-i18n-aria="tlFilterAria"><option value="todo" data-i18n="tlF_todo">Not reviewed</option><option value="several" data-i18n="tlF_several">Several possible addresses</option><option value="likely" data-i18n="tlF_likely">One possible address</option><option value="confirmed" data-i18n="tlF_confirmed">Confirmed</option><option value="rejected" data-i18n="tlF_rejected">Not in the directory</option><option value="all" data-i18n="tlF_all">Everyone on the list</option></select></div>
+  <div id="tlRvCounts" class="tl-counts"></div>
+  <div id="tlRvBody"></div>
+  <div class="tl-rv-foot"><span id="tlRvPending"></span><button id="tlRvDl" class="tl-btn tl-pick" data-i18n="tlDownload">Download links.json</button><button id="tlRvClear" class="tl-btn" data-i18n="tlClear">Discard</button></div>
 </div>
 <div id="infoSheet" style="display:none" aria-hidden="true">
   <div class="is-grab"></div>
@@ -602,6 +631,7 @@ header>*{pointer-events:auto;}
 <div class="setrow"><input type="checkbox" id="setResearch"><label for="setResearch"><b data-i18n="setResearchT">Show Research section in the year picker</b><small data-i18n="setResearchD">Reveals research views such as the family migration demo in the year dropdown.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setB2"><label for="setB2"><b data-i18n="setB2t">Green dots — 1938 Band 2 preview</b><small data-i18n="setB2d">Unreviewed OCR of the 1938 Häuserverzeichnis, drawn as green pins. Alternate with the clean-only pass below.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setB2c"><label for="setB2c"><b data-i18n="setB2ct">Teal dots — 1938 Band 2 clean-only preview</b><small data-i18n="setB2cd">Unreviewed OCR from an alternate cleaning pass, drawn as teal pins.</small></label></div>
+<div id="tlRows"></div>
 <div class="setrow"><input type="checkbox" id="setInfer"><label for="setInfer"><b data-i18n="setInferT">Rose ring — inferred street names</b><small data-i18n="setInferD">Pins whose address was placed through an inferred historical&rarr;modern street mapping get a rose ring. The pin's own color still shows match quality.</small></label></div>
 <h3 data-i18n="mapSection">Map</h3>
 <p><label for="flt"><b data-i18n="pinFilter">Pin quality filter</b></label><br>
@@ -641,7 +671,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.6.0';
+const SITE_VERSION = 'v1.7.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -786,6 +816,35 @@ en: {
   rescueLine: "Listed as {old} in the {year} directory.",
   deportLine: "Deported on {date} on {transport}, {from} to {to} (list no. {n}).",
   deportSource: "Source",
+  tlLayerT: "{transport} — {from} to {to}, {date} (research layer)",
+  tlLayerD: "Unreviewed: people on the deportation list matched to directory addresses. Solid pins are confirmed links; hollow pins are a single possible address, not yet reviewed.",
+  tlReviewOpen: "Review transport links",
+  tlReviewThis: "Review this person",
+  tlRvTitle: "Review transport links",
+  tlClose: "Close",
+  tlFilterAria: "Show",
+  tlF_todo: "Not reviewed", tlF_several: "Several possible addresses", tlF_likely: "One possible address",
+  tlF_confirmed: "Confirmed", tlF_rejected: "Not in the directory", tlF_all: "Everyone on the list",
+  tlSt_confirmed: "Confirmed link", tlSt_likely: "One possible address, not reviewed",
+  tlSt_several: "Several possible addresses, not reviewed", tlSt_rejected: "Reviewed: not in the directory",
+  tlSt_nomatch: "No directory match found",
+  tlCounts: "{confirmed} confirmed · {likely} one address · {several} several · {rejected} not in directory · {nomatch} no match",
+  tlProg: "{i} of {n}",
+  tlNo: "No. {n}",
+  tlBorn: "born {date}",
+  tlListPage: "List page",
+  tlFlags: "Transcription note: {f}",
+  tlUnsaved: "not yet downloaded",
+  tlShow: "Show on map", tlPick: "This address", tlNone: "None of these", tlUndo: "Undo", tlBack: "Back", tlSkip: "Skip",
+  tlNoCands: "No possible addresses in the directory.",
+  tlMore: "{n} more addresses with this name are not shown.",
+  tlEmpty: "Nobody to show with this filter.",
+  tlPending: "{n} decisions not yet downloaded",
+  tlNoPending: "No new decisions",
+  tlDownload: "Download links.json",
+  tlClear: "Discard",
+  tlClearAsk: "Discard the review decisions saved in this browser?",
+  tlAlert: "This transport's research data could not be loaded.",
   followPerson: "Follow this person →",
   moreInPreview: "{n} more in preview",
   moreHidden1: "1 more resident hidden by filter",
@@ -949,6 +1008,35 @@ de: {
   rescueLine: "Im Adressbuch {year} als {old} verzeichnet.",
   deportLine: "Am {date} mit {transport} von {from} nach {to} deportiert (Listennr. {n}).",
   deportSource: "Quelle",
+  tlLayerT: "{transport} — {from} nach {to}, {date} (Forschungsebene)",
+  tlLayerD: "Ungeprüft: Personen der Deportationsliste, den Adressen im Verzeichnis zugeordnet. Volle Markierungen sind bestätigte Verknüpfungen, hohle Markierungen eine einzige mögliche, noch ungeprüfte Adresse.",
+  tlReviewOpen: "Transportverknüpfungen prüfen",
+  tlReviewThis: "Diese Person prüfen",
+  tlRvTitle: "Transportverknüpfungen prüfen",
+  tlClose: "Schließen",
+  tlFilterAria: "Anzeigen",
+  tlF_todo: "Ungeprüft", tlF_several: "Mehrere mögliche Adressen", tlF_likely: "Eine mögliche Adresse",
+  tlF_confirmed: "Bestätigt", tlF_rejected: "Nicht im Verzeichnis", tlF_all: "Alle auf der Liste",
+  tlSt_confirmed: "Bestätigte Verknüpfung", tlSt_likely: "Eine mögliche Adresse, ungeprüft",
+  tlSt_several: "Mehrere mögliche Adressen, ungeprüft", tlSt_rejected: "Geprüft: nicht im Verzeichnis",
+  tlSt_nomatch: "Kein Treffer im Verzeichnis",
+  tlCounts: "{confirmed} bestätigt · {likely} eine Adresse · {several} mehrere · {rejected} nicht im Verzeichnis · {nomatch} kein Treffer",
+  tlProg: "{i} von {n}",
+  tlNo: "Nr. {n}",
+  tlBorn: "geb. {date}",
+  tlListPage: "Listenseite",
+  tlFlags: "Hinweis zur Transkription: {f}",
+  tlUnsaved: "noch nicht heruntergeladen",
+  tlShow: "Auf der Karte zeigen", tlPick: "Diese Adresse", tlNone: "Keine davon", tlUndo: "Rückgängig", tlBack: "Zurück", tlSkip: "Überspringen",
+  tlNoCands: "Keine möglichen Adressen im Verzeichnis.",
+  tlMore: "{n} weitere Adressen mit diesem Namen werden nicht angezeigt.",
+  tlEmpty: "Mit diesem Filter ist niemand anzuzeigen.",
+  tlPending: "{n} Entscheidungen noch nicht heruntergeladen",
+  tlNoPending: "Keine neuen Entscheidungen",
+  tlDownload: "links.json herunterladen",
+  tlClear: "Verwerfen",
+  tlClearAsk: "Die in diesem Browser gespeicherten Prüfentscheidungen verwerfen?",
+  tlAlert: "Die Forschungsdaten dieses Transports konnten nicht geladen werden.",
   followPerson: "Dieser Person folgen →",
   moreInPreview: "{n} weitere in der Vorschau",
   moreHidden1: "1 weiterer Bewohner durch Filter ausgeblendet",
@@ -1006,6 +1094,7 @@ function applyI18n(){
   document.querySelectorAll('.fw-play-btn').forEach(b => b.setAttribute('aria-label', t(fwPlaying ? 'stopTimeline' : 'playTimeline')));
   refreshSearchPlaceholder();
   buildYearPicker(); // rebuilds the Research optgroup label
+  if (typeof tlBuildRows === 'function') { tlBuildRows(); if (!$('tlReview').hidden) tlOpenReview(); }
   updateCount(allFeatures);
   if ($('results').style.display === 'block' && resIds.length) renderResPage(searchSeq);
   else {
@@ -1566,7 +1655,9 @@ map.on('load', async () => {
       for (const ft of near(e.point, lid, TAP_R)) consider(ft, 'sites');
     for (const ft of near(e.point, 'unclustered-point', TAP_R)) consider(ft, 'addr');
     if (b2Which) for (const ft of near(e.point, 'b2-' + b2Which, TAP_R)) consider(ft, 'b2');
+    for (const lt of tlOnList()) for (const ft of near(e.point, 'tl-' + lt, TAP_R)) consider(ft, 'tl');
     if (best) {
+      if (bestTag === 'tl') { openTlPopup(best); return; }
       if (bestTag === 'addr') { openGroupPopup(best, null); return; }
       if (bestTag === 'b2') { openB2Popup(b2Which, best); return; }
       // Touch devices have no hover: tapping a landmark toggles its label.
@@ -1674,6 +1765,115 @@ $('shareBtn').addEventListener('click', async () => {
   } catch (e) { prompt(t('copyLinkPrompt'), url); }
 });
 map.on('moveend', () => { try { history.replaceState(null, '', viewHash()); } catch (e) {} });
+// ---- transport research: pure helpers --------------------------------------
+// Each transport with a "people" file in transports/links.json gets a
+// research layer. The people file (pipeline/build_transport_people.py) lists
+// every person on the deportation list with the directory addresses that
+// could be theirs, grouped by address and tiered one / several / none.
+// Nothing in it is a confirmed link: confirmed links stay in links.json
+// ("links", plus "none" for people reviewed as not in the directory).
+// Review decisions made in this browser are kept in localStorage until the
+// maintainer downloads them as a new links.json and commits it.
+function tlPk(t, n){ return String(t) + ':' + String(n); }
+function tlNum(p){ return p.nx ? String(p.n) + p.nx : p.n; }
+function tlIndex(t, data){
+  const people = (data && data.people) || [];
+  const byN = {};
+  for (const p of people) byN[String(tlNum(p))] = p;
+  return {t: String(t), people, byN};
+}
+// file: parsed links.json; local: {"t:n": {a: ["1938:1", ...]} | {none: true}};
+// idx: {t: tlIndex(...)} for birth date and Arolsen page of new links.
+function tlEffective(file, local, idx){
+  const links = Object.assign({}, (file && file.links) || {});
+  const none = {};
+  for (const [t, arr] of Object.entries((file && file.none) || {}))
+    for (const n of arr) none[tlPk(t, n)] = true;
+  for (const [pk, d] of Object.entries(local || {})){
+    const i = pk.indexOf(':');
+    const t = pk.slice(0, i), n = pk.slice(i + 1);
+    for (const k of Object.keys(links)) if (tlPk(links[k].t, links[k].n) === pk) delete links[k];
+    delete none[pk];
+    if (!d) continue;
+    if (d.none) { none[pk] = true; continue; }
+    const p = idx && idx[t] && idx[t].byN[n];
+    for (const k of d.a || []){
+      const l = {t: String(t), n: /^\d+$/.test(n) ? +n : n};
+      if (p && p.b) l.b = p.b;
+      if (p && p.doc) l.doc = p.doc;
+      links[k] = l;
+    }
+  }
+  const byPerson = {};
+  for (const [k, l] of Object.entries(links)) (byPerson[tlPk(l.t, l.n)] = byPerson[tlPk(l.t, l.n)] || []).push(k);
+  return {links, none, byPerson};
+}
+// confirmed | rejected | likely | several | nomatch
+function tlStatus(t, p, eff){
+  const pk = tlPk(t, tlNum(p));
+  if (eff.byPerson[pk]) return 'confirmed';
+  if (eff.none[pk]) return 'rejected';
+  if (p.tier === 'one') return 'likely';
+  if (p.tier === 'several') return 'several';
+  return 'nomatch';
+}
+// The address a pin stands for: the one holding a confirmed record, or the
+// single candidate address of a likely match.
+function tlPinAddress(t, p, eff){
+  const st = tlStatus(t, p, eff);
+  if (st === 'confirmed'){
+    const keys = eff.byPerson[tlPk(t, tlNum(p))];
+    return (p.a || []).find(g => g.r.some(r => keys.includes(r[0]))) || null;
+  }
+  if (st === 'likely') return (p.a || [])[0] || null;
+  return null;
+}
+function tlFeatures(t, ix, eff){
+  const out = [];
+  for (const p of ix.people){
+    const g = tlPinAddress(t, p, eff);
+    if (!g || g.la == null || g.lo == null) continue;
+    out.push({type: 'Feature', geometry: {type: 'Point', coordinates: [g.lo, g.la]},
+      properties: {t: String(t), k: String(tlNum(p)), c: tlStatus(t, p, eff) === 'confirmed' ? 1 : 0}});
+  }
+  return {type: 'FeatureCollection', features: out};
+}
+const TL_FILTERS = {
+  todo: s => s === 'likely' || s === 'several',
+  several: s => s === 'several',
+  likely: s => s === 'likely',
+  confirmed: s => s === 'confirmed',
+  rejected: s => s === 'rejected',
+  all: () => true,
+};
+function tlQueue(t, ix, eff, filter){
+  const f = TL_FILTERS[filter] || TL_FILTERS.todo;
+  return ix.people.filter(p => f(tlStatus(t, p, eff)));
+}
+function tlCounts(t, ix, eff){
+  const c = {confirmed: 0, rejected: 0, likely: 0, several: 0, nomatch: 0};
+  for (const p of ix.people) c[tlStatus(t, p, eff)]++;
+  return c;
+}
+// A new links.json: the committed file with this browser's decisions applied.
+function tlExport(file, eff){
+  const out = {};
+  for (const k of Object.keys(file || {})) if (k !== 'links' && k !== 'none') out[k] = file[k];
+  const yk = k => { const m = /^(\d{4}):(\d+)$/.exec(k); return m ? [+m[1], +m[2]] : [0, 0]; };
+  out.links = {};
+  for (const k of Object.keys(eff.links).sort((a, b) => { const x = yk(a), y = yk(b); return x[0] - y[0] || x[1] - y[1]; }))
+    out.links[k] = eff.links[k];
+  const none = {};
+  for (const pk of Object.keys(eff.none)){
+    const i = pk.indexOf(':');
+    const t = pk.slice(0, i), n = pk.slice(i + 1);
+    (none[t] = none[t] || []).push(/^\d+$/.test(n) ? +n : n);
+  }
+  out.none = {};
+  for (const t of Object.keys(none).sort((a, b) => +a - +b))
+    out.none[t] = none[t].sort((a, b) => parseInt(a, 10) - parseInt(b, 10) || String(a).localeCompare(String(b)));
+  return out;
+}
 // ---- 1938 Band 2 unreviewed preview layers ---------------------------------
 // Two alternate OCR passes of the 1938 Häuserverzeichnis, toggled from
 // Research settings. Mutually exclusive: green = raw pass, teal = clean-only.
@@ -2118,6 +2318,224 @@ for (const id of Object.keys(OVERLAYS)){
     if (!ok) e.target.checked = false;
   });
 }
+// ---- transport research layers and link review -----------------------------
+// One switch per transport in Research settings. Solid pins are confirmed
+// links; hollow pins are people with exactly one possible directory address
+// (not reviewed). The review panel walks the list one person at a time.
+const TL_COLORS = ['#9f1239', '#6d28d9', '#1d4ed8', '#b45309', '#0f766e', '#be185d'];
+const TL_LOCAL_KEY = 'lehmann.tlReview.v1';
+const tlIdx = {};
+const tlLayerOn = {};
+let tlLocal = {};
+try { tlLocal = JSON.parse(localStorage.getItem(TL_LOCAL_KEY) || '{}') || {}; } catch (e) { tlLocal = {}; }
+let tlEff = tlEffective(TRANSPORTS, tlLocal, tlIdx);
+let tlMarker = null;
+const tlRv = {t: null, filter: 'todo', i: 0};
+function tlColor(tid){ const n = parseInt(tid, 10); return TL_COLORS[((isNaN(n) ? 0 : n) - 1 + TL_COLORS.length) % TL_COLORS.length]; }
+function tlTransports(){ return Object.keys(TRANSPORTS.transports || {}).filter(x => TRANSPORTS.transports[x].people); }
+function tlTrLabel(tid){
+  const tr = TRANSPORTS.transports[tid] || {};
+  const de = LANG === 'de';
+  return t('tlLayerT', {transport: de ? (tr.label_de || tr.label) : tr.label, from: de ? (tr.from_de || tr.from) : tr.from,
+    to: tr.to, date: fmtDeportDate(tr.date)});
+}
+async function tlLoad(tid){
+  if (tlIdx[tid]) return tlIdx[tid];
+  const res = await fetch(TRANSPORTS.transports[tid].people);
+  if (!res.ok) throw new Error('no data');
+  tlIdx[tid] = tlIndex(tid, await res.json());
+  tlEff = tlEffective(TRANSPORTS, tlLocal, tlIdx);
+  return tlIdx[tid];
+}
+function tlSaveLocal(){
+  try { localStorage.setItem(TL_LOCAL_KEY, JSON.stringify(tlLocal)); } catch (e) {}
+  tlEff = tlEffective(TRANSPORTS, tlLocal, tlIdx);
+  for (const tid of Object.keys(tlIdx)) if (map.getSource('tl-' + tid)) map.getSource('tl-' + tid).setData(tlFeatures(tid, tlIdx[tid], tlEff));
+}
+async function tlSetLayer(tid, on){
+  try {
+    if (on){
+      await tlLoad(tid);
+      if (!map.getSource('tl-' + tid)){
+        const col = tlColor(tid);
+        map.addSource('tl-' + tid, {type: 'geojson', data: tlFeatures(tid, tlIdx[tid], tlEff)});
+        map.addLayer({id: 'tl-' + tid, type: 'circle', source: 'tl-' + tid,
+          paint: {'circle-radius': 6, 'circle-stroke-width': 2.5, 'circle-stroke-color': col,
+                  'circle-color': ['case', ['==', ['get', 'c'], 1], col, '#ffffff'], 'circle-opacity': 0.95}});
+      }
+    }
+    if (map.getLayer('tl-' + tid)) map.setLayoutProperty('tl-' + tid, 'visibility', on ? 'visible' : 'none');
+    tlLayerOn[tid] = on;
+    try { localStorage.setItem('lehmann.tlOn', JSON.stringify(Object.keys(tlLayerOn).filter(k => tlLayerOn[k]))); } catch (e) {}
+    return true;
+  } catch (err) {
+    alert(t('tlAlert'));
+    return false;
+  }
+}
+function tlOnList(){ return Object.keys(tlLayerOn).filter(k => tlLayerOn[k] && map.getLayer('tl-' + k)); }
+function tlBuildRows(){
+  const box = $('tlRows');
+  if (!box) return;
+  const ts = tlTransports();
+  let h = '';
+  for (const tid of ts)
+    h += '<div class="setrow"><input type="checkbox" id="tlOn-' + esc(tid) + '" data-tl-t="' + esc(tid) + '"' + (tlLayerOn[tid] ? ' checked' : '') + '>' +
+      '<label for="tlOn-' + esc(tid) + '"><b><span class="tl-dot" style="border-color:' + tlColor(tid) + '"></span>' + esc(tlTrLabel(tid)) + '</b>' +
+      '<small>' + esc(t('tlLayerD')) + '</small></label></div>';
+  if (ts.length)
+    h += '<div class="setrow"><button id="tlReviewBtn" class="tl-btn">' + esc(t('tlReviewOpen')) + '</button></div>';
+  box.innerHTML = h;
+}
+$('tlRows').addEventListener('change', async e => {
+  const tid = e.target.getAttribute('data-tl-t');
+  if (!tid) return;
+  const ok = await tlSetLayer(tid, e.target.checked);
+  if (!ok) e.target.checked = false;
+});
+$('tlRows').addEventListener('click', e => {
+  if (e.target.id === 'tlReviewBtn') { closeSheet(); tlOpenReview(); }
+});
+transportsReady.then(() => { tlEff = tlEffective(TRANSPORTS, tlLocal, tlIdx); tlBuildRows(); });
+
+function tlRecLines(g){
+  return g.r.map(r => '<div class="tl-rec">' + esc(r[0].slice(0, 4)) + ' · ' + esc(r[1]) + (r[2] ? ' <span class="tl-occ">(' + esc(r[2]) + ')</span>' : '') + '</div>').join('');
+}
+function tlAddrText(g){ return (g.st || '') + (g.hn ? ' ' + g.hn : '') + (g.d ? ', ' + g.d : ''); }
+function tlPersonHead(tid, p){
+  const n = tlNum(p);
+  const src = p.doc ? ' <a href="https://collections.arolsen-archives.org/en/document/' + encodeURIComponent(p.doc) +
+    '" target="_blank" rel="noopener">' + esc(t('tlListPage')) + '</a>' : '';
+  return '<div class="pp-name">' + esc(t('tlNo', {n: String(n)})) + ' · ' + esc(p.s) + (p.g ? ', ' + esc(p.g) : '') + '</div>' +
+    '<div class="pp-occ">' + (p.b ? esc(t('tlBorn', {date: fmtDeportDate(p.b)})) : '') + src + '</div>';
+}
+function tlStatusText(st){ return t('tlSt_' + st); }
+function openTlPopup(f){
+  const tid = f.properties.t, ix = tlIdx[tid];
+  const p = ix && ix.byN[f.properties.k];
+  if (!p) return;
+  const g = tlPinAddress(tid, p, tlEff);
+  const st = tlStatus(tid, p, tlEff);
+  let h = '<div class="pp"><div class="pp-meta" style="margin:0 0 4px">' + esc(tlTrLabel(tid)) + '</div>' + tlPersonHead(tid, p) +
+    (g ? '<div class="pp-addr">' + esc(tlAddrText(g)) + '</div>' : '') +
+    '<div class="tl-st tl-st-' + st + '">' + esc(tlStatusText(st)) + '</div>' + (g ? tlRecLines(g) : '') +
+    '<div class="pp-actbtns"><button class="pp-abtn" data-tl-review="' + esc(tlPk(tid, tlNum(p))) + '">' + esc(t('tlReviewThis')) + '</button></div></div>';
+  new mapboxgl.Popup({offset: 14, maxWidth: '300px'}).setLngLat(f.geometry.coordinates).setHTML(h).addTo(map);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-tl-review]');
+  if (!b) return;
+  const pk = b.getAttribute('data-tl-review');
+  const i = pk.indexOf(':');
+  tlOpenReview(pk.slice(0, i), pk.slice(i + 1));
+});
+
+// Review panel
+function tlQueueNow(){ return tlIdx[tlRv.t] ? tlQueue(tlRv.t, tlIdx[tlRv.t], tlEff, tlRv.filter) : []; }
+function tlPending(){ return Object.keys(tlLocal).length; }
+async function tlOpenReview(tid, n){
+  const ts = tlTransports();
+  if (!ts.length) return;
+  tid = tid || tlRv.t || ts[0];
+  try { await tlLoad(tid); } catch (e) { alert(t('tlAlert')); return; }
+  tlRv.t = tid;
+  const sel = $('tlRvT');
+  sel.innerHTML = ts.map(x => '<option value="' + esc(x) + '">' + esc(tlTrLabel(x)) + '</option>').join('');
+  sel.value = tid;
+  $('tlRvF').value = tlRv.filter;
+  if (n != null){
+    let q = tlQueueNow();
+    let i = q.findIndex(p => String(tlNum(p)) === String(n));
+    if (i < 0) { tlRv.filter = 'all'; $('tlRvF').value = 'all'; q = tlQueueNow(); i = q.findIndex(p => String(tlNum(p)) === String(n)); }
+    tlRv.i = Math.max(0, i);
+  }
+  $('tlReview').hidden = false;
+  tlRender();
+}
+function tlCloseReview(){
+  $('tlReview').hidden = true;
+  if (tlMarker) { tlMarker.remove(); tlMarker = null; }
+}
+function tlRender(){
+  const q = tlQueueNow();
+  if (tlRv.i >= q.length) tlRv.i = Math.max(0, q.length - 1);
+  const c = tlIdx[tlRv.t] ? tlCounts(tlRv.t, tlIdx[tlRv.t], tlEff) : {};
+  $('tlRvCounts').textContent = t('tlCounts', {confirmed: c.confirmed || 0, likely: c.likely || 0, several: c.several || 0, rejected: c.rejected || 0, nomatch: c.nomatch || 0});
+  const pend = tlPending();
+  $('tlRvPending').textContent = pend ? t('tlPending', {n: pend}) : t('tlNoPending');
+  $('tlRvDl').disabled = !pend;
+  $('tlRvClear').disabled = !pend;
+  const body = $('tlRvBody');
+  if (!q.length) { body.innerHTML = '<p class="tl-empty">' + esc(t('tlEmpty')) + '</p>'; return; }
+  const p = q[tlRv.i];
+  const pk = tlPk(tlRv.t, tlNum(p));
+  const st = tlStatus(tlRv.t, p, tlEff);
+  const chosen = tlEff.byPerson[pk] || [];
+  let h = '<div class="tl-prog">' + esc(t('tlProg', {i: tlRv.i + 1, n: q.length})) + '</div>' +
+    '<div class="tl-person" data-pk="' + esc(pk) + '">' + tlPersonHead(tlRv.t, p) + (p.f ? '<div class="tl-flags">' + esc(t('tlFlags', {f: p.f})) + '</div>' : '') + '</div>' +
+    '<div class="tl-st tl-st-' + st + '">' + esc(tlStatusText(st)) + (tlLocal[pk] ? ' · ' + esc(t('tlUnsaved')) : '') + '</div><div class="tl-cands">';
+  (p.a || []).forEach((g, i) => {
+    const on = g.r.some(r => chosen.includes(r[0]));
+    h += '<div class="tl-cand' + (on ? ' tl-chosen' : '') + '"><div class="tl-addr">' + esc(tlAddrText(g)) + '</div>' + tlRecLines(g) +
+      '<div class="tl-cbtns"><button class="tl-btn" data-act="show" data-i="' + i + '">' + esc(t('tlShow')) + '</button>' +
+      '<button class="tl-btn tl-pick" data-act="pick" data-i="' + i + '">' + esc(t('tlPick')) + '</button></div></div>';
+  });
+  if (!(p.a || []).length) h += '<p class="tl-empty">' + esc(t('tlNoCands')) + '</p>';
+  if (p.more) h += '<p class="tl-empty">' + esc(t('tlMore', {n: p.more})) + '</p>';
+  h += '</div><div class="tl-acts"><button class="tl-btn" data-act="prev">' + esc(t('tlBack')) + '</button>' +
+    '<button class="tl-btn" data-act="none">' + esc(t('tlNone')) + '</button>' +
+    (tlLocal[pk] ? '<button class="tl-btn" data-act="undo">' + esc(t('tlUndo')) + '</button>' : '') +
+    '<button class="tl-btn" data-act="next">' + esc(t('tlSkip')) + '</button></div>';
+  body.innerHTML = h;
+}
+// After a decision the person may leave the queue: move on to the first
+// person listed after them.
+function tlAdvanceFrom(p){
+  const after = x => x.n > p.n || (x.n === p.n && String(x.nx || '') > String(p.nx || ''));
+  const q = tlQueueNow();
+  const i = q.findIndex(after);
+  tlRv.i = i < 0 ? Math.max(0, q.length - 1) : i;
+}
+$('tlRvBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  const q = tlQueueNow();
+  const p = q[tlRv.i];
+  if (!p) return;
+  const pk = tlPk(tlRv.t, tlNum(p));
+  const act = b.getAttribute('data-act');
+  const g = (p.a || [])[+b.getAttribute('data-i')];
+  if (act === 'show' && g){
+    if (tlMarker) tlMarker.remove();
+    tlMarker = new mapboxgl.Marker({color: tlColor(tlRv.t)}).setLngLat([g.lo, g.la]).addTo(map);
+    map.flyTo({center: [g.lo, g.la], zoom: Math.max(map.getZoom(), 16.5)});
+    return;
+  }
+  if (act === 'pick' && g){ tlLocal[pk] = {a: g.r.map(r => r[0])}; tlSaveLocal(); tlAdvanceFrom(p); }
+  else if (act === 'none'){ tlLocal[pk] = {none: true}; tlSaveLocal(); tlAdvanceFrom(p); }
+  else if (act === 'undo'){ delete tlLocal[pk]; tlSaveLocal(); }
+  else if (act === 'prev'){ tlRv.i = Math.max(0, tlRv.i - 1); }
+  else if (act === 'next'){ tlRv.i = Math.min(q.length - 1, tlRv.i + 1); }
+  tlRender();
+});
+$('tlRvT').addEventListener('change', async e => {
+  try { await tlLoad(e.target.value); } catch (err) { alert(t('tlAlert')); return; }
+  tlRv.t = e.target.value; tlRv.i = 0; tlRender();
+});
+$('tlRvF').addEventListener('change', e => { tlRv.filter = e.target.value; tlRv.i = 0; tlRender(); });
+$('tlRvClose').addEventListener('click', tlCloseReview);
+$('tlRvDl').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(tlExport(TRANSPORTS, tlEff), null, 2) + '\n'], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'links.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$('tlRvClear').addEventListener('click', () => {
+  if (!confirm(t('tlClearAsk'))) return;
+  tlLocal = {}; tlSaveLocal(); tlRender();
+});
 // Restore persisted research settings once the map is up.
 map.on('load', async () => {
   $('setResearch').checked = showResearch();
@@ -2130,6 +2548,11 @@ map.on('load', async () => {
   let w = null;
   try { w = localStorage.getItem('lehmann.b2which') || null; } catch (e) {}
   if (w && B2LAYERS[w]) { await setB2Layer(w); syncB2Toggles(); }
+  let tlSaved = [];
+  try { tlSaved = JSON.parse(localStorage.getItem('lehmann.tlOn') || '[]') || []; } catch (e) {}
+  await transportsReady;
+  for (const tt of tlSaved) if (TRANSPORTS.transports[tt] && TRANSPORTS.transports[tt].people) await tlSetLayer(tt, true);
+  tlBuildRows();
 });
 
 function popupHTML(r){

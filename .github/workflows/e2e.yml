@@ -1,0 +1,33 @@
+# Runs the Cypress suite against the live site after each Pages deploy
+# (the Mapbox token only works on the production origin).
+name: e2e
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:
+jobs:
+  cypress:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Wait for the new version to be served
+        run: |
+          want=$(grep -o "SITE_VERSION = 'v[0-9.]*'" index.html | grep -o "v[0-9.]*")
+          for i in $(seq 1 30); do
+            got=$(curl -s https://mosheberman.github.io/VienneseDataCrunch/index.html | grep -o "SITE_VERSION = 'v[0-9.]*'" | grep -o "v[0-9.]*")
+            [ "$got" = "$want" ] && exit 0
+            sleep 20
+          done
+          echo "live site still on $got, expected $want"; exit 1
+      - run: npx cypress run
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
