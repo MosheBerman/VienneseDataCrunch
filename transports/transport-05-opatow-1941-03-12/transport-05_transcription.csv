@@ -1,0 +1,1002 @@
+list_no,page,doc_id,surname,given_names,birth_date,flags
+1,1,130500951,ZIEGLER,Benjamin Israel,1862-01-02,scan_unclear:surname faint
+2,1,130500951,ZIEGLER,Regina Sara,1881-06-14,scan_unclear:surname faint;index_differs:Regine
+3,1,130500951,PERNETZ,Hermann Israel,1884-05-26,scan_unclear:surname faint
+4,1,130500951,PERNETZ,Regine Sara,1888-07-02,scan_unclear:surname faint
+5,1,130500951,STRAUCH,Artur Israel,1893-10-21,index_differs:Arthur
+6,1,130500951,STRAUCH,Pessel Sara,1897-10-01,
+7,1,130500951,KUKU,Ides Sara,1875-03-12,scan_unclear:surname faint
+8,1,130500951,SCHNEEBALG,Riwke Sara,1899-09-30,scan_unclear:surname and given name faint
+9,1,130500951,LEMPERT,Emil Israel,1898-08-22,scan_unclear:surname faint
+10,1,130500951,KNINA,Martin Hans Israel,1899-06-27,scan_unclear:surname faint
+11,1,130500951,KNINA,Adele Sara,1870-11-09,scan_unclear:surname faint
+12,1,130500951,DEUTSCH,Max Israel,1874-01-16,
+13,1,130500951,DEUTSCH,Gertrude Sara,1901-12-03,
+14,1,130500951,DEUTSCH,Paul Israel,1924-05-29,
+15,1,130500951,GRÜNBERG,Nachmann,1893-01-02,scan_unclear:given name faint
+16,1,130500951,GRÜNBERG,Lea Sara,1891-10-12,scan_unclear:surname partly faint
+17,1,130500951,BIELER,Imre Israel,1911-06-08,
+18,1,130500951,BIELER,Charlotte Sara,1907-06-08,
+19,1,130500951,BIELER,Heinz Georg Israel,1937-07-24,
+20,1,130500951,HAMER,Jerem Israel,1876-08-22,scan_unclear:given name reads Iorem or Jerem;index_differs:index Jerem
+21,1,130500951,HAMER,Anna Sara,1880-10-06,scan_unclear:surname faint
+22,1,130500951,FRITZ,Leopold Israel,1879-10-14,scan_unclear:surname first letter faint
+23,1,130500951,FRITZ,Franziska Sara,1879-11-09,scan_unclear:faint
+24,1,130500951,HAAS,Arthur Israel,1888-07-29,
+25,1,130500951,HAAS,Fanny Sara,1890-01-14,
+26,1,130500951,HAAS,Kurt Israel,1928-11-19,
+27,1,130500951,ENGEL,Inatz Israel,1872-05-22,scan_unclear:surname faint;index_differs:Ignatz
+28,1,130500951,ENGEL,Adele Sara,1874-04-05,scan_unclear:surname and given name faint
+29,1,130500951,HIRSCHL,Rosalia Sara,1876-04-27,scan_unclear:surname faint
+30,1,130500951,HIRSCHL,Margarete Sara,1914-06-22,index_differs:Margarethe
+31,1,130500951,SCHÖNFELD,Rewka Sara,1869-09-10,scan_unclear:surname faint
+32,1,130500951,SCHILLER,Leopoldine Sara,1907-11-01,
+33,1,130500951,SCHILLER,Berthold Israel,1879-09-01,
+34,1,130500951,SCHILLER,Berta Sara,1881-09-25,
+35,1,130500951,POHORILLE,Lea Sara,1883-05-16,scan_unclear:surname faint
+36,1,130500951,BREITENFELD,Reisel,1876-07-18,"scan_unclear:surname faint, may read BRITENFELD"
+37,1,130500951,DIAMANT,Adolf Israel,1882-04-01,
+38,1,130500951,DIAMANT,Antonie Sara,1886-07-01,
+39,2,130500952,GLÜCKSMANN,Regina Sara,1858-05-30,
+40,2,130500952,GLÜCKSMANN,Anna Sara,1888-10-15,
+41,2,130500952,KRAUSZ,Hilda Sara,1898-03-03,
+42,2,130500952,KRAUSZ,Egon Israel,1930-07-28,
+43,2,130500952,KRAUSZ,Ilse Sara,1934-04-27,
+44,2,130500952,KRAUSZ,Jakob Israel,1895-10-26,
+45,2,130500952,KRAUSZ,Martha Sara,1930-10-17,
+46,2,130500952,KRAUSZ,Erwin Israel,1933-09-17,
+47,2,130500952,KRAUSZ,Leon Israel,1898-11-11,
+48,2,130500952,EBENSTEIN,Mordko Israel,1877-11-30,"scan_unclear:surname faint, given name reads Mosdko or Mordko"
+49,2,130500952,EBENSTEIN,Marjem Mincie Sara,1886-02-15,scan_unclear:surname and given names faint
+50,2,130500952,LÖFFELSTIEL,Mose,1895-01-22,
+51,2,130500952,LÖFFELSTEIL,Hedy,1933-06-14,index_differs:LÖFFELSTIEL
+52,2,130500952,LÖFFELSTIEL,Gittel,1902-09-14,
+53,2,130500952,GÜNSBERGER,Robert Israel,1887-11-21,scan_unclear:surname first letter faint
+54,2,130500952,GÜNSBERGER,Elsa Sara,1895-09-05,scan_unclear:surname and given name faint
+55,2,130500952,DIAMANT,Jakob Israel,1874-09-20,
+56,2,130500952,DIAMANT,Valerie Sara,1887-04-25,
+57,2,130500952,MOSES,Hermine Sara,1883-07-04,"scan_unclear:surname faint, year last digit faint"
+58,2,130500952,HIRSCH,Rosa Sara,1889-02-08,
+59,2,130500952,STERNSCHEIN,Alice Sara,1901-02-11,
+60,2,130500952,STERNSCHEIN,Liana Sara,1925-02-02,
+61,2,130500952,UNGIER,Hersch Leib Israel,1899-03-30,
+62,2,130500952,UNGIER,Neche Sara,1895-05-30,
+63,2,130500952,UNGIER,Ditta Sara,1926-07-04,
+64,2,130500952,UNGIER,Berta Sara,1929-01-28,
+65,2,130500952,GABOR,Frima Sara,1878-07-06,index_differs:Frime
+66,2,130500952,GABOR,Anna Sara,1911-05-19,
+67,2,130500952,HORNIG,Franziska,1878-09-09,
+68,2,130500952,GÖTZEL,Katharina Sara,1895-05-20,
+69,2,130500952,HASENÖHRL,Juliane,1904-07-07,scan_unclear:surname faint
+70,2,130500952,STEINBERGER,Robert,1868-10-29,scan_unclear:surname faint
+71,2,130500952,STEINBERGER,Johanna,1875-10-03,scan_unclear:surname faint
+72,2,130500952,BOKSER,Josef Leibisch Israel,1884-06-20,"scan_note:typed ""Jos."""
+73,2,130500952,BOKSER,Reisel,1887-12-13,
+74,2,130500952,HIRSCH,Hedlich Johanna,1874-01-26,"scan_unclear:""Hedlich"" may be a second name or maiden name;index_differs:index given name Johanna only"
+75,2,130500952,HUDES,Marie Sara,1872-02-28,
+76,2,130500952,HUDES,Josefine Sara,1889-01-28,
+77,2,130500952,ENGL,Filipp Israel,1867-05-09,index_differs:Pilipp
+78,2,130500952,ENGL,Amalia Sara,1871-09-23,
+79,2,130500952,HUTH,Rudolf Israel,1881-05-07,
+80,2,130500952,HUTH,Gisela Sara,1880-12-26,
+81,3,130500953,ARONOFF,Maier Israel,1873-01-11,scan_unclear:typed AROHOFF or ARONOFF;index_differs:given Meier
+82,3,130500953,ARONOFF,Rachel Sara,1880-05-12,scan_unclear:typed AROHOFF or ARONOFF;index_differs:given Rechel
+83,3,130500953,KLINGER,Irene Sara,1897-10-01,scan_unclear:surname faint
+84,3,130500953,SEIDL,Adolf Israel,1868-01-23,scan_unclear:surname faint
+85,3,130500953,SEIDL,Rudolfine Sara,1876-12-21,scan_unclear:surname faint
+86,3,130500953,HOFER,Lucie Sara,1886-01-28,
+87,3,130500953,HOFER,Hans Israel,1912-09-03,
+88,3,130500953,FIGDOR,Elsa Sara,1886-04-12,
+89,3,130500953,SCHIFFMANN r. GÜNSBERG,Taube,1889-04-28,"scan_note:""r."" = recte;index_differs:SCHIFFMANN RECTE GÜNSBERG"
+90,3,130500953,SCHIFFMANN r. GÜNSBERG,Kurt,1933-04-28,"scan_note:""r."" = recte;index_differs:SCHIFFMANN RECTE GÜNSBERG"
+91,3,130500953,PISK,Eduard Israel,1893-08-26,
+92,3,130500953,PISK,Helene Sara,1893-06-04,
+93,3,130500953,FUCHS,Adele Sara,1905-02-15,
+94,3,130500953,FUCHS,Berta Sara,1931-12-26,
+95,3,130500953,KURZBOCK,Jankiel Israel,1878-06-07,scan_unclear:KURZBOCK or KURZROCK;index_differs:KURZROCK
+96,3,130500953,KURZBOCK,Rechel,1880-02-17,scan_unclear:KURZBOCK or KURZROCK;index_differs:KURZROCK
+97,3,130500953,SMILOVITZ,Franziska Sara,1902-11-01,scan_unclear:surname faint
+98,3,130500953,SMILOVITZ,Adolf Israel,1923-09-08,
+99,3,130500953,SMILOVITZ,Ernestine Sara,1926-03-29,
+100,3,130500953,JACKER,Malka Sara,1887-08-25,scan_unclear:Malka or Halka
+101,4,130500954,POLLAK,Gertrude Sara,1906-03-13,
+102,4,130500954,POLLAK,Irma Sara,1880-02-25,"scan_unclear:given Irma or Irene, date faint;index_differs:given Irene"
+103,4,130500954,KOHN,Edelbert Israel,1885-05-04,scan_unclear:day and month faint
+104,4,130500954,KOHN,Berta Sara,1894-12-26,scan_unclear:year overtyped
+105,4,130500954,SCHIFFMILLER,Anna Sara,1889-01-14,scan_unclear:surname faint
+106,4,130500954,SCHIFFMILLER,Charlotte Sara,1924-12-23,scan_unclear:surname faint
+107,4,130500954,MÜCK,Therese Sara,1888-07-24,scan_unclear:surname faint
+108,4,130500954,KERNER,Leon Israel,1888-01-28,scan_unclear:surname faint
+109,4,130500954,ROTHMÜLLER,Ida Sara,1892-05-31,scan_unclear:surname faint
+110,4,130500954,SCHIFFER,Basia Sara,1907-07-25,scan_unclear:surname and given faint
+111,4,130500954,SCHIFFER,Kurt Ludwig Israel,1938-01-16,scan_unclear:surname faint
+112,4,130500954,FRANK,Fanny Sara,1874-09-09,scan_unclear:surname faint
+113,4,130500954,ABEND,Adle Sara,1899-10-23,scan_unclear:surname faint;index_differs:given Adele
+114,4,130500954,ABEND,Susanne Sara,1927-07-09,scan_unclear:surname faint
+115,4,130500954,STARK,Karl Israel,1904-11-12,scan_unclear:day 12 or 13
+116,4,130500954,STARK,Toni Sara,1918-05-28,scan_unclear:surname faint
+117,4,130500954,PREISZ,Ernst Israel,1924-09-18,scan_unclear:surname nearly illegible
+118,4,130500954,REICHEL,Irene Sara,1897-06-02,scan_unclear:surname faint
+119,4,130500954,HOHENBERG,Elsa Sara,1927-03-25,scan_unclear:surname and given faint
+120,4,130500954,MÜHLRAD,Pauline Sara,1904-01-08,scan_unclear:surname nearly illegible
+121,4,130500954,NOWAK,Richard Israel,1888-09-21,scan_unclear:given faint
+122,4,130500954,NOWAK,Hermine Sara,1864-08-19,
+123,4,130500954,FELLER,Margarethe Sara,1901-04-08,scan_unclear:surname faint
+124,4,130500954,FÜRST,Margarethe Sara,1878-03-16,scan_unclear:date faint
+125,4,130500954,SALZER,Ludwig Israel,1897-10-10,scan_unclear:surname faint
+126,4,130500954,WILLNER,Jakob Israel,1892-09-01,scan_unclear:surname faint
+127,4,130500954,DEUTSCH,Bernat Israel,1876-06-02,scan_unclear:given faint
+128,4,130500954,DEUTSCH,Riza Sara,1877-10-12,scan_unclear:given faint
+129,4,130500954,DEUTSCH,Elisabeth Sara,1911-05-28,scan_unclear:given faint
+130,4,130500954,TERNER,Ernestine Sara,1908-02-08,scan_unclear:surname faint
+131,4,130500954,ABEND,Berl Bernhard Israel,1881-07-14,scan_unclear:surname faint
+132,4,130500954,ABEND,Golde Sara,1884-12-04,scan_unclear:surname faint
+133,5,130500955,PECZENIK,Johanna Sara,1863-02-11,
+134,5,130500955,PECZENIK,Richard Israel,1900-03-18,
+135,5,130500955,TARAN,Frieda Sara,1902-01-29,
+136,5,130500955,TARAN,Anita Sara,1936-06-28,
+137,5,130500955,KÖLZ,Olga Sara,1892-09-10,
+138,5,130500955,BERGER,Bernhard Israel,1884-05-21,scan_unclear:surname faint
+139,5,130500955,RUBINSTEIN,Friedrich Israel,1881-02-27,
+140,5,130500955,RUBINSTEIN,Franziska Sara,1877-03-28,
+141,5,130500955,PECKER,Friedrich Israel,1909-03-28,
+142,5,130500955,PECKER,Stella Sara,1916-06-09,
+143,5,130500955,POLITZER,Alfred Israel,1884-06-24,
+144,5,130500955,LAUB,Rosa Sara,1888-04-14,
+145,5,130500955,SPRINGER,Ernst Israel,1883-05-08,
+146,5,130500955,SPRINGER,Amalie Sara,1902-01-04,
+147,5,130500955,HAINSFURTH,Erwin Israel,1878-01-25,
+148,5,130500955,HAINSFURTH,Vilma Sara,1890-01-09,
+149,5,130500955,WEISBERG,Berta Sara,1903-03-10,
+150,5,130500955,PICK,Max Israel,1906-08-21,
+151,5,130500955,PICK,Janka Sara,1882-07-23,
+152,5,130500955,SINGER,Emil Israel,1870-11-27,
+153,5,130500955,SINGER,Adele Sara,1874-10-04,
+154,5,130500955,ELLENBERG,Gisela Sara,1897-07-04,scan_unclear:surname first letters faint
+155,5,130500955,ELLENBERG,Hermine Sara,1900-04-08,
+156,5,130500955,KOHN,Bernhard Israel,1883-11-17,
+157,5,130500955,KOHN,Friederike Sara,1887-10-31,
+158,5,130500955,KOHN,Liselotte Sara,1923-03-29,scan_unclear:year 1923 or 1925;index_differs:1925-03-29
+159,5,130500955,GRAD,Arthur Israel,1905-06-18,scan_unclear:year 1905 or 1903;index_differs:1903-06-18
+160,5,130500955,GRAD,Esther Sara,1902-09-20,
+161,5,130500955,TANNENZAPF,Rosie Sara,1890-01-09,scan_unclear:surname faint;index_differs:given Rosi
+162,5,130500955,DEUTSCH,Frieda Sara,1908-04-05,
+163,5,130500955,DEUTSCH,Ilse Sara,1937-06-22,
+164,5,130500955,DEUTSCH,Walter Israel,1938-10-21,
+165,5,130500955,FRIED,Marie Sara,1875-12-04,
+166,6,130500956,KEISELS,Moses Israel,1880-12-08,scan_unclear:surname reads MEISELS or KEISELS
+167,6,130500956,KEISELS,Edith Sara,1917-12-24,scan_unclear:surname reads MEISELS or KEISELS
+168,6,130500956,SCHEUER,Josefine Sara,1921-06-25,scan_unclear:surname reads SCHNUER or SCHEUER
+169,6,130500956,SCHNEIDER,Anna Sara,1867-11-14,scan_unclear:surname faint
+170,6,130500956,HERMANN,Josefine Sara,1879-10-20,scan_unclear:surname faint
+171,6,130500956,TELTSCHER,Margarethe Sara,1885-04-28,scan_unclear:surname faint
+172,6,130500956,TAUSSIG,Josef Israel,1900-01-14,
+173,6,130500956,TAUSSIG,Olga Sara,1895-10-31,
+174,6,130500956,SCHWARZ,Rosine Sara,1881-03-23,scan_unclear:surname faint
+175,6,130500956,KATZ,Feige Sara,1890-08-07,scan_unclear:month faint
+176,6,130500956,STERN,Salomon Israel,1874-02-20,scan_unclear:surname faint
+177,6,130500956,STERN,Elsa Sara,1884-06-30,scan_unclear:surname faint
+178,6,130500956,WALKER,Sofie Sara,1876-06-23,scan_unclear:surname nearly illegible
+179,6,130500956,HERRMANN,Richard Israel,1855-12-12,scan_unclear:surname faint
+180,6,130500956,HERRMANN,Hedwig Sara,1874-07-24,scan_unclear:surname faint
+181,6,130500956,SZTRUBEL,Chaje Sara,1878-04-18,scan_unclear:surname nearly illegible
+182,6,130500956,FREUND,Esther Sara,1889-02-14,scan_unclear:surname faint
+183,6,130500956,DUSCHINSKY,Sigmund Israel,1871-06-01,scan_unclear:surname nearly illegible
+184,6,130500956,DUSCHINSKY,Etelka Sara,1867-04-10,scan_unclear:surname and given nearly illegible
+185,6,130500956,STEINER,Valerie Sara,1877-12-18,scan_unclear:surname faint
+186,6,130500956,ATLAS,Hildegard Sara,1910-05-26,
+187,6,130500956,ROSENBAUM,Rachel,1885-01-27,"scan_unclear:surname faint, given Rachel or Rochel;scan_note:no Sara typed"
+188,6,130500956,LABINER,Markus Israel,1873-09-24,scan_unclear:surname faint
+189,6,130500956,HOROWITZ,Isaak,1881-09-29,scan_unclear:surname faint;scan_note:no Israel typed
+190,6,130500956,ROBITSCHEK,Arthur Israel,1892-12-01,scan_unclear:surname faint
+191,6,130500956,ROBITSCHEK,Arabella Sara,1897-06-30,scan_unclear:surname faint;index_differs:given Arabelle
+192,6,130500956,ROBITSCHEK,Gerda Sara,1930-10-15,scan_unclear:surname faint
+193,6,130500956,CZESCHER,Adolf Israel,1886-09-11,scan_unclear:surname faint
+194,6,130500956,CZESCHER,Klara Sara,1888-07-25,scan_unclear:surname faint
+195,6,130500956,SENIS,Heinrich Israel,1888-05-28,scan_unclear:surname faint
+196,6,130500956,WINDSCHAUER,David Israel,1885-06-29,scan_unclear:surname nearly illegible
+197,6,130500956,ALBIN,Moses,1909-09-30,scan_unclear:surname faint;scan_note:no Israel typed
+198,6,130500956,GEWÜRZ,Schulim Inda,1882-12-16,"scan_unclear:surname nearly illegible, second given name reads Inda;index_differs:given Schulim"
+199,6,130500956,GEWÜRZ,Amalie Sara,1893-03-23,scan_unclear:surname nearly illegible
+200,6,130500956,APFELSCHNITT,Therese,1883-04-28,scan_unclear:surname faint;index_differs:given Theresa
+201,7,130500957,LIEBESNY,Helene Sara,1892-03-20,
+202,7,130500957,CHLAMTALSCH,Emma Sara,1885-03-25,scan_note:number typed with 2 that looks like 3
+203,7,130500957,WEINBERG,Anna Sara,1894-02-13,scan_unclear:first letter faint
+204,7,130500957,LÖWENSOHN,Johanna Sara,1886-12-09,scan_note:typed LOWENSOHN without umlaut
+205,7,130500957,JELLENKO,Adolf Israel,1888-09-01,
+206,7,130500957,JELLENKO,Cilli Sara,1889-06-03,
+207,7,130500957,JELLENKO,Lilly Sara,1924-10-20,scan_unclear:year 1924 or 1934
+208,7,130500957,SEGALL,Adele Sara,1861-10-06,
+209,7,130500957,BEER,Max Israel,1880-08-19,
+210,7,130500957,BEER,Ernestine Sara,1881-10-22,
+211,7,130500957,BRANDEIS,Friedrich Israel,1903-12-11,
+212,7,130500957,TILLEMANN,Chaje Sara,1870-08-18,
+213,7,130500957,BRANDEIS,Geza Israel,1865-02-27,
+214,7,130500957,BRANDEIS,Camilla Sara,1881-01-24,
+215,7,130500957,GOTTHELFSMANN,Aron Wolf Israel,1880-12-25,
+216,7,130500957,GOTTHELFSMANN,Jetti Sara,1893-03-16,
+217,7,130500957,GOTTHELFSMANN,Nelly Sara,1925-12-31,scan_unclear:year 1925 or 1935
+218,7,130500957,SCHORR,Ida Sara,1878-03-17,scan_unclear:surname faint
+219,7,130500957,GYORI,Anton Zoltan Israel,1879-09-29,"scan_note:typed ""Isr."" before the given names;index_differs:GYÖRI Anton Soltan"
+220,7,130500957,KYRALI,Regine Sara,1876-09-15,index_differs:KIRALY
+221,7,130500957,KLEIN,Betti Sara,1874-04-06,
+222,7,130500957,REISS,Hermine Sara,1875-01-09,scan_unclear:surname faint
+223,7,130500957,BACHELES,Berta Sara,1869-09-07,
+224,7,130500957,GRÜNTHAL,Henriette Sara,1890-07-28,
+225,7,130500957,NIEMIEC,Irma Sara,1868-05-07,scan_unclear:NIEMIEC or NIEMIEO;index_differs:NIMIEC
+226,7,130500957,STEINBERGER,Oskar Israel,1883-12-15,scan_unclear:surname faint
+227,7,130500957,ÖSTERREICHER,Katharine Sara,1860-12-15,scan_unclear:given reads Katharine or Katharíene
+228,7,130500957,STÖGER,Max Israel,1873-09-14,scan_unclear:surname overtyped
+229,7,130500957,BADER,Leon Israel,1886-02-28,
+230,7,130500957,BADER,Markus Israel,1921-04-16,
+231,7,130500957,BARBER,Stefan Israel,1882-04-02,
+232,8,130500958,BERNSTEIN,Adolf Israel,1878-04-23,
+233,8,130500958,KAUFMANN,Josef Israel,1879-04-15,"scan_note:typed ""Jodef"""
+234,8,130500958,STECKERL,Mathilde Sara,1877-03-13,index_differs:STEKERL
+235,8,130500958,BERGNER,Salomon Israel,1872-06-19,"scan_note:typed ""Sal."""
+236,8,130500958,PHILIP,Martha Sara,1880-11-13,
+237,8,130500958,DEUTSCH,Karoline Sara,1889-11-16,"scan_note:typed ""Karolene"""
+238,8,130500958,TORBE,Jakob Israel,1892-03-17,
+239,8,130500958,FISCHER,Heinrich Israel,1872-01-30,
+240,8,130500958,FISCHER,Hermine Sara,1874-05-01,
+241,8,130500958,LÖFFELHOLZ,Rachel,1883-11-18,
+242,8,130500958,LÖFFELHOLZ,Rebekka Sara,1918-11-02,
+243,8,130500958,ENOCH,Max Israel,1892-09-16,"scan_note:pair 243-244 typed twice; first copy gives Sara 2.11.1918 (same as 242), second 15.6.1880; index has one pair"
+244,8,130500958,ENOCH,Sara,1880-06-15,scan_note:first typed copy gives 2.11.1918
+245,8,130500958,KYRALY,Ella Sara,1878-05-01,index_differs:KIRALY
+246,8,130500958,DEUTSCH,Josefine Sara,1860-03-14,
+247,8,130500958,BERTISCH,Josef Israel,1874-08-01,
+248,8,130500958,BERTISCH,Frieda Sara,1876-05-04,
+249,8,130500958,ROSENTHAL,Wilhelm Israel,1876-05-04,
+250,8,130500958,ROSENTHAL,Lina Sara,1874-10-30,
+251,8,130500958,SPIEGLER,Rosa Sara,1879-02-13,"scan_unclear:surname faint, index SPIEGLER"
+252,8,130500958,DEUTSCH,Emanuel Israel,1875-07-17,
+253,8,130500958,DEUTSCH,Therese Sara,1874-08-09,
+254,8,130500958,KLAUSENER,Irene Sara,1920-12-03,
+255,8,130500958,WOLLNER,Karl Israel,1875-12-30,"scan_unclear:first letter faint, index WOLLNER"
+256,8,130500958,FEITL,Elsa Sara,1897-01-13,
+257,8,130500958,KESTLER,Max Israel,1869-08-24,
+258,8,130500958,KESTLER,Friederike Sara,1883-05-20,
+259,8,130500958,ROSENTHAL,Max Israel,1875-07-03,
+260,8,130500958,BRÜCKNER,Jeanette Sara,1862-05-21,scan_unclear:surname partly faint
+261,8,130500958,REITMANN,Simon Israel,1875-11-24,
+262,8,130500958,REITMANN,Selma Sara,1880-11-21,
+263,8,130500958,OSSMANN,Ernst Israel,1906-11-10,
+264,8,130500958,OSSMANN,Sofie Sara,1873-01-26,
+265,9,130500959,BRUCKNER,Mathilde Sara,1876-02-02,scan_unclear:BRUCKNER or BRÜCKNER
+266,9,130500959,BELLAK,Camilla Sara,1873-03-28,
+267,9,130500959,TREIBEL,Arthur Israel,1889-11-12,
+268,9,130500959,TREIBEL,Vilma Sara,1891-03-10,
+269,9,130500959,TREIBEL,Ilse Sara,1927-03-28,
+270,9,130500959,TREIBEL,Kurt Israel,1924-12-26,
+271,9,130500959,DEUTSCH,Alexander Israel,1870-12-22,
+272,9,130500959,DEUTSCH,Rosa Sara,1874-04-20,
+273,9,130500959,APFELSCHNITT,Rachel,1892-09-01,
+274,9,130500959,APFELSCHNITT,Ruth Sara,1925-03-10,
+275,9,130500959,DEUTSCH,Hermann Israel,1870-02-10,
+276,9,130500959,DEUTSCH,Therese Sara,1870-09-16,
+277,9,130500959,BLUMENFELD,Rosa Sara,1887-11-21,
+278,9,130500959,GLASBERG,Anna Sara,1886-03-18,"scan_note:typed ""Annna"""
+279,9,130500959,REICH,Jeanette Sara,1893-05-11,
+280,9,130500959,WEISS,Aron Israel,1871-09-22,
+281,9,130500959,WEISS,Anna Sara,1871-09-04,
+282,9,130500959,WEISS,Hermann Israel,1879-04-18,
+283,9,130500959,WEISS,Elsa Sara,1888-01-08,
+284,9,130500959,DEUTSCH,Rosalia Sara,1878-01-03,
+285,9,130500959,REISS,Hanni Sara,1872-05-14,
+286,9,130500959,FISCHL,Wilhelm Israel,1876-04-13,scan_note:number typed like 288
+287,9,130500959,FISCHL,Adelheid Sara,1882-11-01,
+288,9,130500959,BLAU,Irene Sara,1900-06-20,
+289,9,130500959,BLAU,Marianne Sara,1934-03-11,
+290,9,130500959,HESSKY,Betti Sara,1872-01-01,
+291,9,130500959,RENZER,Osias Israel,1874-12-11,
+292,9,130500959,RENZER,Schlamie Israel,1886-10-10,"scan_note:typed ""Schlamic"""
+293,9,130500959,RENZER,Berta Sara,1924-04-19,
+294,9,130500959,RENZER,Rosa Sara,1925-04-27,
+295,9,130500959,SCHWARZ,Hilde Sara,1917-07-23,
+296,9,130500959,SCHWARZ,Rosa Sara,1893-08-29,
+297,9,130500959,SCHWARZ,Fanny Sara,1909-03-29,scan_note:number typed like 307
+298,9,130500959,NEUMANN,Anna Sara,1903-12-07,"scan_note:typed ""Annna"""
+299,9,130500959,WERTHEIMER,Bertha Sara,1881-12-08,index_differs:Berta
+300,9,130500959,GEFNER,Marie Sara,1885-01-13,scan_unclear:first letter G or O
+301,10,130500960,DAUBER,Baruch,1874-07-26,
+302,10,130500960,DAUBER,Franziska Sara,1926-09-25,
+303,10,130500960,BRÜCK,Ernestine Sara,1901-05-18,index_differs:BRUCK
+304,10,130500960,BECK,Josef Israel,1872-07-30,
+305,10,130500960,BECK,Mina Sara,1868-02-15,
+306,10,130500960,ROSNER,Karl Israel,1879-06-04,
+307,10,130500960,GLANZBERG,Eugenie Sara,1892-03-18,
+308,10,130500960,WURZEL,Max Israel,1895-08-21,
+309,10,130500960,SINGER,Johanna Sara,1878-11-05,
+310,10,130500960,MAYER,Helene Sara,1879-01-21,
+311,10,130500960,TACHNER,Selma Feige,1874-10-26,"scan_unclear:first given name, index Selma"
+312,10,130500960,SINGER,Friederike Sara,1908-09-15,
+313,10,130500960,WASSERMÜHL,Feiwel,1881-??-?? (1881),"date_partial:year only typed, index has no date"
+314,10,130500960,SCHÖNBLÜTH,Isidor,1886-09-29,
+315,10,130500960,GROSSMANN,Wilhelm Israel,1886-08-13,
+316,10,130500960,TEICHMANN,Berta Sara,1891-09-10,
+317,10,130500960,NEUBERG,Mindel,1876-02-08,
+318,10,130500960,REDLICH,Philippine Sara,1867-02-25,
+319,10,130500960,BAUMHORN,Johanna Sara,1874-02-22,
+320,10,130500960,SILBER,Meschulim Max Israel,1882-08-05,
+321,10,130500960,SOBOL,Chil Israel,1877-11-28,index_differs:Chill
+322,10,130500960,SOBOL,Perle Sara,1877-01-15,
+323,10,130500960,LÖWY,Georg Israel,1876-03-30,
+324,10,130500960,BERNHAUT,Josef Israel,1869-09-02,
+325,10,130500960,BERNHAUT,Lifsche Sara,1875-10-13,
+326,10,130500960,WIESELBERG,Cypora Sara,1903-02-07,
+327,10,130500960,WIESELBERG,Klara Sara,1905-01-09,
+328,10,130500960,ESKENASY,David Israel,1865-12-01,index_differs:ESKENASI
+329,10,130500960,ESKENASY,Sara,1874-07-25,index_differs:ESKENASI
+330,10,130500960,NEUDA,Rosa Sara,1877-07-08,
+331,10,130500960,STORCH,Margarethe Sara,1868-12-26,
+332,10,130500960,ENGELMANN,Geza Israel,1883-12-05,
+333,10,130500960,ENGELMANN,Ernestine Sara,1875-10-01,
+334,10,130500960,FREY,Selma Sara,1880-01-17,
+335,10,130500960,SCHWARZ,Hersch Israel,1879-01-22,
+336,10,130500960,SCHWARZ,Katharina Sara,1876-12-03,
+337,10,130500960,SCHWARZ,Stefanie Sara,1901-05-01,
+338,10,130500960,ESKREIS,Michel Israel,1868-03-15,
+339,10,130500960,ESKREIS,Ida Sara,1867-11-22,
+340,11,130500961,GLASS,Tratel Sara,1867-02-20,
+341,11,130500961,DEUTSCH,Karl Israel,1896-06-24,
+342,11,130500961,DEUTSCH,Paula Sara,1890-06-12,
+343,11,130500961,VOGEL,Irma Sara,1886-01-20,
+344,11,130500961,RENDELSTEIN,Rosna Sara,1913-08-20,scan_unclear:given name Rosna or Rosa
+345,11,130500961,CHARMATZ,Leontine Sara,1873-01-13,
+346,11,130500961,CHARMATZ,Flora Sara,1869-03-17,
+347,11,130500961,GLAUBER,Zelma,1905-02-11,
+348,11,130500961,DYM,Gisela Sara,1904-09-14,
+349,11,130500961,DYM,Alfred Israel,1937-01-16,
+350,11,130500961,DYM,Samuel Israel,1939-09-10,
+351,11,130500961,BRÜCKNER,Bela Israel,1888-06-01,
+352,11,130500961,BUTSCHOWITZ,Berta Sara,1871-07-20,
+353,11,130500961,FLASCHNER,Richard Israel,1897-01-16,
+354,11,130500961,FLASCHNER,Blanka Sara,1897-08-02,
+355,11,130500961,FLASCHNER,Gustav Israel,1923-01-22,
+356,11,130500961,GRÜNBERG,Osias Israel,1879-10-07,
+357,11,130500961,GRÜNBERG,Anna Sara,1879-08-10,
+358,11,130500961,STEINER,Susanne Sara,1930-12-15,
+359,11,130500961,STEINER,Ida Sara,1908-06-21,
+360,11,130500961,RÖSSLER,Scheindel Sara,1885-11-28,"scan_note:typed ""Scheindel"" as Soheindel"
+361,11,130500961,KRIESER,Josef Israel,1878-01-05,
+362,11,130500961,ENGEL,Regina Sara,1874-10-01,
+363,11,130500961,KRIEGSMAN,Itta Sara,1887-02-12,
+364,11,130500961,ORLIK,Jenny Sara,1874-12-07,
+365,11,130500961,VOGELHUT,Hermann Israel,1872-12-24,
+366,11,130500961,BRÜLL,Ignaz Israel,1876-02-27,
+367,11,130500961,BRÜLL,Eugen Israel,1883-08-06,"scan_note:followed by ""Jehö"", meaning unclear"
+368,11,130500961,SOJKA,Emma Sara,1877-02-11,
+369,11,130500961,REICHMANN,Mates Israel,1875-02-04,
+370,11,130500961,CHASKALOWICZ,Hilde Sara,1906-01-21,
+371,11,130500961,CHASKALOWICZ,Else Sara,1879-11-07,
+372,11,130500961,SCHLAMOWICZ,Manes Israel,1880-01-31,
+373,11,130500961,SCHLAMOWICZ,Fanny Sara,1883-12-14,
+374,11,130500961,EINSLE,Gisela Sara,1876-08-24,scan_unclear:surname EINSLE or EINZLE
+375,11,130500961,POLLACSEK,Friedrich Israel,1877-06-06,
+376,11,130500961,BREINER,Adelheid Sara,1874-10-20,
+377,11,130500961,POLLAK,Philomena Sara,1873-03-28,
+378,11,130500961,SINGER,Mathilde Sara,,"scan_unclear:last year digit overtyped, 1871 or 1872;date_partial:28.11.187?"
+379,11,130500961,WINKLER,Siegfried Israel,1872-09-07,
+380,11,130500961,WINKLER,Jeanette Sara,1876-06-17,
+381,11,130500961,SCHACHERL,Hermine Sara,1878-04-04,
+382,11,130500961,JEKEL,Mindel,1876-10-09,
+383,11,130500961,FLEISCHER,Siegfried Israel,1877-02-01,
+384,11,130500961,FLEISCHER,Elisabeth Sara,1876-03-18,scan_note:added in a different typeface
+385,12,130500962,OSTEN,Hermine Sara,1885-12-28,
+386,12,130500962,BACHL,Irma Sara,1893-02-06,"scan_unclear:surname faint, read BACHL"
+387,12,130500962,QUARTNER,Abraham Israel,1879-06-05,
+388,12,130500962,FEIGL,Otto Israel,1874-08-03,
+389,12,130500962,TROMMER,Arthur Israel,1895-05-10,
+390,12,130500962,DICKER,Heinrich Israel,1865-03-10,"scan_note:typed ""Heirich"""
+391,12,130500962,DICKER,Anna Sara,1881-12-01,
+392,12,130500962,WEISS,Gisela Sara,1875-10-01,
+393,12,130500962,RANZENHOFER,Berta Sara,1864-02-02,
+394,12,130500962,EPSTEIN,Margarete Sara,1904-05-01,
+395,12,130500962,EPSTEIN,Anna Sara,1907-12-23,
+396,12,130500962,SCHELLER,Sabine Sara,1878-01-06,
+397,12,130500962,STÖCKL,Josefine Sara,1878-02-21,
+398,12,130500962,LÖWY,Barbara Sara,1890-10-07,
+399,12,130500962,KETSCHKEMET,Ernestine Sara,1903-10-02,
+400,12,130500962,KETSCHKEMET,Kamilla Sara,1878-03-25,
+401,13,130500963,LAZER,Chaje,1898-01-14,index_differs:LAZAR
+402,13,130500963,ENGLER,Hermann Israel,1868-04-18,
+403,13,130500963,DICKER,Moritz Israel,1882-10-10,
+404,13,130500963,DICKER,Süssel Sara,1882-08-25,
+405,13,130500963,BORNSTEIN,Rozia Sara,1871-04-21,index_differs:Rosia
+406,13,130500963,ENGLER,Rebekka Sara,1875-06-20,
+407,13,130500963,BORNSTEIN,Ella Sara,1897-07-08,
+408,13,130500963,SCHNUTZER,Margarete Sara,1900-01-05,
+409,13,130500963,BERGER,Karl Israel,1870-01-25,
+410,13,130500963,BERGER,Katalin Sara,1883-12-23,
+411,13,130500963,BÖHM,Leopold Israel,1880-03-23,"scan_note:number written ""411.4"""
+412,13,130500963,BÖHM,Siedonie Sara,1888-01-13,index_differs:Sidonie
+413,13,130500963,BÖHM,Paul Israel,1923-03-25,
+414,13,130500963,DEUTSCH,Bernhard Israel,1859-10-15,
+415,13,130500963,DEUTSCH,Luise Sara,1894-03-09,
+416,13,130500963,STADLER,Grete Sara,1893-01-16,"scan_note:typed ""Grte"""
+417,13,130500963,STADLER,Paul Israel,1922-11-05,
+418,13,130500963,ROSENWASSER,Jakob Israel,1875-12-05,scan_unclear:year overtyped 1875 or 1876
+419,13,130500963,ROSENWASSER,Julie Sara,1879-04-18,
+420,13,130500963,LINSKER,Else Sara,1886-05-24,index_differs:Elsa
+421,13,130500963,MÜLLER,Otto Israel,1875-07-06,
+422,13,130500963,MÜLLER,Martha Sara,1878-08-14,
+423,13,130500963,MÜLLER,Erich Israel,1936-04-12,
+424,13,130500963,KRYS,Israel,1878-01-02,"scan_note:no given name typed, only ""Isr."""
+425,13,130500963,KRYS,Erna Sara,1896-07-27,
+426,13,130500963,KRYS,Peter Israel,1933-05-19,
+427,13,130500963,REISZMANN,Isak Israel,1864-04-15,
+428,13,130500963,REISZMANN,Fanny Sara,1871-05-08,
+429,13,130500963,ENGEL,Salomon Israel,1880-03-01,index_differs:Salamon
+430,13,130500963,ENGEL,Selma Sara,1886-12-08,
+431,13,130500963,GRÜNBAUM,Ernestine Sara,1904-05-29,
+432,13,130500963,GRÜNBAUM,Mindel Sara,1868-05-19,
+433,13,130500963,ROSENZWEIG,Ella Sara,1896-11-28,
+434,14,130500964,SCHARF,Race Sara,1876-06-20,
+435,14,130500964,CHERI,Pessie Sara,1876-06-11,
+436,14,130500964,BRAND,Scheindel Israel,1884-11-12,"scan_unclear:day overtyped, read 12 with index;index_differs:given Scheidel"
+437,14,130500964,BEREITER,Hermine Sara,1877-07-26,
+438,14,130500964,WÜRZBURGER,Ignatz Israel,1878-09-05,index_differs:WURZBURGER
+439,14,130500964,LEICHT,Rosa Sara,1881-03-31,
+440,14,130500964,LEICHT,Charlotte Sara,1868-02-03,
+441,14,130500964,WOLFSOHN,Scheine Sara,1893-11-06,
+442,14,130500964,HISS,Rosa Sara,1870-02-22,
+443,14,130500964,RADNITZ,Margarete Sara,1886-03-25,
+444,14,130500964,SCHWARZ,Rebekka Sara,1884-02-08,
+445,14,130500964,GEHORSAM,Friedrich Israel,1870-05-30,"scan_note:typed ""Briedrich"""
+446,14,130500964,GEHORSAM,Regine Sara,1875-08-02,
+447,14,130500964,HACKER,Katharine Sara,1894-03-10,
+448,14,130500964,HACKER,Friedrich Israel,1925-05-20,
+449,14,130500964,BERG,Klara Sara,1875-08-08,
+450,14,130500964,KLEIN,Helene Sara,1895-02-12,
+451,14,130500964,NAGEL,Rosa Sara,1870-07-15,
+452,14,130500964,GEIDUSCHEK,Eva Sara,1876-11-10,
+453,14,130500964,KELLER,Israel,1884-09-24,"scan_note:no given name typed, only Isr."
+454,14,130500964,GELBER,Basche,1870-03-14,scan_note:no Sara typed
+455,14,130500964,GELBER,Chane,1901-11-30,scan_note:no Sara typed
+456,14,130500964,LÖWY,Mandor Israel,1884-10-28,index_differs:given Mondor
+457,14,130500964,SEGALL,Sofie Sara,1887-06-02,
+458,14,130500964,FORSTER,Lea Sara,1892-07-16,
+459,14,130500964,SCHAUFELD,Hedwig Israel,1885-01-02,scan_note:Isr. typed after a woman's name
+460,14,130500964,SIEGER,Rosa Sara,1893-03-26,"scan_unclear:first letter overtyped, read with index"
+461,14,130500964,HARTMANN,Sandor Israel,1874-04-13,
+462,14,130500964,HARTMANN,Arnold Israel,1868-03-15,
+463,14,130500964,HARTMANN,Ernestine Sara,1864-09-21,
+464,14,130500964,LÖBL,Jakob Israel,1878-06-29,"scan_unclear:month 6 or 8, read with index"
+465,14,130500964,LÖBL,Cäcilie Sara,1877-07-15,"scan_note:typed ""Cäcielie"""
+466,14,130500964,BERNHARD,Isak Israel,1868-11-11,
+467,14,130500964,BERNHARD,Golda Sara,1874-10-25,"scan_unclear:typed ""Solda"", index Golde"
+468,15,130500965,BRÜCK,Laura Sara,1872-12-03,index_differs:BRUCK
+469,15,130500965,ROSENBERGER,Max Israel,1860-11-07,
+470,15,130500965,ROSENBERGER,Arnold Israel,1899-11-03,
+471,15,130500965,ROSENBERGER,Jala,1896-04-14,scan_note:no Sara typed;index_differs:given Jela
+472,15,130500965,FALTITSCHEK,Moritz Israel,1883-06-11,
+473,15,130500965,REGNER,Josef Israel,1906-12-17,
+474,15,130500965,FALTITSCHEK,Olga Sara,1886-06-09,"index_differs:FALLTISCHEK, year 1888"
+475,15,130500965,REGNER,Therese Sara,1870-03-20,
+476,15,130500965,RUHIG,Sarah,1914-09-26,
+477,15,130500965,RUHIG,Regine Sara,1888-10-25,
+478,15,130500965,KOHN,Ernst Israel,1909-02-06,
+479,15,130500965,BASZ,Alice Sara,1881-02-08,
+480,15,130500965,GLASS,Bernhard Israel,1892-03-24,
+481,15,130500965,GLASS,Berta Sara,1891-06-17,"scan_note:typed ""GRLASS"""
+482,15,130500965,BLEICHER,Hermann Israel,1857-02-07,
+483,15,130500965,BLEICHER,Eduard Israel,1898-12-28,
+484,15,130500965,ALT,Hermine Sara,1864-01-09,index_differs:year 1891
+485,15,130500965,ERNST,Wolf Israel,1891-09-01,
+486,15,130500965,GOLDAPPER,Dawid Israel,1895-04-28,
+487,15,130500965,GOLDAPPER,Fanny Sara,1898-03-21,
+488,15,130500965,ROBINSOHN,Fritzi Sara,1893-07-01,
+489,15,130500965,FELDMAR,Karoline Sara,1892-09-17,
+490,15,130500965,ADLER,Leo Israel,1885-10-20,
+491,15,130500965,ADLER,Henriette Sara,1888-05-22,
+492,15,130500965,NESTEL,Josefine Sara,1911-02-10,
+493,15,130500965,NESTEL,Marie Sara,1897-12-16,"scan_note:typed ""Maire"""
+494,15,130500965,BUCHFÜHRER,Adolf Israel,1916-01-29,
+495,15,130500965,MONDSCHEIN,Vilma Sara,1879-06-10,index_differs:given Wilma
+496,15,130500965,SEID,Sara,1880-04-29,"scan_note:no given name typed, only Sara"
+497,15,130500965,BLAU,Katharina Sara,1867-08-29,"scan_note:typed ""Katharinn"""
+498,15,130500965,SAX,Hanna Sara,1888-10-01,
+499,15,130500965,ADLER,Regine Sara,1893-01-24,
+500,15,130500965,ADLER,Gisela Sara,1889-08-25,"scan_unclear:day overtyped, read 25 with index"
+501,16,130500966,WIENER,Lola Sara,1902-03-29,"scan_unclear:faint carbon, read with index"
+502,16,130500966,DICKSTEIN,Max Israel,1875-07-21,"scan_unclear:faint carbon, read with index"
+503,16,130500966,DICKSTEIN,Josefine Sara,1877-06-12,"scan_unclear:faint carbon, read with index"
+504,16,130500966,WARENREICH,Anna Sara,1880-08-29,"scan_unclear:faint carbon, read with index"
+505,16,130500966,WEISZ,Emanuel Israel,1873-03-21,"scan_unclear:faint carbon, read with index"
+506,16,130500966,FELLNER,Sigmund Israel,1875-02-02,"scan_unclear:faint carbon, read with index"
+507,16,130500966,FELLNER,Frieda Sara,1890-04-29,"scan_unclear:faint carbon, read with index"
+508,16,130500966,LICHTENSTEIN,Mathilde Sara,1871-10-10,
+509,16,130500966,OFFEN,Josef Israel,1868-01-08,"scan_unclear:faint carbon, read with index"
+510,16,130500966,SCHWEIZER,Chanine Israel,1880-04-05,"scan_unclear:first given name faint, reads like Chanine;index_differs:given Heinrich"
+511,16,130500966,SCHWEIZER,Alice Sara,1888-06-08,
+512,16,130500966,ELIAS,Helene Sara,1875-05-12,
+513,16,130500966,POLLAK,Margarethe Sara,1894-12-13,
+514,16,130500966,DRAB,Sofie Sara,1870-08-03,"scan_unclear:faint carbon, read with index"
+515,16,130500966,DRAB,Aranka Sara,1899-05-02,"scan_unclear:faint carbon, read with index"
+516,16,130500966,FRÄNKEL,Erna Sara,1877-07-11,"scan_unclear:faint carbon, read with index"
+517,16,130500966,GÄRTNER,Julius Israel,1866-09-13,"scan_unclear:faint carbon, read with index"
+518,16,130500966,KNECHT,Hersch Israel,1860-02-21,"scan_unclear:faint carbon, read with index"
+519,16,130500966,SIGFRID,Fradel,1879-01-17,"scan_unclear:faint carbon, read with index;scan_note:typed roughly ""SIGFRID v. Knecht Fradl"", index lists KNECHT alias SIGFRID"
+520,16,130500966,UHRMACHER,Daniel Israel,1868-01-30,"scan_unclear:faint carbon, read with index"
+521,16,130500966,LURJAN,Friederike Sara,1868-05-23,"scan_unclear:faint carbon, read with index"
+522,16,130500966,BRAUN,Wilhelm Israel,1874-06-24,"scan_unclear:faint carbon, read with index"
+523,16,130500966,BRAUN,Julie Sara,1884-05-23,"scan_unclear:faint carbon, read with index"
+524,16,130500966,BRANDL,Ignatz Israel,1884-06-13,"scan_unclear:faint carbon, read with index"
+525,16,130500966,NADEL,Perl,1905-04-16,"scan_unclear:faint carbon, read with index;scan_note:no Sara typed"
+526,16,130500966,NADEL,Erna Sara,1929-04-05,"scan_unclear:faint carbon, read with index"
+527,16,130500966,NADEL,Charlotte Sara,1931-09-12,"scan_unclear:faint carbon, read with index"
+528,16,130500966,NADEL,Selma Sara,1939-09-17,"scan_unclear:faint carbon, read with index"
+529,16,130500966,NADEL,Max Israel,1901-07-06,"scan_unclear:faint carbon, read with index"
+530,16,130500966,GLÜCKLICH,David Israel,1877-10-31,"scan_unclear:faint carbon, read with index"
+531,16,130500966,GLÜCKLICH,Rosa Sara,1886-05-28,"scan_unclear:faint carbon, read with index"
+532,16,130500966,KLAHR,Rifka Sara,1918-05-16,"scan_unclear:faint carbon, read with index"
+533,16,130500966,HERZOG,Laura Sara,1878-10-08,"scan_unclear:faint carbon, read with index"
+534,17,130500967,ENDLER,Julius Israel,1874-10-16,"scan_unclear:faint carbon, read with index"
+535,17,130500967,ENDLER,Eleonore Sara,1865-09-01,"scan_unclear:faint carbon, read with index"
+536,17,130500967,LÖWINGER,Moritz Israel,1873-07-27,"scan_unclear:faint carbon, read with index"
+537,17,130500967,MARGULIES,Mathilde Sara,1900-09-20,"scan_unclear:faint carbon, read with index"
+538,17,130500967,KOHN,Abraham,1892-07-14,"scan_unclear:faint carbon, read with index;scan_note:no Israel typed; surname could read KORN"
+539,17,130500967,BLEIWEISZ,Henriette Sara,1892-08-23,"scan_unclear:faint carbon, read with index"
+540,17,130500967,MARGULIES,Helene Sara,1872-06-29,"scan_unclear:faint carbon, read with index;index_differs:given Helena"
+541,17,130500967,KLINGER,Johanna Sara,1879-12-12,"scan_unclear:faint carbon, read with index"
+542,17,130500967,TSCHERKASKY,Max Israel,1883-11-27,"scan_unclear:faint carbon, read with index"
+543,17,130500967,RIPPEL,Cilli Sara,1896-06-08,"scan_unclear:faint carbon, read with index"
+544,17,130500967,BRÜHL,Ides Sara,1871-11-16,"scan_unclear:faint carbon, read with index"
+545,17,130500967,WEISZ,Bela Israel,1890-01-09,"scan_unclear:faint carbon, read with index;scan_unclear:year overtyped, read 1890 with index"
+546,17,130500967,WEISZ,Golda Sara,1886-03-28,"scan_unclear:faint carbon, read with index"
+547,17,130500967,MARKUS,Joel Israel,1878-04-02,"scan_unclear:faint carbon, read with index"
+548,17,130500967,MARKUS,Jeanette Sara,1883-07-20,"scan_unclear:faint carbon, read with index"
+549,17,130500967,HAMBURGER,Wilhelm Israel,1899-09-28,"scan_unclear:faint carbon, read with index"
+550,17,130500967,HAMBURGER,Margarethe Sara,1905-08-05,"scan_unclear:faint carbon, read with index"
+551,17,130500967,HAMBURGER,Anna Sara,1870-09-08,"scan_unclear:faint carbon, read with index"
+552,17,130500967,FELLIG,Jetti Sara,1892-10-01,"scan_unclear:faint carbon, read with index"
+553,17,130500967,PISK,Karoline Sara,1897-09-27,"scan_unclear:faint carbon, read with index"
+554,17,130500967,PISK,Helene Sara,1925-06-17,"scan_unclear:faint carbon, read with index"
+555,17,130500967,PISK,Charlotte Sara,1935-11-22,"scan_unclear:faint carbon, read with index"
+556,17,130500967,DACHE,Gisela Sara,1869-03-01,"scan_unclear:faint carbon, read with index"
+557,17,130500967,POLLITZER,Charlotte Sara,1881-03-16,"scan_unclear:faint carbon, read with index"
+558,17,130500967,MÜLLER,Katharina Sara,1869-08-20,"scan_unclear:faint carbon, read with index"
+559,17,130500967,MÜLLER,Leonore Sara,1872-07-04,"scan_unclear:faint carbon, read with index"
+560,17,130500967,MÜLLER,Sali Saidi Sara,1872-07-04,"scan_unclear:faint carbon, read with index;scan_unclear:year looks like 1878, index 1872 (same as 559)"
+561,17,130500967,KORN,Godel Israel,1886-09-29,"scan_unclear:faint carbon, read with index;scan_note:Isr. typed after Godel"
+562,17,130500967,KORN,Klara Sara,1893-06-06,"scan_unclear:faint carbon, read with index"
+563,17,130500967,KORN,Cilli Sara,1921-01-21,"scan_unclear:faint carbon, read with index"
+564,17,130500967,MOTECHES,Moses Israel,1871-11-14,"scan_unclear:faint carbon, read with index"
+565,17,130500967,MOTECHES,Jetti Sara,1876-03-12,"scan_unclear:faint carbon, read with index"
+566,17,130500967,PONIQUER,Chane Sara,1892-01-26,"scan_unclear:faint carbon, read with index;scan_unclear:surname reads like PONQUER"
+567,17,130500967,KLEIN,Malke Sara,1882-10-10,"scan_unclear:faint carbon, read with index"
+568,17,130500967,BASCH,Koloman Israel,1867-10-22,"scan_unclear:faint carbon, read with index"
+569,18,130500968,KOHN,Rosa Sara,1894-01-25,"scan_unclear:faint carbon, read with index"
+570,18,130500968,WEISS,Maximilian Israel,1881-09-04,"scan_unclear:faint carbon, read with index"
+571,18,130500968,SCHERZ,Eleonore Sara,1878-01-01,"scan_unclear:faint carbon, read with index"
+572,18,130500968,RIESENFELD,Heinrich Israel,1876-02-05,"scan_unclear:faint carbon, read with index"
+573,18,130500968,GLASSNER,Felix Israel,1887-06-23,"scan_unclear:faint carbon, read with index"
+574,18,130500968,GLASSNER,Malvine Sara,1883-07-27,"scan_unclear:faint carbon, read with index"
+575,18,130500968,GLASSNER,Gertrude Sara,1918-07-12,"scan_unclear:faint carbon, read with index"
+576,18,130500968,FISCHER,Flora Sara,1898-06-23,"scan_unclear:faint carbon, read with index"
+577,18,130500968,FISCHER,Irma Sara,1898-06-23,"scan_unclear:faint carbon, read with index"
+578,18,130500968,PECKER,Icko Israel,1875-06-13,"scan_unclear:faint carbon, read with index"
+579,18,130500968,PECKER,Rachel,1878-07-10,"scan_unclear:faint carbon, read with index;scan_note:no Sara typed"
+580,18,130500968,NADEL,Hersch,1864-05-26,"scan_unclear:faint carbon, read with index;scan_note:no Israel typed"
+581,18,130500968,CZERWIN,Pinkas Israel,1878-12-31,"scan_unclear:faint carbon, read with index"
+582,18,130500968,CZERWIN,Mathilde Sara,1878-10-30,"scan_unclear:faint carbon, read with index"
+583,18,130500968,PROWELLER,Eidel,1887-07-01,"scan_unclear:faint carbon, read with index;scan_note:no Sara typed"
+584,18,130500968,ZUCKERMANN,Schmelke,1868-01-04,"scan_unclear:faint carbon, read with index;scan_note:no Israel typed"
+585,18,130500968,MEER,Jakob Israel,1878-11-19,"scan_unclear:faint carbon, read with index"
+586,18,130500968,MEER,Szie Sara,1878-07-17,"scan_unclear:faint carbon, read with index;scan_unclear:given name faint, index Szie"
+587,18,130500968,BERKOVITSCH,Geza Israel,1889-11-16,"scan_unclear:faint carbon, read with index"
+588,18,130500968,BERKOVITSCH,Helene Sara,1893-11-04,"scan_unclear:faint carbon, read with index"
+589,18,130500968,KOHN,Alexander Israel,1876-02-23,"scan_unclear:faint carbon, read with index"
+590,18,130500968,KOHN,Rosa Sara,1879-03-09,"scan_unclear:faint carbon, read with index"
+591,18,130500968,FRÖHLICH,Karl Israel,1875-03-02,"scan_unclear:faint carbon, read with index"
+592,18,130500968,SCHLESINGER,Karoline Sara,1871-06-15,"scan_unclear:faint carbon, read with index"
+593,18,130500968,FRISCH,Rosa Sara,1868-10-30,"scan_unclear:faint carbon, read with index"
+594,18,130500968,WERTHEIMER,Selma Sara,1874-04-13,"scan_unclear:faint carbon, read with index"
+595,18,130500968,ROSENBLATT,Sali Sara,1893-03-18,"scan_unclear:faint carbon, read with index"
+596,18,130500968,SCHWARZ,Arnold Israel,1870-01-04,"scan_unclear:faint carbon, read with index"
+597,18,130500968,POLLITZER,Leopold Israel,1878-06-11,"scan_unclear:faint carbon, read with index"
+598,18,130500968,HOFFMANN,Leopold Israel,1889-11-12,"scan_unclear:faint carbon, read with index"
+599,18,130500968,HOFFMANN,Scheindel Sara,1898-03-19,"scan_unclear:faint carbon, read with index"
+600,18,130500968,BUCHWALD,Pepi,1891-06-09,"scan_unclear:faint carbon, read with index;scan_note:no Sara typed"
+601,19,130500969,DIAMANT,Simon Israel,1867-02-20,
+602,19,130500969,DIAMANT,Klara,1871-12-23,scan_note:no Sara typed
+603,19,130500969,SESSLER,Malvine Sara,1877-05-23,
+604,19,130500969,MAYER,Eugenie Sara,1876-05-27,
+605,19,130500969,MAYER,Martha Sara,1900-06-10,
+606,19,130500969,MAYER,Otto Israel,1932-03-21,
+607,19,130500969,ARON,Hilda Sara,1889-??-?? (1889),"date_partial:only year 1889 typed, index has no date"
+608,19,130500969,ARON,Josefine Sara,1927-02-27,
+609,19,130500969,ARON,David Israel,1929-05-11,
+610,19,130500969,ARON,Esther Sara,1921-08-25,scan_unclear:month 8 faint
+611,19,130500969,RJABOI,Brana Sara,1900-12-17,index_differs:index RAJBOI
+612,19,130500969,RJABOI,Resi Sara,1911-11-09,
+613,19,130500969,RJABOI,Malvine Sara,1913-04-08,
+614,19,130500969,NEUMANN,David Israel,1879-07-16,
+615,19,130500969,BLAU,Heinrich Israel,1878-06-20,"scan_note:typed ""BALAU"""
+616,19,130500969,BLAU,Marja Sara,1889-11-09,
+617,19,130500969,MAX,Karoline Sara,1876-06-03,
+618,19,130500969,FRANK,Sama Sara,1888-06-07,index_differs:index Sima
+619,19,130500969,LÖSCHNER,Charlotte Sara,1883-11-23,"scan_unclear:first letters faint, read with index"
+620,19,130500969,SCHREIER,Moses,1875-02-20,scan_note:no Israel typed
+621,19,130500969,SCHREIER,Marianne Sara,1881-10-20,
+622,19,130500969,SCHREIER,Friederike Sara,1905-03-19,
+623,19,130500969,SÜSSKIND,Rifka Sara,1873-08-12,
+624,19,130500969,LUNZER,Emil Israel,1872-07-10,
+625,19,130500969,LUNZER,Melanie Sara,1881-11-03,
+626,19,130500969,WENGER,Wolf,1883-09-10,scan_note:no Israel typed
+627,19,130500969,WENGER,Marie Sara,1885-09-17,
+628,19,130500969,STEFANSKI,Bernhard Israel,1861-11-25,index_differs:index STEFANSKY
+629,19,130500969,STEFANSKI,Anna Sara,1877-11-27,index_differs:index STEFANSKY
+630,19,130500969,POLLAK,Josefine Sara,1879-12-15,"scan_note:typed ""Josef."""
+631,19,130500969,BECK,Cäcilie Sara,1865-03-28,
+632,19,130500969,SPERBER,Aron Israel,1887-01-25,
+633,19,130500969,HIRSCHFELD,Gisela Sara,1879-10-20,
+634,19,130500969,STERN,Ignatz Israel,1876-10-18,
+635,19,130500969,STERN,Henriette Sara,1867-10-27,
+636,19,130500969,FENSTER,Aranka Sara,1891-03-27,
+637,19,130500969,STEINER,Rosa Sara,1879-06-07,
+638,19,130500969,PLASCHKES,Max Israel,1868-09-29,
+639,19,130500969,PLASCHKES,Klara,1874-02-24,scan_note:no Sara typed;index_differs:index Clara
+640,20,130500970,ESSIG,Pepi,1882-04-14,"scan_unclear:surname first letters, read with index"
+641,20,130500970,PICKHOLZ,Mordche,1876-03-15,scan_note:no Israel typed
+642,20,130500970,PICKHOLZ,Rosalia,1878-05-17,scan_note:no Sara typed
+643,20,130500970,GELBER,Hinde Sara,1882-06-22,scan_unclear:first letter of given name overtyped
+644,20,130500970,STERNBERG,Joel,1878-04-15,scan_note:no Israel typed
+645,20,130500970,STERNBERG,Keile,1879-04-14,scan_note:no Sara typed
+646,20,130500970,BADER,David Israel,1877-04-04,
+647,20,130500970,FUCHS,Henriette Sara,1863-10-20,"scan_note:typed ""Hemmiette"""
+648,20,130500970,FUCHS,Josefine Sara,1867-10-19,
+649,20,130500970,KLUG,Wilhelm Israel,1862-05-12,"scan_note:typed ""Wilh."""
+650,20,130500970,KLUG,Hermine Sara,1871-08-15,
+651,20,130500970,BRÜCK,Chane,1879-02-22,scan_note:no Sara typed
+652,20,130500970,ANDERMANN,Hilda Sara,1898-03-01,
+653,20,130500970,ANDERMANN,Cyla Sara,1888-06-08,
+654,20,130500970,BLUMSTEIN,Rosalia Sara,1869-11-02,
+655,20,130500970,FUCHS,Chaje,1888-04-30,scan_note:no Sara typed
+656,20,130500970,BERGER,Rudolf Israel,1874-10-31,
+657,20,130500970,PICK,Viktor Israel,1873-01-19,
+658,20,130500970,FISCHER,Ludwig Israel,1888-05-09,"scan_note:typed ""Ludw."""
+659,20,130500970,FISCHER,Therese Sara,1888-01-25,"scan_note:typed ""Theres"""
+660,20,130500970,SANDOR,Desiderius,1882-04-21,scan_note:no Israel typed
+661,20,130500970,BLUM,Alexander Israel,1867-03-07,
+662,20,130500970,BLUM,Clothilde,1871-07-01,scan_note:no Sara typed
+663,20,130500970,BÖHM,Johanna Sara,1887-10-28,"scan_note:typed ""Joh."""
+664,20,130500970,FRIEDMANN,Johanna,1870-09-13,scan_note:no Sara typed
+665,20,130500970,FRIEDMANN,Rosa Sara,1898-06-09,
+666,20,130500970,KLUG,Heinrich Israel,1867-04-11,"scan_note:typed ""Heinr."""
+667,20,130500970,KLUG,Regine Sara,1874-11-05,
+668,20,130500970,PREISINGER,Margarete,1911-08-24,scan_note:no Sara typed;index_differs:index Margarethe
+669,20,130500970,PREISINGER,Wilhelm Israel,1936-06-19,"scan_note:typed ""Wilh."""
+670,20,130500970,ENGEL,Betti Sara,1871-11-10,scan_unclear:surname first letter faint
+671,20,130500970,BIALOSTOCKE,Riwka,1893-01-04,"scan_note:no Sara typed;scan_unclear:surname middle faint, read with index"
+672,20,130500970,ADLER,Salomon,1875-10-31,scan_note:no Israel typed
+673,20,130500970,ADLER,Karoline Sara,1878-05-12,index_differs:index year 1870
+674,20,130500970,SCHUBER,Heinrich Israel,1875-11-13,"scan_note:typed ""Heinr."""
+675,20,130500970,SCHUBER,Hedwig Sara,1878-12-16,
+676,20,130500970,EHRLICH,Chane,1888-04-27,scan_note:no Sara typed
+677,20,130500970,LANDAU,Benzewa,1879-05-11,scan_note:no Sara typed
+678,20,130500970,HERMANN,Isak,1879-07-23,scan_note:no Israel typed
+679,20,130500970,HERMANN,Pinie,1878-??-?? (1878),"date_partial:only year 1878 typed;index_differs:index Finie, no date"
+680,20,130500970,HAHN,Johanna Sara,1907-07-21,
+681,20,130500970,HAHN,Paul Israel,1926-03-14,
+682,20,130500970,HAHN,Robert Israel,1927-02-17,
+683,21,130500971,NADEL,Liebe Sara,1873-11-01,
+684,21,130500971,BRANDWEINER,Cille,1877-02-09,scan_note:no Sara typed
+685,21,130500971,MOLNER,Heinrich Israel,1877-12-17,"scan_note:typed ""Heinr."";index_differs:index MOLNAR"
+686,21,130500971,WEISS,Ferdinand Israel,1882-12-07,
+687,21,130500971,SCHMELZER,Helena Sara,1886-08-25,index_differs:index Helene
+688,21,130500971,NEUFELD,Chaja,1889-04-27,scan_note:no Sara typed;index_differs:index Chaje
+689,21,130500971,NEUFELD,Chancie,1862-07-26,scan_note:no Sara typed;scan_unclear:given name middle letter faint
+690,21,130500971,BLAU,Emil Israel,1898-10-07,
+691,21,130500971,BLAU,Siegfried Israel,1928-04-12,"scan_note:typed ""Siegfr."""
+692,21,130500971,BLAU,Erna Sara,1929-04-22,
+693,21,130500971,BLAU,Irma Sara,1930-12-21,
+694,21,130500971,BLAU,Otto Israel,1932-06-15,scan_unclear:day overtyped
+695,21,130500971,BLAU,Erwin Israel,1933-08-15,
+696,21,130500971,BLAU,Johanna Sara,1934-10-26,
+697,21,130500971,BLAU,Inge Sara,1936-10-10,
+698,21,130500971,BLAU,Albert Israel,1938-01-26,
+699,21,130500971,BLAU,Bella Sara,1939-10-19,
+700,21,130500971,TANKO,Andree Sara,1887-03-20,
+701,22,130500972,BLASER,Rosalia Sara,1908-02-13,
+702,22,130500972,CHAJET,Meylech,1869-02-19,scan_note:no Israel typed;index_differs:index Meilech
+703,22,130500972,CHAJET,Fanny Sara,1876-02-19,
+704,22,130500972,LEERER,Dorothea Sara,1903-05-13,
+705,22,130500972,BOSKOWITZ,Emilie Sara,1874-02-10,index_differs:index BOSKOWITSCH
+706,22,130500972,DEUTSCH,Rosa Sara,1876-01-03,
+707,22,130500972,STERN,Mathilde Sara,1866-07-26,
+708,22,130500972,KLINGHOFER,Ernst Israel,1905-08-24,
+709,22,130500972,WENDLINGER,Jakob Israel,1882-04-17,
+710,22,130500972,WENDLINGER,Bassia Sara,1889-11-18,
+711,22,130500972,KORN,Juda Israel,1882-02-19,index_differs:index KOHN
+712,22,130500972,WEISZ,Berthold Israel,1880-11-19,
+713,22,130500972,WEISZ,Jakob Israel,1883-01-15,
+714,22,130500972,CZACZKES,Abraham Israel,1874-08-07,
+715,22,130500972,CZACZKES,Chaje,1883-05-09,scan_note:no Sara typed
+716,22,130500972,LÖWY,Rosa Sara,1862-12-23,
+717,22,130500972,CITRON,Berta Sara,1877-05-11,"scan_note:number typed ""7171"";index_differs:index year 1887"
+718,22,130500972,MÜLLER,Berta Sara,1900-11-04,
+719,22,130500972,CSASSNIK,Salomon Israel,1876-04-29,index_differs:index CZASZNIK
+720,22,130500972,CSASSNIK,Marie,1874-12-29,"scan_note:typed ""Maire"", no Sara typed;index_differs:index CZASZNIK"
+721,22,130500972,POPPER,Grete Sara,1903-06-17,"scan_unclear:day 17 or 18, first letter of surname overtyped"
+722,22,130500972,RUBIN,Wolf Israel,1864-12-10,"scan_note:typed ""Wold"""
+723,22,130500972,RUBIN,Sara,1867-07-05,"scan_note:no given name typed, only Sara"
+724,22,130500972,FREUDMANN,Jochwid Israel,1895-01-13,
+725,22,130500972,STEIN,Valerie Sara,1881-02-03,
+726,22,130500972,DIENER,Elsa Sara,1890-04-08,
+727,22,130500972,ROSENBAUM,Leopold Israel,1878-06-13,
+728,22,130500972,ROSENBAUM,Erna Sara,1888-09-04,
+729,22,130500972,ROSENBAUM,Hildegard Sara,1913-10-03,
+730,22,130500972,SCHWARZ,Isabella Sara,1888-09-27,scan_unclear:given name overtyped
+731,22,130500972,NEUFELD,Leopold Israel,1884-06-22,
+732,22,130500972,STRICKER,Karl Israel,1894-02-08,
+733,23,130500973,REINERT,Markus Israel,1884-10-07,scan_unclear:first letter of surname overtyped
+734,23,130500973,FREUND,Emma Sara,1883-03-24,
+735,23,130500973,LÖWENKOPF,Feige Sara,1893-03-06,
+736,23,130500973,SCHOLDER,Wolf Israel,1872-04-20,
+737,23,130500973,MILZ,Johanna Sara,1865-11-15,
+738,23,130500973,KOMMEN,Charlotte Sara,1864-05-13,
+739,23,130500973,SINAI,Helene Sara,1887-07-26,
+740,23,130500973,SINAI,Julie Sara,1919-08-30,
+741,23,130500973,DORNFEST,Berta Sara,1894-06-18,"scan_unclear:given name first letter overtyped, read with index"
+742,23,130500973,MENASCHE,Sziara Sara,1896-05-05,"scan_note:typed ""Saiera"" or similar"
+743,23,130500973,WEINTRAUB,Osias,1883-12-02,"scan_note:typed ""Osoas"", no Israel typed"
+744,23,130500973,STEINER,Aron Israel,1875-01-04,
+745,23,130500973,ROSENHECK,Schmaje,1881-05-25,scan_note:no Israel typed
+746,23,130500973,NEUMANN,Paula Sara,1908-06-29,
+747,23,130500973,KOUBEKOK,Therese Sara,1873-05-01,index_differs:index KOUBECK
+748,23,130500973,STEINITZ,Ferdinand Israel,1874-02-18,
+749,23,130500973,STEINITZ,Rosa Sara,1876-10-18,
+750,23,130500973,STEINITZ,Hildegard Sara,1905-06-24,
+751,23,130500973,ROSENBLATT,Martha Sara,1907-02-23,
+752,23,130500973,ROSENBLATT,Peter Israel,1938-04-29,
+753,23,130500973,ZWICKER,Margarete Sara,1900-01-23,scan_unclear:year overtyped
+754,23,130500973,SPITZER,Emil Israel,1877-11-03,
+755,23,130500973,BARIS,Malche,1889-10-18,scan_note:no Sara typed;index_differs:index Machle
+756,23,130500973,GRÜNBERG,Dworje Sara,1892-07-18,
+757,23,130500973,GRÜNBERG,Edith Sara,1924-04-25,
+758,23,130500973,WELEMIN,Siegfried Israel,1894-05-13,"scan_note:typed ""Soegffied"""
+759,23,130500973,GEIER,Elsa Sara,1894-05-13,
+760,23,130500973,KALMAN,Necha,1892-01-15,scan_note:no Sara typed
+761,23,130500973,LÖWY,Regine Sara,1872-04-24,
+762,23,130500973,KLUGER,Helene Sara,1899-05-27,
+763,23,130500973,LÖWY,Emanuel Israel,1868-03-17,
+764,24,130500974,LÖWY,Mina Sara,1867-03-28,
+765,24,130500974,KLUGER,Regine Sara,1877-06-08,
+766,24,130500974,WEISZ,Alfred Israel,1893-04-04,
+767,24,130500974,WEISZ,Helene Sara,1903-04-26,
+768,24,130500974,WEISZ,Kurt Israel,1932-01-01,
+769,24,130500974,WERFEL,Josef Israel,1879-12-21,
+770,24,130500974,BRECHER,Abraham Israel,1897-03-02,index_differs:index year 1879
+771,24,130500974,BRECHER,Malka Sara,1886-10-26,
+772,24,130500974,BRECHER,Leo Israel,1929-03-02,"scan_unclear:year 1929 or 1939, index 1929;scan_note:typed ""Irs."""
+773,24,130500974,WEISZMANN,Emma Sara,1880-08-11,
+774,24,130500974,POLLACEK,Fritz Israel,1905-02-04,"scan_note:typed ""Frietz"""
+775,24,130500974,POLLACEK,Margit Sara,1911-02-16,
+776,24,130500974,POLLACEK,Paul Israel,1931-12-18,
+777,24,130500974,SCHLANGER,Siegmund Israel,1880-07-14,
+778,24,130500974,SCHLANGER,Fanny Sara,1889-11-16,
+779,24,130500974,DANIEL,Johanna Sara,1863-10-18,"scan_note:typed ""Zohanna"""
+780,24,130500974,PLASCHKES,Adolf Israel,1864-05-08,
+781,24,130500974,PLASCHKES,Irene Sara,1875-05-20,
+782,24,130500974,LIEBMANN,Flora Sara,1873-04-08,
+783,24,130500974,ENGEL,Alfred Israel,1865-07-23,"scan_note:number typed ""883"""
+784,24,130500974,STAUB,Ilonka Sara,1877-01-20,
+785,24,130500974,KREUTER,Sidonie Sara,1890-08-10,
+786,24,130500974,WEISS,Wilhelm Israel,1901-08-24,
+787,24,130500974,SCHÖNFELD,Josefine Sara,1868-11-10,index_differs:index SCHÖNBLÜTH
+788,24,130500974,NEUWIRTH,Henriette Sara,1893-02-15,
+789,24,130500974,NEUWIRTH,Gisela Sara,1921-04-16,
+790,24,130500974,ELKES,Riwka Sara,1887-06-11,
+791,24,130500974,GRÜNFELD,Leon Israel,1881-11-01,
+792,24,130500974,GRÜNFELD,Mirjam Sara,1884-06-14,
+793,24,130500974,BECKMANN,Karoline Sara,1875-05-25,
+794,24,130500974,POLLAK,Siegfried Israel,1878-07-28,scan_note:first letter typed like F
+795,24,130500974,BRAUNTHAL,Isak,1874-06-14,scan_note:no Israel typed
+796,24,130500974,BRAUNTHAL,Anna Sara,1876-06-24,
+797,24,130500974,LÖW,Minna Sara,1893-11-05,
+798,24,130500974,BLUMER,Isidor Israel,1900-08-24,index_differs:index BLUMEN
+799,25,130500975,ROSNER,Melanie Sara,1906-05-01,
+800,25,130500975,GOLDFARB,Fani,1878-06-21,scan_note:no Sara typed
+801,26,130500976,ZITRON,Johanna Sara,1876-09-23,
+802,26,130500976,SCHWARTZ,Isidor Israel,1877-10-10,
+803,26,130500976,SCHWARTZ,Gisela Sara,1883-12-02,
+804,26,130500976,FUSS,Sandor Israel,1890-04-11,"scan_note:typed ""Sender"""
+805,26,130500976,FUSS,Feige,1888-07-11,scan_note:no Sara typed
+806,26,130500976,FUSS,Rosa Sara,1927-07-23,
+807,26,130500976,FERI,Anna Sara,1880-10-18,
+808,26,130500976,LISSER,Sofie Sara,1879-07-27,
+809,26,130500976,POLLATSCHEK,Ferdinand Israel,1871-10-19,
+810,26,130500976,POLLATSCHEK,Anna Sara,1888-10-06,"scan_note:stray ""4"" after name"
+811,26,130500976,BLAU,Jakob Israel,1874-09-09,
+812,26,130500976,BLAU,Rosa Sara,1884-05-14,
+813,26,130500976,KURZ,Rafael Israel,1880-05-28,
+814,26,130500976,SZAMEK,Katharina Sara,1907-02-10,"scan_note:typed ""Katharione"", month overtyped, index 2"
+815,26,130500976,KLINGER,Malvine Sara,1883-03-21,scan_unclear:surname KLINGER or KLISGER
+816,26,130500976,STEINER,Helene Sara,1895-09-10,
+817,26,130500976,STEINER,Irma Sara,1898-11-21,
+818,26,130500976,STEINER,Bernhard Israel,1897-02-17,"scan_unclear:month 2 or 3, index 2"
+819,26,130500976,HELICZER,Malke,1882-03-12,scan_note:no Sara typed
+820,26,130500976,WIESER,Rosa Sara,1894-12-09,"scan_unclear:typed ""WIEZER Rossa"""
+821,26,130500976,TROPPER,Jankel,1900-07-04,"scan_note:typed ""Kankel"", no Israel"
+822,26,130500976,TROPPER,Lea Sara,1900-11-29,
+823,26,130500976,ZOLLNER,Ignatz Israel,1885-11-07,
+824,26,130500976,SPIS,Regine Sara,1890-02-09,
+825,26,130500976,ROTHFELD,Moses Israel,1881-05-10,
+826,26,130500976,ROTHFELD,Elise Sara,1887-02-12,"scan_note:typed ""Eloie"""
+827,26,130500976,LEITNER,Czarna Sara,1870-05-05,scan_note:number overtyped
+828,26,130500976,BRUCKER,Beile,1876-03-23,scan_note:no Sara typed
+829,26,130500976,LETZTER,Heinrich Israel,1878-06-13,"scan_note:typed ""Keinrich"""
+830,26,130500976,LETZTER,Paula Sara,1892-02-08,"scan_note:typed ""Bauls"""
+831,26,130500976,EPSTEIN,Riza Sara,1869-01-06,
+832,26,130500976,FELBERT,Meyer Israel,,"date_partial:year cut off at scan edge, not in index;scan_unclear:surname FELBERT or FELDERT"
+833,26,130500976,FELBERT,Etty Sara,,"date_missing:cut off at scan edge, not in index"
+834,27,130500977,NISSEL,Richard Israel,1878-07-10,
+835,27,130500977,NISSEL,Cäcilie Sara,1876-11-02,
+836,27,130500977,CZILLAG,Alexander Israel,1880-12-28,
+837,27,130500977,CZILLAG,Olga Sara,1886-09-14,
+838,27,130500977,WILHELM,Samuel Israel,1875-11-18,
+839,27,130500977,FISCHER,Paul Israel,1865-10-19,
+840,27,130500977,SCHERLAG,Theresia Sara,1877-12-15,"scan_note:typed ""Zheresia"""
+841,27,130500977,SEGAL,Erna Sara,1905-01-18,
+842,27,130500977,SEGAL,Ivonne Sara,1928-06-21,
+843,27,130500977,SEGAL,Marcel,1930-05-01,scan_note:no Israel typed
+844,27,130500977,SEGAL,Rene,1932-02-22,"scan_note:typed ""Renes"", no Israel"
+845,27,130500977,KOMMEN,Emil Israel,1870-03-09,
+846,27,130500977,ROSENHEIM,Berta Sara,1910-07-25,"scan_unclear:surname smudged, index ROSENHEIM"
+847,27,130500977,BUCHWALD,Freida,1875-02-02,scan_note:no Sara typed
+848,27,130500977,BUCHWALD,Nathan,1902-07-02,scan_note:no Israel typed
+849,27,130500977,SCHWARZ,Paula Sara,1874-04-25,
+850,27,130500977,VOGEL,Selig,1876-12-18,scan_note:no Israel typed
+851,27,130500977,WEISZ,Franz Israel,1866-03-12,
+852,27,130500977,LONENFELD,Josef Israel,1893-10-18,"scan_unclear:surname may be LÖWENFELD, index LONENFELD"
+853,27,130500977,LONENFELD,Sofie Sara,1903-11-06,"scan_unclear:year overtyped, index 1903"
+854,27,130500977,LONENFELD,Dorit Sara,1932-07-16,
+855,27,130500977,AUFFARBER,Simon Israel,1888-12-27,
+856,27,130500977,AUFFARBER,Nema Sara,1888-09-27,
+857,27,130500977,ÖSTERREICHER,Josef Israel,1871-02-19,"scan_note:typed ""Jofes"", number typed ""867"", surname typed without umlaut"
+858,27,130500977,ÖSTERREICHER,Netti Sara,1870-02-24,scan_note:surname typed without umlaut
+859,27,130500977,TAUBEL,Sara,1874-02-06,
+860,27,130500977,BODNAR,Auguste Sara,1879-12-21,
+861,27,130500977,SÜSS,Hugo Israel,1908-02-04,
+862,27,130500977,SÜSS,Irene Sara,1876-08-10,scan_note:surname typed SUSS
+863,27,130500977,SCHRECKENSTEIN,Olga Sara,1900-09-29,
+864,27,130500977,KLINGER,Nissem Israel,1879-10-21,
+865,27,130500977,KLINGER,Cäcilie Sara,1879-07-08,
+866,27,130500977,LIPPER,Josefine Sara,1872-03-24,
+867,27,130500977,SEIFERT,Barbara Sara,1878-02-24,"scan_unclear:surname faint, index SEIFERT"
+868,27,130500977,HOFER,Max Israel,1877-07-04,
+869,27,130500977,HOFER,Josefine Sara,1883-11-20,"scan_note:number typed ""839"""
+870,28,130500978,BRAND,Israel,1882-11-02,"scan_note:only ""Israel"" as given name"
+871,28,130500978,CHOMET,Pessi,1887-07-09,scan_note:no Sara typed
+872,28,130500978,BRAUN,Olga Sara,1891-12-29,
+873,28,130500978,BRAUN,Ilse Sara,1927-07-13,
+874,28,130500978,EGRE,Baruch,1878-06-04,scan_note:no Israel typed
+875,28,130500978,EGRE,Jetty Sara,1894-08-18,"scan_note:surname typed ""ERGRE"""
+876,28,130500978,EGRE,Renee Sara,1927-02-06,
+877,28,130500978,EGRE,Max Israel,1929-03-27,
+878,28,130500978,RAPPAPORT,Erna Sara,1908-09-16,
+879,28,130500978,SCHNECK,Itzig,1878-01-22,"scan_note:typed ""Itaig"", no Israel"
+880,28,130500978,SCHNECK,Rache Sara,1898-12-24,scan_unclear:given name Rache or Rachel
+881,28,130500978,NUSSBAUM,Elisabeth Sara,1892-03-07,
+882,28,130500978,WILLIS,Peszie,1898-12-04,"scan_unclear:surname WILLIS or WILLIB, given name faint"
+883,28,130500978,SOMMER,Taube Sara,1892-06-20,
+884,28,130500978,LÖBL,Moritz Israel,1896-07-03,
+885,28,130500978,LÖBL,Erna Sara,1902-08-12,
+886,28,130500978,LÖBL,Felice Sara,1937-07-30,
+887,28,130500978,BAUSTEIN,Jeanette Sara,1880-06-17,
+888,28,130500978,TAUBER,Gisela Sara,1892-11-04,"scan_note:typed ""Gosela"""
+889,28,130500978,TAUBER,Ella Sara,1904-06-13,
+890,28,130500978,ADLER,Chane Sara,1890-06-20,"scan_unclear:given name typed ""Ohane"", read as Chane"
+891,28,130500978,LANDAU,Kurt Israel,1909-01-06,"scan_note:surname typed ""LANDUA"""
+892,28,130500978,LANDAU,Edith Sara,1914-03-25,scan_note:number overtyped
+893,28,130500978,GEMEINER,Schivre,1869-07-25,scan_unclear:given name
+894,28,130500978,STORCH,Julius Israel,1890-08-29,
+895,28,130500978,ROSEN,Rafael Israel,1874-09-24,
+896,28,130500978,ROSEN,Esther Sara,1867-07-23,
+897,28,130500978,KLIENBERG,Olga Sara,1881-12-20,scan_unclear:surname KLIENBERG or KLIEMBERG
+898,28,130500978,BELS,Scheindel,1913-07-15,scan_note:no Sara typed
+899,28,130500978,RISS,Betti Sara,1894-04-26,
+900,28,130500978,WEINREB,Isak,1883-10-30,scan_note:no Israel typed
+901,29,130500979,ECKSTEIN,Alfred Israel,1884-03-27,
+902,29,130500979,ECKSTEIN,Elisabeth Sara,1889-12-12,
+903,29,130500979,MENCZER,Chaje Sara,1883-09-22,scan_unclear:surname MENCZER or MENOZER
+904,29,130500979,LUSTIG,Cilly Sara,1875-06-03,
+905,29,130500979,LUSTIG,Mina Sara,1869-08-16,
+906,29,130500979,FREUND,Oskar Israel,1881-08-16,
+907,29,130500979,FREUND,Ida Sara,1883-02-10,
+908,29,130500979,NEUMANN,Ite Sara,1871-06-10,
+909,29,130500979,ROSENKRANZ,Chaje,1898-06-19,"scan_note:typed ""Isr."" after a woman's name"
+910,29,130500979,KIELES,Martha Sara,1886-11-02,scan_unclear:surname KIELES vs KEILES on next line
+911,29,130500979,KEILES,Fanny Sara,1891-10-30,
+912,29,130500979,LOWENSTEIN,Helene Sara,1884-02-12,
+913,29,130500979,HERMANN,Sali Sara,1870-??-?? (1870),date_partial:only year 1870 typed
+914,29,130500979,HERMANN,Eugenie Sara,1910-07-08,
+915,29,130500979,BIENENSTOCK,Josef,1873-05-18,scan_note:no Israel typed
+916,29,130500979,MOSES,Julia Sara,1876-06-08,
+917,29,130500979,NEUMANN,Friede Sara,1911-03-10,
+918,29,130500979,DEUTSCH,Mikscha,1877-09-03,scan_note:no Israel typed
+919,29,130500979,DEUTSCH,Rosa Sara,1880-02-10,
+920,29,130500979,POLLAK,Richard Israel,1871-03-23,"scan_note:typed ""Rochard"""
+921,29,130500979,POLLAK,Berta Sara,1871-08-12,
+922,29,130500979,HORN,Hersch,1869-01-25,scan_note:no Israel typed
+923,29,130500979,HORN,Jeanette Sara,1872-08-14,
+924,29,130500979,SINEK,Judith Sara,1864-11-26,"scan_note:typed ""Juditg"""
+925,29,130500979,WEISS,Julius Israel,1892-06-02,
+926,29,130500979,GROSZMANN,Bernhard Israel,1887-02-26,
+927,29,130500979,GROSSMANN,Flora Sara,1879-07-17,
+928,29,130500979,SCHWITZER,Ignatz Israel,1869-10-15,
+929,29,130500979,SCHWITZER,Hermine Sara,1874-07-28,"scan_note:typed ""SCHWINZER Heräine"""
+930,29,130500979,JAKOBER,Geres,1858-08-15,scan_unclear:given name
+931,29,130500979,BAUER,Pauline Sara,1889-04-23,
+932,29,130500979,BAUER,Anni Sara,1919-04-12,
+933,29,130500979,LIDECHOWER,Frieda Sara,1884-08-29,scan_unclear:surname
+934,29,130500979,JAKOBER,Mendel,1886-04-01,scan_note:no Israel typed
+935,30,130500980,LIEBLICH,Jakob Israel,1926-06-06,
+936,30,130500980,LIEBLICH,Anastasia Sara,1879-06-20,
+937,30,130500980,FLANDRAK,Erwin Israel,1896-07-25,
+938,30,130500980,LORENZ,Reisel,1882-09-25,scan_unclear:day 5 or 25;scan_note:no Sara typed
+939,30,130500980,WEISS,Valerie Sara,1906-09-24,
+940,30,130500980,KAMINKER,Olga Sara,1906-10-11,
+941,30,130500980,KAMINKER,Norbert,1930-05-01,scan_note:no Israel typed
+942,30,130500980,DEUTSCH,Julius Israel,1865-11-02,
+943,30,130500980,DUKESZ,Franziska Sara,1865-11-22,"scan_note:typed ""Kranziska"""
+944,30,130500980,BIBRING,Mendel,1875-03-03,"scan_note:surname overtyped, no Israel"
+945,30,130500980,BIBRING,Pessl,1883-10-04,scan_note:no Sara typed
+946,30,130500980,BIBRING,Stella Sara,1905-06-02,
+947,30,130500980,SCHLESINGER,Paula Sara,1878-09-02,
+948,30,130500980,VOSTRY,Martha Sara,1906-10-27,
+949,30,130500980,VOSTRY,Gertrude Sara,1936-12-29,
+950,30,130500980,DIENSTAG,Frieda Sara,1897-02-24,
+951,30,130500980,DIENSTAG,Fanny Sara,1924-03-19,
+952,30,130500980,DIENSTAG,Harry Israel,1934-01-21,
+953,30,130500980,DIENSTAG,Renee,1934-01-21,scan_note:no Sara typed
+954,30,130500980,WENKERT,Berl,1886-02-19,scan_note:no Israel typed
+955,30,130500980,DREILINGER,Jenny Sara,1884-01-02,
+956,30,130500980,HORNIK,Pauline Sara,1878-05-10,
+957,30,130500980,VOGEL,Samuel,1876-04-12,scan_note:no Israel typed
+958,30,130500980,REICH,Schifra,1895-01-24,scan_note:no Sara typed
+959,30,130500980,STERN,Johanna Sara,1875-05-06,
+960,30,130500980,LOWIN,Hermine Sara,1878-09-08,
+961,30,130500980,BECK,David Israel,1868-03-26,"scan_note:typed ""Davod"""
+962,30,130500980,BECK,Salomea Sara,1876-06-24,
+963,30,130500980,LOBSTEIN,Rosalia Sara,1883-04-27,
+964,30,130500980,FLEISCHMANN,Ernst Israel,1892-07-16,
+965,30,130500980,FLEISCHMANN,Therese Sara,1896-07-22,"scan_note:typed ""Thesere"""
+966,30,130500980,FLEISCHMANN,Lilly Sara,1918-05-23,
+967,30,130500980,MOSCISKER,Katharina Sara,1867-12-27,"scan_note:typed ""Katharien"""
+968,30,130500980,HERNFELD,Leopold Israel,1874-02-25,
+969,30,130500980,WECKER,Golde,1859-07-03,scan_note:no Sara typed
+970,30,130500980,WECKER,Sluwe Sara,1868-06-07,
+971,30,130500980,WECKER,Tilli Sara,1873-03-30,
+972,31,130500981,GEIRINGER,Hedwig Sara,1875-03-02,scan_unclear:day and month 2 or 3
+973,31,130500981,LABINER,Feige,1873-04-09,scan_note:no Sara typed
+974,31,130500981,SPUHNER,Ettel Sara,1875-02-02,scan_unclear:day and month 2 or 3
+975,31,130500981,PRAGER,Irma Sara,1884-09-15,
+976,31,130500981,STAM,Moses,1907-01-11,scan_note:no Israel typed
+977,31,130500981,GRUNWALD,Valerie Sara,1894-12-05,
+978,31,130500981,FASS,Freude,1900-02-13,scan_note:no Sara typed
+979,31,130500981,FASS,Oskar Israel,1926-09-12,"scan_unclear:day overtyped, 12 or 22"
+980,31,130500981,FASS,Alfred Israel,1927-11-12,scan_unclear:year 1927 or 1937
+981,31,130500981,FASS,Siegfried Israel,1935-05-25,"scan_note:typed ""Sbegfried"""
+982,31,130500981,MANDL,Samuel,1865-03-31,scan_note:no Israel typed
+983,31,130500981,MANDL,Malvine Sara,1875-11-04,
+984,31,130500981,STEINHARDT,Friederike Sara,1882-02-06,
+985,31,130500981,TAUSSIG,Emanuel Israel,1890-04-29,
+986,31,130500981,JUSTITZ,Philipp Israel,1891-03-12,
+987,31,130500981,JUSTITZ,Frieda Sara,1897-08-18,
+988,31,130500981,JUSTITZ,Gerhard Israel,1927-09-20,"scan_note:surname typed ""JUSTITZT"""
+989,31,130500981,BACHL,Marie Sara,1866-11-05,"scan_note:surname typed ""BAC HL"""
+990,31,130500981,BERTISCH,Sussie Sara,1883-07-11,
+991,31,130500981,SCHREIBER,Berthold Israel,1869-01-07,
+992,31,130500981,STAMLER,Isak,1889-01-01,scan_note:no Israel typed
+993,31,130500981,HEVES,Netty Sara,1866-11-08,
+994,31,130500981,ROSENGARTEN,Lea Sara,1881-03-23,
+995,31,130500981,BLUMENFELD,Gisela Sara,1881-07-04,"scan_note:typed ""Gesela"""
+996,31,130500981,JUCOVICI,Moscu,1890-05-29,"scan_note:surname typed ""JUCOVCI"", no Israel"
+997,31,130500981,JUCOVICI,Paula Sara,1901-12-01,
+998,31,130500981,ATLAS,Leibisch,1867-05-10,"scan_unclear:given name typed ""Leibiach"""
+999,31,130500981,BENKO,Ludwig Israel,1868-03-26,scan_unclear:first letter of surname blotted
+1000,31,130500981,HOSTOCSKY,Josefine Sara,1874-10-09,"scan_note:number typed ""1.000"""
+1001,31,130500981,AMTMANN,Cypre,1873-03-04,"scan_note:number typed ""1.001"", name typed in lower case, added after the list closed at 1000"
