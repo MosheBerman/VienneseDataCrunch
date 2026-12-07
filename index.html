@@ -522,6 +522,7 @@ header>*{pointer-events:auto;}
 <div class="setrow"><input type="checkbox" id="setRenames"><label for="setRenames"><b data-i18n="setRenamesT">Renamed streets — Nazi-era &rarr; modern</b><small data-i18n="setRenamesD">Streets the Nazis renamed, traced as lines through directory addresses that used the old name.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setBookNames"><label for="setBookNames"><b data-i18n="setBookNamesT">Nazi-era names from the book</b><small data-i18n="setBookNamesD">The Nazi street renames, traced for the current year's book — 1938 shows what the book's streets were renamed to; 1939–41 show the book's Nazi-era names against modern names.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setSites"><label for="setSites"><b data-i18n="setSitesT">Historical sites — Sammellager &amp; deportations</b><small data-i18n="setSitesD">Hand-picked: collection camps, the Aspangbahnhof deportation point, Gestapo HQ.</small></label></div>
+<div class="setrow"><input type="checkbox" id="setDistricts"><label for="setDistricts"><b data-i18n="setDistrictsT">District borders in the book's year</b><small data-i18n="setDistrictsD">The 1938 book uses Vienna's 21 districts; from 1939 the books use Greater Vienna's 26. The 1939–42 lines are approximate, and the outer districts added in 1938 are not drawn.</small></label></div>
 </div>
 <header>
   <div class="brand">
@@ -654,10 +655,11 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem8">Memorial plaque, Kleine Sperlgasse 2a: StagiaireMGIMO via <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</li>
 <li data-i18n-html="licItem9">Memorial plaque, Castellezgasse 35: GuentherZ via <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</li>
 <li data-i18n-html="licItem10">Courtyard view, Malzgasse 16: Bmartens via <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</li>
+<li data-i18n-html="licItem12">District borders: 1920–1938 outlines from TU Wien, <a href="https://zenodo.org/records/5428983" target="_blank" rel="noopener">City boundary and urban district boundaries, Vienna, 1920</a> (Kral, Sönmez, Reimer), and today's districts 14 and 22 from <a href="https://www.data.wien.gv.at" target="_blank" rel="noopener">Stadt Wien &ndash; data.wien.gv.at</a>, both <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; simplified and, for 1939&ndash;42, recombined.</li>
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.6.0</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.8.0</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -671,7 +673,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.7.0';
+const SITE_VERSION = 'v1.8.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -747,6 +749,8 @@ en: {
   setBookNamesD: "The Nazi street renames, traced for the current year's book — 1938 shows what the book's streets were renamed to; 1939–41 show the book's Nazi-era names against modern names.",
   setSitesT: "Historical sites — Sammellager & deportations",
   setSitesD: "Hand-picked: collection camps, the Aspangbahnhof deportation point, Gestapo HQ.",
+  setDistrictsT: "District borders in the book's year",
+  setDistrictsD: "The 1938 book uses Vienna's 21 districts; from 1939 the books use Greater Vienna's 26. The 1939–42 lines are approximate, and the outer districts added in 1938 are not drawn.",
   renamedMeta: "{n} book addresses rescued through this rename",
   bookNameMeta: "Listed under its Nazi-era name in {year} · {n} records · modern: {new}",
   mapSection: "Map",
@@ -763,6 +767,7 @@ en: {
   licItem8: "Memorial plaque, Kleine Sperlgasse 2a: StagiaireMGIMO via <a href=\"https://commons.wikimedia.org\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>.",
   licItem9: "Memorial plaque, Castellezgasse 35: GuentherZ via <a href=\"https://commons.wikimedia.org\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>.",
   licItem10: "Courtyard view, Malzgasse 16: Bmartens via <a href=\"https://commons.wikimedia.org\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>.",
+  licItem12: "District borders: 1920–1938 outlines from TU Wien, <a href=\"https://zenodo.org/records/5428983\" target=\"_blank\" rel=\"noopener\">City boundary and urban district boundaries, Vienna, 1920</a> (Kral, Sönmez, Reimer), and today's districts 14 and 22 from <a href=\"https://www.data.wien.gv.at\" target=\"_blank\" rel=\"noopener\">Stadt Wien &ndash; data.wien.gv.at</a>, both <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>; simplified and, for 1939&ndash;42, recombined.",
   licItem11: "Visitor statistics: <a href=\"https://www.cloudflare.com/web-analytics/\" target=\"_blank\" rel=\"noopener\">Cloudflare Web Analytics</a> (no cookies).",
   siteVersion: "Site version",
   sourceLine: "Source: <a href=\"https://github.com/MosheBerman/VienneseDataCrunch\" target=\"_blank\" rel=\"noopener\">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>" + SITE_VERSION + "</code>",
@@ -939,6 +944,8 @@ de: {
   setBookNamesD: "Die NS-Straßenumbenennungen, eingezeichnet für den aktuellen Jahrgang — 1938 zeigt, wie die Straßen des Buches umbenannt wurden; 1939–41 zeigen die NS-Namen des Buches gegenüber den heutigen Namen.",
   setSitesT: "Historische Orte — Sammellager u. Deportationen",
   setSitesD: "Handverlesen: Sammellager, Deportationsbahnhof Aspangbahnhof, Gestapo-Zentrale.",
+  setDistrictsT: "Bezirksgrenzen im Jahr des Buchs",
+  setDistrictsD: "Das Buch von 1938 kennt Wiens 21 Bezirke, die Bücher ab 1939 die 26 Bezirke Groß-Wiens. Die Grenzen 1939–42 sind angenähert; die 1938 eingemeindeten Randbezirke fehlen.",
   renamedMeta: "{n} Buchadressen über diese Umbenennung zugeordnet",
   bookNameMeta: "Im {year}-er Buch unter NS-Namen verzeichnet · {n} Einträge · heute: {new}",
   mapSection: "Karte",
@@ -955,6 +962,7 @@ de: {
   licItem8: "Gedenktafel, Kleine Sperlgasse 2a: StagiaireMGIMO via <a href=\"https://commons.wikimedia.org\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>.",
   licItem9: "Gedenktafel, Castellezgasse 35: GuentherZ via <a href=\"https://commons.wikimedia.org\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>.",
   licItem10: "Innenhof, Malzgasse 16: Bmartens via <a href=\"https://commons.wikimedia.org\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>.",
+  licItem12: "Bezirksgrenzen: Umrisse 1920–1938 von der TU Wien, <a href=\"https://zenodo.org/records/5428983\" target=\"_blank\" rel=\"noopener\">City boundary and urban district boundaries, Vienna, 1920</a> (Kral, Sönmez, Reimer), und die heutigen Bezirke 14 und 22 von <a href=\"https://www.data.wien.gv.at\" target=\"_blank\" rel=\"noopener\">Stadt Wien &ndash; data.wien.gv.at</a>, beide <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>; vereinfacht und für 1939&ndash;42 neu zusammengesetzt.",
   licItem11: "Besucherstatistik: <a href=\"https://www.cloudflare.com/web-analytics/\" target=\"_blank\" rel=\"noopener\">Cloudflare Web Analytics</a> (ohne Cookies).",
   siteVersion: "Website-Version",
   sourceLine: "Quelle: <a href=\"https://github.com/MosheBerman/VienneseDataCrunch\" target=\"_blank\" rel=\"noopener\">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>" + SITE_VERSION + "</code>",
@@ -1546,6 +1554,7 @@ async function switchYear(year){
   map.getSource('places').setData({type: 'FeatureCollection', features: feats});
   updateCount(feats);
   if (overlayOn('booknames')) setOverlayLayer('booknames', true); // per-year layer follows the picker
+  if (districtsOn()) setDistrictLayer(true); // district scheme follows the book's year
   $('boot').classList.add('gone');
   // The query text belongs to the user: a year switch does not clear
   // it. Old-year results and in-flight work are dismissed, and a query
@@ -2312,6 +2321,57 @@ function openOverlayPopup(id, f, lngLat){
   }
   new mapboxgl.Popup({offset: 14, maxWidth: '300px'}).setLngLat(popupAt(f, lngLat)).setHTML(overlayPopupHTML(id, f)).addTo(map);
 }
+// ---- district borders --------------------------------------------------
+// One outline file per district scheme: the 1938 book has the 21 districts
+// of 1920-Oct 1938; the 1939-42 books have Greater Vienna's numbering
+// (approximate, drawn only inside the old city plus Penzing).
+const DISTRICTS_KEY = 'lehmann.showDistricts';
+const districtsOn = () => { try { return localStorage.getItem(DISTRICTS_KEY) === '1'; } catch (e) { return false; } };
+function districtFile(year){
+  return String(year).indexOf('1938') === 0 ? 'layers/districts-1938.geojson' : 'layers/districts-1939.geojson';
+}
+let districtsLoaded = '';
+async function setDistrictLayer(on){
+  try {
+    if (on){
+      const file = districtFile(CUR_YEAR);
+      if (districtsLoaded !== file){
+        const res = await fetch(file);
+        if (!res.ok) throw new Error('no data');
+        const data = await res.json();
+        if (map.getSource('districts')) map.getSource('districts').setData(data);
+        else {
+          map.addSource('districts', {type: 'geojson', data});
+          const below = map.getLayer('clusters') ? 'clusters'
+            : (map.getLayer('unclustered-point') ? 'unclustered-point' : undefined);
+          map.addLayer({id: 'districts-line', type: 'line', source: 'districts',
+            filter: ['!=', ['geometry-type'], 'Point'],
+            layout: {'line-join': 'round'},
+            paint: {'line-color': '#4b5563', 'line-dasharray': [3, 2],
+                    'line-width': ['interpolate', ['linear'], ['zoom'], 10, 1, 15, 2.2],
+                    'line-opacity': 0.8}}, below);
+          map.addLayer({id: 'districts-label', type: 'symbol', source: 'districts',
+            filter: ['==', ['get', 'label'], 1],
+            layout: {'text-field': ['step', ['zoom'], ['get', 'roman'],
+                       13, ['concat', ['get', 'roman'], '\n', ['get', 'name']]],
+                     'text-font': LBL_FONT,
+                     'text-size': ['interpolate', ['linear'], ['zoom'], 10, 13, 15, 22]},
+            paint: {'text-color': '#374151', 'text-opacity': 0.7,
+                    'text-halo-color': '#ffffff', 'text-halo-width': 1.5}}, below);
+        }
+        districtsLoaded = file;
+      }
+    }
+    for (const lid of ['districts-line', 'districts-label'])
+      if (map.getLayer(lid)) map.setLayoutProperty(lid, 'visibility', on ? 'visible' : 'none');
+    try { localStorage.setItem(DISTRICTS_KEY, on ? '1' : '0'); } catch (err) {}
+  } catch (err) { return false; }
+  return true;
+}
+$('setDistricts').addEventListener('change', async e => {
+  const ok = await setDistrictLayer(e.target.checked);
+  if (!ok) e.target.checked = false;
+});
 for (const id of Object.keys(OVERLAYS)){
   $(OVERLAYS[id].box).addEventListener('change', async e => {
     const ok = await setOverlayLayer(id, e.target.checked);
@@ -2544,6 +2604,7 @@ map.on('load', async () => {
   for (const id of Object.keys(OVERLAYS)){
     if (overlayOn(id)){ $(OVERLAYS[id].box).checked = true; setOverlayLayer(id, true); }
   }
+  if (districtsOn()){ $('setDistricts').checked = true; setDistrictLayer(true); }
   buildYearPicker();
   let w = null;
   try { w = localStorage.getItem('lehmann.b2which') || null; } catch (e) {}
