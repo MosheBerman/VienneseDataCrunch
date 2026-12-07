@@ -165,6 +165,12 @@ header>*{pointer-events:auto;}
 .pp-img img{width:100%;border-radius:8px;display:block;}
 .pp-img figcaption{font-size:11px;color:#6b7280;margin-top:3px;}
 .pp-meta{color:#6b7280;font-size:12px;margin-top:4px;}
+.pp-swnotes{margin:6px 0 4px;padding-left:18px;font-size:13px;}
+.pp-swnotes li{margin:2px 0;}
+.pp-src{color:#6b7280;font-size:12px;white-space:nowrap;}
+.pp-swcite{margin-top:6px;font-size:11px;color:#6b7280;}
+.pp-swcite summary{cursor:pointer;}
+.pp-swcite div{margin-top:3px;}
 /* NOTE: .pp-list intentionally has NO top border. It is a scrollable region;
    a border pinned to its top edge reads as a line striking through the first
    row's name whenever the list is scrolled even slightly. The divider lives
@@ -522,6 +528,7 @@ header>*{pointer-events:auto;}
 <div class="setrow"><input type="checkbox" id="setRenames"><label for="setRenames"><b data-i18n="setRenamesT">Renamed streets — Nazi-era &rarr; modern</b><small data-i18n="setRenamesD">Streets the Nazis renamed, traced as lines through directory addresses that used the old name.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setBookNames"><label for="setBookNames"><b data-i18n="setBookNamesT">Nazi-era names from the book</b><small data-i18n="setBookNamesD">The Nazi street renames, traced for the current year's book — 1938 shows what the book's streets were renamed to; 1939–41 show the book's Nazi-era names against modern names.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setSites"><label for="setSites"><b data-i18n="setSitesT">Historical sites — Sammellager &amp; deportations</b><small data-i18n="setSitesD">Hand-picked: collection camps, the Aspangbahnhof deportation point, Gestapo HQ.</small></label></div>
+<div class="setrow"><input type="checkbox" id="setSwohn"><label for="setSwohn"><b data-i18n="setSwohnT">Sammelwohnungen — collective flats</b><small data-i18n="setSwohnD">Houses where Jews were forced to share flats before deportation (1939–42), from memorials and published research. Far from complete.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setDistricts"><label for="setDistricts"><b data-i18n="setDistrictsT">District borders in the book's year</b><small data-i18n="setDistrictsD">The 1938 book uses Vienna's 21 districts; from 1939 the books use Greater Vienna's 26. The 1939–42 lines are approximate, and the outer districts added in 1938 are not drawn.</small></label></div>
 </div>
 <header>
@@ -656,10 +663,11 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem9">Memorial plaque, Castellezgasse 35: GuentherZ via <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</li>
 <li data-i18n-html="licItem10">Courtyard view, Malzgasse 16: Bmartens via <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</li>
 <li data-i18n-html="licItem12">District borders: 1920–1938 outlines from TU Wien, <a href="https://zenodo.org/records/5428983" target="_blank" rel="noopener">City boundary and urban district boundaries, Vienna, 1920</a> (Kral, Sönmez, Reimer), and today's districts 14 and 22 from <a href="https://www.data.wien.gv.at" target="_blank" rel="noopener">Stadt Wien &ndash; data.wien.gv.at</a>, both <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; simplified and, for 1939&ndash;42, recombined.</li>
+<li data-i18n-html="licItem13">Sammelwohnungen: memorial entries in the <a href="https://www.geschichtewiki.wien.gv.at" target="_blank" rel="noopener">Wien Geschichte Wiki</a> (Stadt Wien; entry data as Open Government Data, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) and addresses cited from Michaela Raggam-Blesch, <a href="https://www.doew.at/cms/download/6cpms/jb2018_raggam-blesch.pdf" target="_blank" rel="noopener">&bdquo;Sammelwohnungen&ldquo; f&uuml;r J&uuml;dinnen und Juden als Zwischenstation vor der Deportation, Wien 1938&ndash;1942</a>, D&Ouml;W Jahrbuch 2018. Pins placed from this map's directory addresses.</li>
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.8.0</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.9.0</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -673,7 +681,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.8.0';
+const SITE_VERSION = 'v1.9.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -749,6 +757,13 @@ en: {
   setBookNamesD: "The Nazi street renames, traced for the current year's book — 1938 shows what the book's streets were renamed to; 1939–41 show the book's Nazi-era names against modern names.",
   setSitesT: "Historical sites — Sammellager & deportations",
   setSitesD: "Hand-picked: collection camps, the Aspangbahnhof deportation point, Gestapo HQ.",
+  setSwohnT: "Sammelwohnungen — collective flats",
+  setSwohnD: "Houses where Jews were forced to share flats before deportation (1939–42), from memorials and published research. Far from complete.",
+  swKind: "Sammelwohnungen (collective flats)",
+  awgKind: "Shared flat for older Jews (Alterswohngemeinschaft)",
+  swPosApprox: "Pin placed between neighbouring house numbers; the books list no exact entry for this house.",
+  swSourcesH: "Sources",
+  licItem13: "Sammelwohnungen: memorial entries in the <a href=\"https://www.geschichtewiki.wien.gv.at\" target=\"_blank\" rel=\"noopener\">Wien Geschichte Wiki</a> (Stadt Wien; entry data as Open Government Data, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>) and addresses cited from Michaela Raggam-Blesch, <a href=\"https://www.doew.at/cms/download/6cpms/jb2018_raggam-blesch.pdf\" target=\"_blank\" rel=\"noopener\">&bdquo;Sammelwohnungen&ldquo; f&uuml;r J&uuml;dinnen und Juden als Zwischenstation vor der Deportation, Wien 1938&ndash;1942</a>, D&Ouml;W Jahrbuch 2018. Pins placed from this map's directory addresses.",
   setDistrictsT: "District borders in the book's year",
   setDistrictsD: "The 1938 book uses Vienna's 21 districts; from 1939 the books use Greater Vienna's 26. The 1939–42 lines are approximate, and the outer districts added in 1938 are not drawn.",
   renamedMeta: "{n} book addresses rescued through this rename",
@@ -944,6 +959,13 @@ de: {
   setBookNamesD: "Die NS-Straßenumbenennungen, eingezeichnet für den aktuellen Jahrgang — 1938 zeigt, wie die Straßen des Buches umbenannt wurden; 1939–41 zeigen die NS-Namen des Buches gegenüber den heutigen Namen.",
   setSitesT: "Historische Orte — Sammellager u. Deportationen",
   setSitesD: "Handverlesen: Sammellager, Deportationsbahnhof Aspangbahnhof, Gestapo-Zentrale.",
+  setSwohnT: "Sammelwohnungen",
+  setSwohnD: "Häuser, in denen Juden vor der Deportation Wohnungen teilen mussten (1939–42), nach Erinnerungszeichen und veröffentlichter Forschung. Bei weitem nicht vollständig.",
+  swKind: "Sammelwohnungen",
+  awgKind: "Alterswohngemeinschaft",
+  swPosApprox: "Stecknadel zwischen den Nachbarhausnummern gesetzt; die Bücher führen dieses Haus nicht genau.",
+  swSourcesH: "Quellen",
+  licItem13: "Sammelwohnungen: Erinnerungszeichen-Einträge im <a href=\"https://www.geschichtewiki.wien.gv.at\" target=\"_blank\" rel=\"noopener\">Wien Geschichte Wiki</a> (Stadt Wien; Datenblätter als Open Government Data, <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>) und Adressen zitiert nach Michaela Raggam-Blesch, <a href=\"https://www.doew.at/cms/download/6cpms/jb2018_raggam-blesch.pdf\" target=\"_blank\" rel=\"noopener\">&bdquo;Sammelwohnungen&ldquo; f&uuml;r J&uuml;dinnen und Juden als Zwischenstation vor der Deportation, Wien 1938&ndash;1942</a>, D&Ouml;W-Jahrbuch 2018. Stecknadeln nach den Adressen dieser Karte gesetzt.",
   setDistrictsT: "Bezirksgrenzen im Jahr des Buchs",
   setDistrictsD: "Das Buch von 1938 kennt Wiens 21 Bezirke, die Bücher ab 1939 die 26 Bezirke Groß-Wiens. Die Grenzen 1939–42 sind angenähert; die 1938 eingemeindeten Randbezirke fehlen.",
   renamedMeta: "{n} Buchadressen über diese Umbenennung zugeordnet",
@@ -1678,7 +1700,7 @@ map.on('load', async () => {
       openOverlayPopup('sites', best, e.lngLat); return;
     }
     // Rename point clusters: tapping one zooms to expansion, like places.
-    for (const id of ['renames', 'booknames']){
+    for (const id of ['renames', 'booknames', 'swohn']){
       const rst = overlayState[id];
       if (!rst || !rst.ready) continue;
       if (!map.getLayer('ovl-' + id + '-cluster')) continue;
@@ -1983,6 +2005,8 @@ const OVERLAYS = {
   renames:   {box: 'setRenames',   key: 'lehmann.showRenames',   file: 'layers/renames.geojson',         color: '#DD0000', r: 5, line: true, def: true},
   booknames: {box: 'setBookNames', key: 'lehmann.showBookNames', perYear: 'renamed-lines.geojson',       color: '#DD0000', r: 5, line: true},
   sites:     {box: 'setSites',     key: 'lehmann.showSites',     file: 'layers/historic-sites.geojson',  color: '#111827', r: 7, def: true},
+  // Sammelwohnungen: houses with forced shared flats; own clusters, white rim.
+  swohn:     {box: 'setSwohn',     key: 'lehmann.showSwohn',     file: 'layers/sammelwohnungen.geojson', color: '#9a3412', r: 6, cluster: true, rim: '#ffffff'},
 };
 const overlayState = {};
 function overlayOn(id){
@@ -2191,8 +2215,22 @@ async function setOverlayLayer(id, on){
         map.addLayer({id: 'ovl-' + id, type: 'circle', source: 'ov-' + id,
           filter: ['!', ['has', 'point_count']],
           paint: {'circle-color': def.color, 'circle-radius': def.r,
-                  'circle-stroke-width': 3, 'circle-stroke-color': '#DD0000', 'circle-opacity': 0.95}});
+                  'circle-stroke-width': def.rim ? 2 : 3, 'circle-stroke-color': def.rim || '#DD0000', 'circle-opacity': 0.95}});
         st.layers = ['ovl-' + id];
+        if (def.cluster){
+          // Clustered below zoom 14; tapping a cluster zooms in (see the map click handler).
+          map.addLayer({id: 'ovl-' + id + '-cluster', type: 'circle', source: 'ov-' + id,
+            filter: ['has', 'point_count'],
+            paint: {'circle-color': def.color,
+                    'circle-radius': ['step', ['get', 'point_count'], 11, 3, 15, 8, 19],
+                    'circle-stroke-width': 2, 'circle-stroke-color': def.rim || '#fff', 'circle-opacity': 0.95}});
+          map.addLayer({id: 'ovl-' + id + '-clustercount', type: 'symbol', source: 'ov-' + id,
+            filter: ['has', 'point_count'],
+            layout: {'text-field': ['get', 'point_count_abbreviated'],
+              'text-font': LBL_FONT, 'text-size': 11},
+            paint: {'text-color': '#fff'}});
+          st.layers.push('ovl-' + id + '-cluster', 'ovl-' + id + '-clustercount');
+        }
         if (id === 'sites'){
           // Clustered at low zoom (like the places layer, unclustering at 14).
           map.addLayer({id: 'ovl-sites-cluster', type: 'circle', source: 'ov-sites',
@@ -2301,6 +2339,8 @@ function overlayPopupHTML(id, f){
     h = '<div class="pp"><div class="pp-name">' + esc(p.old) + ' → ' + esc(p.new) + '</div>' +
       (addr ? '<div class="pp-addr">' + esc(addr) + '</div>' : '') +
       '<div class="pp-meta">' + esc(t('bookNameMeta', {year: p.year, n: p.n, new: p.new})) + '</div></div>';
+  } else if (id === 'swohn'){
+    h = swohnPopupHTML(p);
   } else {
     const desc = (LANG === 'de' && p.desc_de) ? p.desc_de : p.desc;
     h = '<div class="pp"><div class="pp-name">' + esc(p.name) + '</div>' +
@@ -2310,6 +2350,23 @@ function overlayPopupHTML(id, f){
       '<div class="pp-meta">' + esc(desc) + '</div></div>';
   }
   return h;
+}
+// Sammelwohnung popup: what the house was, each source's note and citation.
+// notes arrives as a JSON string once the feature has been through the map.
+function swohnPopupHTML(p){
+  let notes = p.notes;
+  if (typeof notes === 'string'){ try { notes = JSON.parse(notes); } catch (e) { notes = []; } }
+  notes = notes || [];
+  const de = LANG === 'de';
+  const items = notes.map(n => '<li>' + esc(de && n.de ? n.de : n.en) +
+    ' <span class="pp-src">' + (n.url ? '<a href="' + esc(n.url) + '" target="_blank" rel="noopener">' + esc(n.short) + '</a>' : esc(n.short)) + '</span></li>').join('');
+  const cites = [...new Set(notes.map(n => de && n.src_de ? n.src_de : n.src))].map(c => '<div>' + esc(c) + '</div>').join('');
+  return '<div class="pp"><div class="pp-name">' + esc(p.name) + '</div>' +
+    '<div class="pp-addr">' + esc(p.addr) + '</div>' +
+    '<div class="pp-meta"><b>' + esc(t(p.kind === 'awg' ? 'awgKind' : 'swKind')) + '</b></div>' +
+    '<ul class="pp-swnotes">' + items + '</ul>' +
+    (p.pos === 'interpolated' ? '<div class="pp-meta">' + esc(t('swPosApprox')) + '</div>' : '') +
+    '<details class="pp-swcite"><summary>' + esc(t('swSourcesH')) + '</summary>' + cites + '</details></div>';
 }
 function openOverlayPopup(id, f, lngLat){
   // Mobile gets the bottom sheet, like address popups; desktop gets the popover.
