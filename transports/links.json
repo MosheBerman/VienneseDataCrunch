@@ -33,6 +33,17 @@
       "arolsen_ref": "12114003",
       "citation": "Transport 3: Deportation from Vienna to Opole, 1941/02/26, 1.2.1.1/<doc>/ ITS Digital Archive, Arolsen Archives (originals: Austrian State Archive)",
       "people": "transports/transport-03-opole-1941-02-26/people.json"
+    },
+    "4": {
+      "label": "Transport 4",
+      "label_de": "Transport 4",
+      "from": "Vienna",
+      "from_de": "Wien",
+      "to": "Modliborzyce",
+      "date": "1941-03-05",
+      "arolsen_ref": "12114004",
+      "citation": "Transport 4: Deportation from Vienna to Modliborzyce, 1941/03/05, 1.2.1.1/<doc>/ ITS Digital Archive, Arolsen Archives (originals: Austrian State Archive)",
+      "people": "transports/transport-04-modliborzyce-1941-03-05/people.json"
     }
   },
   "links": {
