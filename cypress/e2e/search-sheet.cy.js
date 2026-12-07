@@ -77,11 +77,13 @@ describe('mobile search sheet', () => {
     cy.get('#resHead').trigger('pointermove', { clientX: 200, clientY: 180 });
     cy.get('#resHead').trigger('pointerup', { clientX: 200, clientY: 180 });
     heightWithin(700, 844);
-    // Drag it back down: the collapsed detent (~18%) keeps the header
-    // visible instead of dismissing the sheet.
+    // Drag it back down to the collapsed detent (~18%), which keeps the
+    // header visible. A drag of 580px takes the ~734px sheet to ~154px
+    // (18% of 844 is 152). Dragging further, below 12% of the screen,
+    // collapses the sheet to the pill on purpose, so don't overshoot.
     cy.get('#resHead').trigger('pointerdown', { clientX: 200, clientY: 150 });
-    cy.get('#resHead').trigger('pointermove', { clientX: 200, clientY: 800 });
-    cy.get('#resHead').trigger('pointerup', { clientX: 200, clientY: 800 });
+    cy.get('#resHead').trigger('pointermove', { clientX: 200, clientY: 730 });
+    cy.get('#resHead').trigger('pointerup', { clientX: 200, clientY: 730 });
     heightWithin(110, 210);
     cy.get('#results').should('be.visible');
     // Throughout, the dock stayed at the bottom of the screen, outside
