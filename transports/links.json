@@ -22,6 +22,17 @@
       "arolsen_ref": "12114002",
       "citation": "Transport 2: Deportation from Vienna to Kielce, 1941/02/19, 1.2.1.1/<doc>/ ITS Digital Archive, Arolsen Archives (originals: Austrian State Archive)",
       "people": "transports/transport-02-kielce-1941-02-19/people.json"
+    },
+    "3": {
+      "label": "Transport 3",
+      "label_de": "Transport 3",
+      "from": "Vienna",
+      "from_de": "Wien",
+      "to": "Opole",
+      "date": "1941-02-26",
+      "arolsen_ref": "12114003",
+      "citation": "Transport 3: Deportation from Vienna to Opole, 1941/02/26, 1.2.1.1/<doc>/ ITS Digital Archive, Arolsen Archives (originals: Austrian State Archive)",
+      "people": "transports/transport-03-opole-1941-02-26/people.json"
     }
   },
   "links": {
