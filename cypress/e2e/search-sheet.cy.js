@@ -63,21 +63,26 @@ describe('mobile search sheet', () => {
   it('sheet drags up to full height and down to the collapsed detent', () => {
     cy.get('#q').type('Bermann');
     cy.get('#resHead', { timeout: 30000 }).should('exist');
-    const height = () => cy.get('#results').then(($el) => $el[0].getBoundingClientRect().height);
+    // Measure inside .should() so Cypress retries until the sheet has
+    // opened: a one-shot read in .then() is never retried, and on the
+    // first CI run it caught #results before it was shown (height 0).
+    const heightWithin = (lo, hi) => cy.get('#results').should(($el) => {
+      expect($el[0].getBoundingClientRect().height).to.be.within(lo, hi);
+    });
     // Opens at the half detent (~52% of 844).
-    height().should('be.within', 400, 480);
+    heightWithin(400, 480);
     // Drag the header up: the top detent (87%; the sheet's bottom sits
     // above the fixed search dock, so it cannot cover the full screen).
     cy.get('#resHead').trigger('pointerdown', { clientX: 200, clientY: 600 });
     cy.get('#resHead').trigger('pointermove', { clientX: 200, clientY: 180 });
     cy.get('#resHead').trigger('pointerup', { clientX: 200, clientY: 180 });
-    height().should('be.greaterThan', 700);
+    heightWithin(700, 844);
     // Drag it back down: the collapsed detent (~18%) keeps the header
     // visible instead of dismissing the sheet.
     cy.get('#resHead').trigger('pointerdown', { clientX: 200, clientY: 150 });
     cy.get('#resHead').trigger('pointermove', { clientX: 200, clientY: 800 });
     cy.get('#resHead').trigger('pointerup', { clientX: 200, clientY: 800 });
-    height().should('be.within', 110, 210);
+    heightWithin(110, 210);
     cy.get('#results').should('be.visible');
     // Throughout, the dock stayed at the bottom of the screen, outside
     // the sheet, where it always lives now.
