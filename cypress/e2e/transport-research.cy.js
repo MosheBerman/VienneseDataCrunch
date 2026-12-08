@@ -27,7 +27,10 @@ describe('transport research layers', () => {
   it('lists one switch per transport with research data', () => {
     openSettings();
     cy.get('#tlRows input[type="checkbox"]').should('have.length', transports.length);
-    if (transports.length) cy.get('#tlReviewBtn').should('be.visible');
+    // The settings sheet scrolls; with five transports and the
+    // Sammelwohnungen switch the button sits below the fold at 800px,
+    // so scroll to it the way a person would before checking it.
+    if (transports.length) cy.get('#tlReviewBtn').scrollIntoView().should('be.visible');
   });
 
   it('turning a transport on adds its pins layer, off hides it', function () {
