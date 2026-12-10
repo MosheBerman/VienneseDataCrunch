@@ -146,7 +146,10 @@ https://mosheberman.github.io/VienneseDataCrunch/. The same notice is in
   [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/).
   When reusing the scans, please credit the Wienbibliothek im Rathaus as the
   holding institution.
-- **Extracted map data:** [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
+- **Extracted map data** (the cleaned-up records, coordinates and transcriptions
+  in this repository): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) from v1.12.0. Credit the map with a
+  link to https://mosheberman.github.io/VienneseDataCrunch/ and don't use the data commercially. Copies taken before
+  v1.12.0 remain under CC0 1.0. See `LICENSE`.
 
 ## Releases
 
