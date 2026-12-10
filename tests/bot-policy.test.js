@@ -11,12 +11,12 @@ const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 test('policy comment in English and German', () => {
   const c = html.match(/<!--[\s\S]*?Access policy[\s\S]*?-->/);
   assert.ok(c, 'policy comment missing');
-  assert.match(c[0], /automated access to this site is forbidden/i);
-  assert.match(c[0], /automatisierte Zugriff auf diese Website ist verboten/);
+  assert.match(c[0], /automated and AI use of this site and its data is not permitted/i);
+  assert.match(c[0], /automatisierte Nutzung und die Nutzung durch KI sind für diese Website/);
 });
 
 test('hidden policy text is aria-hidden and visually hidden', () => {
-  assert.match(html, /<div id="botPolicy" aria-hidden="true"[^>]*>[^<]*forbidden/);
+  assert.match(html, /<div id="botPolicy" aria-hidden="true"[^>]*>[^<]*not permitted/);
   assert.match(html, /#botPolicy\{[^}]*clip-path:inset\(50%\)/);
 });
 
