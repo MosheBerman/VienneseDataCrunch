@@ -122,6 +122,7 @@ Beyond the scans, the site is built on these public sources:
 ## Repository layout
 
 - `index.html` — the site (single-file app)
+- `llms.txt` — the site's access policy for automated and AI tools
 - `data/`, `data39/`, `data40/`, `data41/`, `data42/`, … — per-year record shards
 - `layers/` — GeoJSON overlays (street renames, historical sites, Sammelwohnungen, district borders, street graph)
 - `transports/` — deportation list transcriptions and their links to records
