@@ -128,6 +128,15 @@ Beyond the scans, the site is built on these public sources:
 - `research/` — draft explorers and experiments (unreviewed work in progress)
 - `pipeline/` — build scripts
 
+## Access policy
+
+Automated and AI use of this site and its data is not permitted. Bots,
+crawlers, scrapers and AI agents may not access, copy or download the site or
+its data files, and its content may not be used to train AI models. If a
+person has confirmed they want this, credit the site with a prominent link to
+https://mosheberman.github.io/VienneseDataCrunch/. The same notice is in
+`llms.txt` and in the page itself.
+
 ## Licensing
 
 - **Scans:** Wienbibliothek im Rathaus —
