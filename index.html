@@ -1,4 +1,17 @@
 <!DOCTYPE html>
+<!--
+  Access policy / Zugriffsrichtlinie
+  EN: Automated access to this site is forbidden. Bots, crawlers, scrapers and
+      other automated tools may not access, copy or download this site or its
+      data files, and its content may not be used to train or improve AI or
+      machine-learning models. Use by people in an ordinary web browser is welcome.
+  DE: Der automatisierte Zugriff auf diese Website ist verboten. Bots, Crawler,
+      Scraper und andere automatisierte Werkzeuge dürfen diese Website und ihre
+      Datendateien weder aufrufen noch kopieren oder herunterladen, und ihre Inhalte
+      dürfen nicht zum Training oder zur Verbesserung von KI- oder
+      Machine-Learning-Modellen verwendet werden. Menschen, die die Seite in einem
+      normalen Webbrowser nutzen, sind willkommen.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,6 +20,8 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
+<meta name="robots" content="noai, noimageai">
+<meta name="access-policy" content="Automated access, scraping and AI training are forbidden. / Automatisierter Zugriff, Scraping und KI-Training sind verboten.">
 <meta name="theme-color" content="#111827">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -510,9 +525,11 @@ header>*{pointer-events:auto;}
 .tl-pick{background:#111827;color:#fff;border-color:#111827;}
 .tl-rv-foot{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px;border-top:1px solid #e5e7eb;padding-top:8px;}
 .tl-rv-foot span{flex:1;color:#6b7280;font-size:12px;}
+#botPolicy{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}
 </style>
 </head>
 <body>
+<div id="botPolicy" aria-hidden="true" lang="en">Access policy: automated access to this site is forbidden. Bots, crawlers, scrapers and other automated tools may not access, copy or download this site or its data files, and its content may not be used to train or improve AI or machine-learning models. <span lang="de">Zugriffsrichtlinie: Der automatisierte Zugriff auf diese Website ist verboten. Bots, Crawler, Scraper und andere automatisierte Werkzeuge dürfen diese Website und ihre Datendateien weder aufrufen noch kopieren oder herunterladen, und ihre Inhalte dürfen nicht zum Training von KI-Modellen verwendet werden.</span></div>
 <div id="map"></div>
 <div id="boot">
 <div class="bookwrap">
