@@ -742,7 +742,7 @@ header>*{pointer-events:auto;}
 <h2 data-i18n="licenseTitle">Licensing</h2>
 <ul class="liclist">
 <li data-i18n-html="licItem1">Scans: <a href="https://www.digital.wienbibliothek.at/wbrobv/periodical/structure/2316398" target="_blank" rel="noopener">Wienbibliothek im Rathaus — digital collection</a>. The 1938–1942 Lehmann volumes carry the <a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener">Public Domain Mark 1.0</a>; when reusing the scans, please credit the Wienbibliothek im Rathaus as the holding institution. <a href="https://www.digital.wienbibliothek.at/wbrobv/periodical/structure/2316398" target="_blank" rel="noopener">Browse all Lehmann volumes</a>.</li>
-<li data-i18n-html="licItem2">Map data extracted from the directories is released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0 Universal</a>.</li>
+<li data-i18n-html="licItem2">Map data extracted from the directories (from v1.12.0) is released under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>: credit this map with a link to <a href="https://mosheberman.github.io/VienneseDataCrunch/" target="_blank" rel="noopener">https://mosheberman.github.io/VienneseDataCrunch/</a>, no commercial use. Copies taken before v1.12.0 stay under CC0 1.0. The scans themselves are the Wienbibliothek&rsquo;s and are not covered.</li>
 <li data-i18n-html="licItem3">Basemap: &copy; Mapbox, &copy; OpenStreetMap.</li>
 <li data-i18n-html="licItem4">Street coordinates: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap contributors</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Open Database License (ODbL)</a>.</li>
 <li data-i18n-html="licItem5">Street geometry for the rename overlays and the follow routing graph: <a href="https://www.data.wien.gv.at" target="_blank" rel="noopener">Stadt Wien &mdash; Open Government Data</a> (Stra&szlig;engraph), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</li>
@@ -756,7 +756,7 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.11.0</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.12.0</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -770,7 +770,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.11.0';
+const SITE_VERSION = 'v1.12.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -862,7 +862,7 @@ en: {
   fltAll: "All pins", fltReg: "Registry or better", fltExact: "Exact only",
   licenseTitle: "Licensing",
   licItem1: "Scans: <a href=\"https://www.digital.wienbibliothek.at/wbrobv/periodical/structure/2316398\" target=\"_blank\" rel=\"noopener\">Wienbibliothek im Rathaus — digital collection</a>. The 1938–1942 Lehmann volumes carry the <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\" target=\"_blank\" rel=\"noopener\">Public Domain Mark 1.0</a>; when reusing the scans, please credit the Wienbibliothek im Rathaus as the holding institution. <a href=\"https://www.digital.wienbibliothek.at/wbrobv/periodical/structure/2316398\" target=\"_blank\" rel=\"noopener\">Browse all Lehmann volumes</a>.",
-  licItem2: "Map data extracted from the directories is released under <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\" target=\"_blank\" rel=\"noopener\">CC0 1.0 Universal</a>.",
+  licItem2: "Map data extracted from the directories (from v1.12.0) is released under <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC 4.0</a>: credit this map with a link to <a href=\"https://mosheberman.github.io/VienneseDataCrunch/\" target=\"_blank\" rel=\"noopener\">https://mosheberman.github.io/VienneseDataCrunch/</a>, no commercial use. Copies taken before v1.12.0 stay under CC0 1.0. The scans themselves are the Wienbibliothek&rsquo;s and are not covered.",
   licItem3: "Basemap: &copy; Mapbox, &copy; OpenStreetMap.",
   licItem4: "Street coordinates: <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">&copy; OpenStreetMap contributors</a>, available under the <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\" target=\"_blank\" rel=\"noopener\">Open Database License (ODbL)</a>.",
   licItem5: "Street geometry for the rename overlays and the follow routing graph: <a href=\"https://www.data.wien.gv.at\" target=\"_blank\" rel=\"noopener\">Stadt Wien &mdash; Open Government Data</a> (Stra&szlig;engraph), <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>.",
@@ -1064,7 +1064,7 @@ de: {
   fltAll: "Alle Markierungen", fltReg: "Registertreffer oder besser", fltExact: "Nur exakte Treffer",
   licenseTitle: "Lizenz",
   licItem1: "Scans: <a href=\"https://www.digital.wienbibliothek.at/wbrobv/periodical/structure/2316398\" target=\"_blank\" rel=\"noopener\">Wienbibliothek im Rathaus — Digitale Sammlung</a>. Die Lehmann-B&auml;nde von 1938 bis 1942 sind mit der <a href=\"https://creativecommons.org/publicdomain/mark/1.0/\" target=\"_blank\" rel=\"noopener\">Public Domain Mark 1.0</a> gekennzeichnet; bitte nennen Sie bei einer Weiterverwendung der Scans die Wienbibliothek im Rathaus als besitzende Institution. <a href=\"https://www.digital.wienbibliothek.at/wbrobv/periodical/structure/2316398\" target=\"_blank\" rel=\"noopener\">Alle Lehmann-B&auml;nde durchbl&auml;ttern</a>.",
-  licItem2: "Die aus den Adressb&uuml;chern extrahierten Kartendaten stehen unter <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\" target=\"_blank\" rel=\"noopener\">CC0 1.0 Universal</a>.",
+  licItem2: "Die aus den Adressb&uuml;chern extrahierten Kartendaten stehen ab v1.12.0 unter <a href=\"https://creativecommons.org/licenses/by-nc/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-NC 4.0</a>: Nennung dieser Karte mit Link auf <a href=\"https://mosheberman.github.io/VienneseDataCrunch/\" target=\"_blank\" rel=\"noopener\">https://mosheberman.github.io/VienneseDataCrunch/</a>, keine kommerzielle Nutzung. Vor v1.12.0 bezogene Kopien bleiben unter CC0 1.0. Die Scans selbst geh&ouml;ren der Wienbibliothek und sind davon nicht erfasst.",
   licItem3: "Basiskarte: &copy; Mapbox, &copy; OpenStreetMap.",
   licItem4: "Stra&szlig;enkoordinaten: <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">&copy; OpenStreetMap-Mitwirkende</a>, verf&uuml;gbar unter der <a href=\"https://opendatacommons.org/licenses/odbl/1-0/\" target=\"_blank\" rel=\"noopener\">Open Database License (ODbL)</a>.",
   licItem5: "Stra&szlig;engeometrie f&uuml;r die Umbenennungs-Overlays und den Folge-Routengraphen: <a href=\"https://www.data.wien.gv.at\" target=\"_blank\" rel=\"noopener\">Stadt Wien &mdash; Open Government Data</a> (Stra&szlig;engraph), <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a>.",

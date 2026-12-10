@@ -1,0 +1,22 @@
+Viennese Data Crunch: data license
+
+From version 1.12.0, the map data in this repository (the records, names,
+addresses, occupations and coordinates extracted from the Lehmann
+directories, their cleanup and geocoding, and the transcriptions) is licensed
+under the Creative Commons Attribution-NonCommercial 4.0 International
+License (CC BY-NC 4.0): https://creativecommons.org/licenses/by-nc/4.0/
+
+Attribution: credit "Viennese Data Crunch" with a prominent link to
+https://mosheberman.github.io/VienneseDataCrunch/
+
+Earlier versions of the data (up to and including v1.11.0) were released
+under CC0 1.0 Universal, and copies taken from those versions stay under
+CC0 1.0.
+
+Not covered by this license:
+- The original directory scans, held by the Wienbibliothek im Rathaus
+  (Public Domain Mark 1.0). Please credit the Wienbibliothek im Rathaus when
+  reusing them.
+- Third-party sources credited in README.md (Stadt Wien Open Government Data,
+  OpenStreetMap, Wien Geschichte Wiki, TU Wien, Wikimedia Commons images and
+  others), which keep their own licenses.
