@@ -25,6 +25,8 @@ and each record popup shows the scanned row it came from.
 - **Deportation links** — records matched to a transcribed transport list show
   the transport (so far Transport 1, Vienna–Opole, 15 February 1941)
 - **Bilingual UI** — English / Deutsch
+- **Person check** — a Cloudflare Turnstile check before the map opens (a pass
+  lasts 24 hours); it gates the page, not the data files
 
 ## Screenshots
 

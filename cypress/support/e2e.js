@@ -8,6 +8,9 @@
 Cypress.Commands.add('visitApp', () => {
   cy.visit('/', {
     onBeforeLoad(win) {
+      // Cloudflare's always-pass Turnstile test key, so the person check at
+      // the door passes on its own (see the gate script in index.html).
+      win.__TURNSTILE_SITEKEY = '1x00000000000000000000AA';
       const swStub = {
         register: () => Promise.resolve({ scope: '' }),
         getRegistrations: () => Promise.resolve([]),
@@ -23,6 +26,7 @@ Cypress.Commands.add('visitApp', () => {
       } catch (e) {}
     },
   });
+  cy.get('#tsGate', { timeout: 60000 }).should('not.exist');
   cy.get('#boot', { timeout: 60000 }).should('have.class', 'gone');
 });
 
