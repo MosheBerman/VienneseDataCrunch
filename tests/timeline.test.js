@@ -83,3 +83,9 @@ test('switching languages keeps the Experiment badges', () => {
   const src = fnSource('applyI18n');
   assert.match(src, /placeExpRows\(\)/);
 });
+
+test('moving the slider reads its value before the bar is redrawn', () => {
+  const i = html.indexOf("$('tsRange').addEventListener('input'");
+  const body = html.slice(i, html.indexOf('});', i));
+  assert.ok(body.indexOf('e.target.value') < body.indexOf('tsStop()'), 'value read first');
+});

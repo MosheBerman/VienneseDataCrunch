@@ -795,7 +795,7 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.14.0</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.14.1</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -809,7 +809,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.14.0';
+const SITE_VERSION = 'v1.14.1';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -2849,7 +2849,13 @@ $('setExp').addEventListener('change', () => {
   $('setTime').checked = on;
   if (on || tsSt.on) tsSetOn(on);
 });
-$('tsRange').addEventListener('input', e => { tsStop(); tsSt.cur = +e.target.value || 0; tsRender(); });
+$('tsRange').addEventListener('input', e => {
+  // Read the slider before stopping: stopping redraws the bar, which resets it.
+  const v = +e.target.value || 0;
+  tsStop();
+  tsSt.cur = Math.max(0, Math.min(v, tsSt.order.length - 1));
+  tsRender();
+});
 $('tsPlay').addEventListener('click', tsPlay);
 $('tsClose').addEventListener('click', () => {
   try { localStorage.setItem(TS_KEY, '0'); } catch (err) {}
