@@ -500,6 +500,10 @@ header>*{pointer-events:auto;}
   width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 170px);overflow:auto;}
 #layersPanel.open{display:block;}
 #layersPanel h3{margin:10px 0 2px;font-size:14px;}
+#expSection[hidden]{display:none;}
+#expSection{border-top:1px dashed #d1d5db;margin-top:8px;}
+#expSection .expNote{margin:2px 0 4px;font-size:12px;color:#6b7280;}
+.expBadge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:10px;font-weight:600;vertical-align:1px;}
 @media(max-width:640px){
   /* Mobile: the Key button already sits at top:64, so Layers drops below it. */
   #layersFab{top:108px;}
@@ -619,6 +623,12 @@ header>*{pointer-events:auto;}
 <div class="setrow"><input type="checkbox" id="setSites"><label for="setSites"><b data-i18n="setSitesT">Historical sites — Sammellager &amp; deportations</b><small data-i18n="setSitesD">Hand-picked: collection camps, the Aspangbahnhof deportation point, Gestapo HQ.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setSwohn"><label for="setSwohn"><b data-i18n="setSwohnT">Sammelwohnungen — collective flats</b><small data-i18n="setSwohnD">Houses where Jews were forced to share flats before deportation (1939–42), from memorials and published research. Far from complete.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setDistricts"><label for="setDistricts"><b data-i18n="setDistrictsT">District borders in the book's year</b><small data-i18n="setDistrictsD">The 1938 book uses Vienna's 21 districts; from 1939 the books use Greater Vienna's 26. The 1939–42 lines are approximate, and the outer districts added in 1938 are not drawn.</small></label></div>
+<div id="expSection" hidden>
+<h3 data-i18n="expTitle">Experimental</h3>
+<p class="expNote" data-i18n="expNote">Layers being tried out before they join the list above. Unreviewed; they may change or go away.</p>
+<div id="expRows"></div>
+<p class="expNote" id="expEmpty" data-i18n="expEmpty">No experiments right now.</p>
+</div>
 </div>
 <header>
   <div class="brand">
@@ -726,6 +736,7 @@ header>*{pointer-events:auto;}
 <h2 data-i18n="settingsTitle">Research settings</h2>
 <div class="setrow"><label for="langPick" style="flex:1"><b data-i18n="languageLabel">Language</b><small data-i18n="languageDesc">Interface language.</small></label><select id="langPick" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option></select></div>
 <div class="setrow"><input type="checkbox" id="setResearch"><label for="setResearch"><b data-i18n="setResearchT">Show Research section in the year picker</b><small data-i18n="setResearchD">Reveals research views such as the family migration demo in the year dropdown.</small></label></div>
+<div class="setrow"><input type="checkbox" id="setExp"><label for="setExp"><b data-i18n="setExpT">Show experimental layers</b><small data-i18n="setExpD">Adds an Experimental section to the Layers panel with layers still being tried out. Opening the map with ?exp=1 does the same for one visit.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setB2"><label for="setB2"><b data-i18n="setB2t">Green dots — 1938 Band 2 preview</b><small data-i18n="setB2d">Unreviewed OCR of the 1938 Häuserverzeichnis, drawn as green pins. Alternate with the clean-only pass below.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setB2c"><label for="setB2c"><b data-i18n="setB2ct">Teal dots — 1938 Band 2 clean-only preview</b><small data-i18n="setB2cd">Unreviewed OCR from an alternate cleaning pass, drawn as teal pins.</small></label></div>
 <div id="tlRows"></div>
@@ -756,7 +767,7 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.12.0</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.13.0</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -770,7 +781,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.12.0';
+const SITE_VERSION = 'v1.13.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -838,6 +849,12 @@ en: {
   setB2cd: "Unreviewed OCR from an alternate cleaning pass, drawn as teal pins.",
   setResearchT: "Show Research section in the year picker",
   setResearchD: "Reveals research views such as the family migration demo in the year dropdown.",
+  setExpT: "Show experimental layers",
+  setExpD: "Adds an Experimental section to the Layers panel with layers still being tried out. Opening the map with ?exp=1 does the same for one visit.",
+  expTitle: "Experimental",
+  expNote: "Layers being tried out before they join the list above. Unreviewed; they may change or go away.",
+  expEmpty: "No experiments right now.",
+  expBadge: "Experiment",
   setInferT: "Rose ring — inferred street names",
   setInferD: "Pins whose address was placed through an inferred historical→modern street mapping get a rose ring. The pin's own color still shows match quality.",
   setRenamesT: "Renamed streets — Nazi-era → modern",
@@ -1040,6 +1057,12 @@ de: {
   setB2cd: "Ungeprüftes OCR aus einem alternativen Bereinigungsdurchlauf, als türkise Markierungen dargestellt.",
   setResearchT: "Recherchebereich in der Jahresauswahl anzeigen",
   setResearchD: "Blendet Rechercheansichten wie die Demo zur Familienmigration in der Jahresauswahl ein.",
+  setExpT: "Experimentelle Ebenen anzeigen",
+  setExpD: "Fügt dem Ebenenfenster einen Bereich „Experimentell“ mit Ebenen hinzu, die noch erprobt werden. Die Karte mit ?exp=1 zu öffnen, bewirkt dasselbe für einen Besuch.",
+  expTitle: "Experimentell",
+  expNote: "Ebenen in Erprobung, bevor sie in die Liste oben kommen. Ungeprüft; sie können sich ändern oder wegfallen.",
+  expEmpty: "Derzeit keine Experimente.",
+  expBadge: "Experiment",
   setInferT: "Rosaring — abgeleitete Straßennamen",
   setInferD: "Markierungen, deren Adresse über eine abgeleitete historisch→modern-Straßenzuordnung verortet wurde, erhalten einen rosafarbenen Ring. Die Farbe der Markierung zeigt weiterhin die Trefferqualität.",
   setRenamesT: "Umbenannte Straßen — NS-Zeit → heute",
@@ -1874,7 +1897,7 @@ function viewHash(){
   return '#' + CUR_YEAR + '/' + map.getZoom().toFixed(2) + '/' + c.lat.toFixed(5) + '/' + c.lng.toFixed(5);
 }
 $('shareBtn').addEventListener('click', async () => {
-  const url = location.origin + location.pathname + viewHash();
+  const url = location.origin + location.pathname + (showExp() ? '?exp=1' : '') + viewHash();
   const btn = $('shareBtn');
   try {
     await navigator.clipboard.writeText(url);
@@ -2089,6 +2112,54 @@ $('setInfer').addEventListener('change', e => {
   try { localStorage.setItem('lehmann.showInfer', e.target.checked ? '1' : '0'); } catch (err) {}
   applyInferToggle();
 });
+// ---- experiment, then promote ----------------------------------------------
+// A layer row marked data-stage="exp" in the Layers panel lives in the hidden
+// Experimental section until it is promoted: promotion removes that attribute
+// (main list, off by default); a default view sets the overlay's def: true.
+// Experiments show with the Research setting setExp, or for one visit with
+// ?exp=1 in the address (?exp=0 hides them for that visit).
+function expUrlFlag(search){
+  const m = String(search == null ? location.search : search).match(/[?&]exp=([01])(?:&|$)/);
+  return m ? m[1] : null;
+}
+function showExp(){
+  const f = expUrlFlag();
+  if (f !== null) return f === '1';
+  try { return localStorage.getItem('lehmann.showExp') === '1'; } catch (e) { return false; }
+}
+function isExpRow(boxId){
+  const el = boxId && $(boxId);
+  const row = el && el.closest('.setrow');
+  return !!(row && row.getAttribute('data-stage') === 'exp');
+}
+function placeExpRows(){
+  const rows = document.querySelectorAll('#layersPanel .setrow[data-stage="exp"]');
+  for (const row of rows){
+    if (row.parentNode !== $('expRows')) $('expRows').appendChild(row);
+    const b = row.querySelector('label b');
+    if (b && !b.querySelector('.expBadge')) b.insertAdjacentHTML('beforeend', '<span class="expBadge" data-i18n="expBadge">' + esc(t('expBadge')) + '</span>');
+  }
+  $('expEmpty').hidden = rows.length > 0;
+}
+function applyExpSection(){
+  const on = showExp();
+  $('expSection').hidden = !on;
+  $('setExp').checked = on;
+}
+placeExpRows();
+applyExpSection();
+$('setExp').addEventListener('change', e => {
+  try { localStorage.setItem('lehmann.showExp', e.target.checked ? '1' : '0'); } catch (err) {}
+  applyExpSection();
+  // Hiding experiments switches their layers off for now; the stored choice
+  // per layer stays, so they come back when experiments are shown again.
+  for (const id of Object.keys(OVERLAYS)){
+    if (!isExpRow(OVERLAYS[id].box)) continue;
+    const on = overlayOn(id);
+    $(OVERLAYS[id].box).checked = on;
+    if ((overlayState[id] && overlayState[id].ready) || on) setOverlayLayer(id, on, true);
+  }
+});
 // ---- overlay layers: renames, Nazi-era book names (per year), historic sites
 const OVERLAYS = {
   renames:   {box: 'setRenames',   key: 'lehmann.showRenames',   file: 'layers/renames.geojson',         color: '#DD0000', r: 5, line: true, def: true},
@@ -2099,6 +2170,8 @@ const OVERLAYS = {
 };
 const overlayState = {};
 function overlayOn(id){
+  // An experimental layer stays off while experiments are hidden.
+  if (isExpRow(OVERLAYS[id].box) && !showExp()) return false;
   // No stored choice yet → fall back to the overlay's shipped default.
   const def = !!OVERLAYS[id].def;
   try {
@@ -2194,7 +2267,7 @@ function splitOverlayData(data){
     points: {type: 'FeatureCollection', features: feats.filter(f => !isLine(f))}
   };
 }
-async function setOverlayLayer(id, on){
+async function setOverlayLayer(id, on, keepChoice){
   const def = OVERLAYS[id];
   const st = overlayState[id] || (overlayState[id] = {ready: false, layers: []});
   try {
@@ -2357,7 +2430,7 @@ async function setOverlayLayer(id, on){
       }
     }
     if (st.ready) for (const lid of st.layers) map.setLayoutProperty(lid, 'visibility', on ? 'visible' : 'none');
-    try { localStorage.setItem(def.key, on ? '1' : '0'); } catch (err) {}
+    if (!keepChoice) try { localStorage.setItem(def.key, on ? '1' : '0'); } catch (err) {}
     syncOverlayOffsets();
   } catch (err) { return false; }
   return true;

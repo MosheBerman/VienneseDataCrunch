@@ -131,6 +131,16 @@ Beyond the scans, the site is built on these public sources:
 - `research/` — draft explorers and experiments (unreviewed work in progress)
 - `pipeline/` — build scripts
 
+## Trying new layers
+
+New map layers start as experiments. A layer row marked `data-stage="exp"` in
+the Layers panel moves into a hidden Experimental section, shown only with the
+Research setting "Show experimental layers" or by opening the map with
+`?exp=1` (the share link keeps the flag while experiments are shown).
+Promoting a layer means removing `data-stage="exp"` from its row (it joins the
+main list, off by default); making it part of the default view means setting
+`def: true` on its overlay. Each step ships as its own release.
+
 ## Access policy
 
 Automated and AI use of this site and its data is not permitted. Bots,
