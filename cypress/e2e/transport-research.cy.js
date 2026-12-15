@@ -1,6 +1,6 @@
 // Transport research layers and the link review panel (Dec 2026).
 // Each transport with a people file in transports/links.json gets a switch
-// in Research settings; the review panel keeps decisions in this browser
+// in the Layers panel's Transports section; the review panel keeps decisions in this browser
 // until they are downloaded as links.json.
 
 describe('transport research layers', () => {
@@ -19,17 +19,16 @@ describe('transport research layers', () => {
   });
 
   const openSettings = () => {
-    cy.get('#infoBtn').click();
-    cy.get('#aboutOverlay').should('have.class', 'open');
-    cy.get('.tab[data-tab="settings"]').click();
+    cy.get('#layersFab').click();
+    cy.get('#layersPanel').should('have.class', 'open');
+    cy.get('.lyrGroup[data-group="transports"]').should('have.attr', 'open');
   };
 
   it('lists one switch per transport with research data', () => {
     openSettings();
     cy.get('#tlRows input[type="checkbox"]').should('have.length', transports.length);
-    // The settings sheet scrolls; with five transports and the
-    // Sammelwohnungen switch the button sits below the fold at 800px,
-    // so scroll to it the way a person would before checking it.
+    // The Layers panel scrolls; scroll to the button the way a person
+    // would before checking it.
     if (transports.length) cy.get('#tlReviewBtn').scrollIntoView().should('be.visible');
   });
 

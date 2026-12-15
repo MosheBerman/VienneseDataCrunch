@@ -519,7 +519,15 @@ header>*{pointer-events:auto;}
 #layersPanel.open{display:block;}
 #layersPanel h3{margin:10px 0 2px;font-size:14px;}
 #expSection[hidden]{display:none;}
-#expSection{border-top:1px dashed #d1d5db;margin-top:8px;}
+.lyrGroup{border-top:1px solid #e5e7eb;margin-top:6px;}
+.lyrGroup>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;font-size:14px;font-weight:600;color:#111827;}
+.lyrGroup>summary::-webkit-details-marker{display:none;}
+.lyrGroup>summary::before{content:'';width:7px;height:7px;border-right:2px solid #6b7280;border-bottom:2px solid #6b7280;transform:rotate(-45deg);transition:transform .15s ease;margin:0 2px 0 1px;flex:0 0 auto;}
+.lyrGroup[open]>summary::before{transform:rotate(45deg);}
+.lyrGroup>summary .grpName{flex:1;}
+.lyrGroup>summary .grpOn{font-size:11px;font-weight:600;color:#1d4ed8;background:#eff6ff;border-radius:999px;padding:1px 8px;}
+.lyrGroup>summary .grpOn:empty{display:none;}
+#expSection .lyrGroup{border-top:1px dashed #d1d5db;}
 #expSection .expNote{margin:2px 0 4px;font-size:12px;color:#6b7280;}
 .expBadge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:10px;font-weight:600;vertical-align:1px;}
 @media(max-width:640px){
@@ -636,18 +644,27 @@ header>*{pointer-events:auto;}
 <button id="layersFab" data-i18n="layersBtn" data-i18n-aria="layersBtnAria" aria-expanded="false">Layers</button>
 <div id="layersPanel" aria-labelledby="layersTitleH">
 <h3 id="layersTitleH" data-i18n="layersTitle">Layers</h3>
-<div class="setrow"><input type="checkbox" id="setRenames"><label for="setRenames"><b data-i18n="setRenamesT">Renamed streets — Nazi-era &rarr; modern</b><small data-i18n="setRenamesD">Streets the Nazis renamed, traced as lines through directory addresses that used the old name.</small></label></div>
-<div class="setrow"><input type="checkbox" id="setBookNames"><label for="setBookNames"><b data-i18n="setBookNamesT">Nazi-era names from the book</b><small data-i18n="setBookNamesD">The Nazi street renames, traced for the current year's book — 1938 shows what the book's streets were renamed to; 1939–41 show the book's Nazi-era names against modern names.</small></label></div>
+<details class="lyrGroup" data-group="nazi" open><summary><span class="grpName" data-i18n="grpNazi">Nazi-era Vienna</span><span class="grpOn"></span></summary>
 <div class="setrow"><input type="checkbox" id="setSites"><label for="setSites"><b data-i18n="setSitesT">Historical sites — Sammellager &amp; deportations</b><small data-i18n="setSitesD">Hand-picked: collection camps, the Aspangbahnhof deportation point, Gestapo HQ.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setSwohn"><label for="setSwohn"><b data-i18n="setSwohnT">Sammelwohnungen — collective flats</b><small data-i18n="setSwohnD">Houses where Jews were forced to share flats before deportation (1939–42), from memorials and published research. Far from complete.</small></label></div>
+<div class="setrow"><input type="checkbox" id="setRenames"><label for="setRenames"><b data-i18n="setRenamesT">Renamed streets — Nazi-era &rarr; modern</b><small data-i18n="setRenamesD">Streets the Nazis renamed, traced as lines through directory addresses that used the old name.</small></label></div>
+<div class="setrow"><input type="checkbox" id="setBookNames"><label for="setBookNames"><b data-i18n="setBookNamesT">Nazi-era names from the book</b><small data-i18n="setBookNamesD">The Nazi street renames, traced for the current year's book — 1938 shows what the book's streets were renamed to; 1939–41 show the book's Nazi-era names against modern names.</small></label></div>
+</details>
+<details class="lyrGroup" data-group="transports" open><summary><span class="grpName" data-i18n="grpTransports">Transports</span><span class="grpOn"></span></summary>
+<p class="expNote" data-i18n="tlLayerD">Unreviewed: people on the deportation list matched to directory addresses. Solid pins are confirmed links; hollow pins are a single possible address, not yet reviewed.</p>
+<div id="tlRows"></div>
 <div class="setrow" data-stage="exp"><input type="checkbox" id="setTime"><label for="setTime"><b data-i18n="setTimeT">Deportations over time</b><small data-i18n="setTimeD">The transport lists one after another, with a slider and a play button. Pins are possible last addresses from the directories, mostly unreviewed.</small></label></div>
 <div class="setrow" data-stage="exp"><input type="checkbox" id="setHouses"><label for="setHouses"><b data-i18n="setHousesT">Deportees per house</b><small data-i18n="setHousesD">One circle per house, sized by how many people on the transport lists may have lived there. Addresses are possible matches from the directories, mostly unreviewed.</small></label></div>
+</details>
+<details class="lyrGroup" data-group="map" open><summary><span class="grpName" data-i18n="grpMap">Map</span><span class="grpOn"></span></summary>
 <div class="setrow"><input type="checkbox" id="setDistricts"><label for="setDistricts"><b data-i18n="setDistrictsT">District borders in the book's year</b><small data-i18n="setDistrictsD">The 1938 book uses Vienna's 21 districts; from 1939 the books use Greater Vienna's 26. The 1939–42 lines are approximate, and the outer districts added in 1938 are not drawn.</small></label></div>
+</details>
 <div id="expSection" hidden>
-<h3 data-i18n="expTitle">Experimental</h3>
+<details class="lyrGroup" data-group="exp" open><summary><span class="grpName" data-i18n="expTitle">Experimental</span><span class="grpOn"></span></summary>
 <p class="expNote" data-i18n="expNote">Layers being tried out before they join the list above. Unreviewed; they may change or go away.</p>
 <div id="expRows"></div>
 <p class="expNote" id="expEmpty" data-i18n="expEmpty">No experiments right now.</p>
+</details>
 </div>
 </div>
 <header>
@@ -769,7 +786,6 @@ header>*{pointer-events:auto;}
 <div class="setrow"><input type="checkbox" id="setExp"><label for="setExp"><b data-i18n="setExpT">Show experimental layers</b><small data-i18n="setExpD">Adds an Experimental section to the Layers panel with layers still being tried out. Opening the map with ?exp=1 does the same for one visit.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setB2"><label for="setB2"><b data-i18n="setB2t">Green dots — 1938 Band 2 preview</b><small data-i18n="setB2d">Unreviewed OCR of the 1938 Häuserverzeichnis, drawn as green pins. Alternate with the clean-only pass below.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setB2c"><label for="setB2c"><b data-i18n="setB2ct">Teal dots — 1938 Band 2 clean-only preview</b><small data-i18n="setB2cd">Unreviewed OCR from an alternate cleaning pass, drawn as teal pins.</small></label></div>
-<div id="tlRows"></div>
 <div class="setrow"><input type="checkbox" id="setInfer"><label for="setInfer"><b data-i18n="setInferT">Rose ring — inferred street names</b><small data-i18n="setInferD">Pins whose address was placed through an inferred historical&rarr;modern street mapping get a rose ring. The pin's own color still shows match quality.</small></label></div>
 <h3 data-i18n="mapSection">Map</h3>
 <p><label for="flt"><b data-i18n="pinFilter">Pin quality filter</b></label><br>
@@ -797,7 +813,7 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.15.0</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.16.0</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -811,7 +827,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.15.0';
+const SITE_VERSION = 'v1.16.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -836,6 +852,7 @@ en: {
   legendExact: "exact registry match", legendNazi: "Nazi site", legendRegistry: "registry match",
   legendFuzzy: "fuzzy street match", legendInferred: "inferred street name",
   keyBtn: "Key", keyBtnAria: "Show pin key", layersBtn: "Layers", layersBtnAria: "Show layer control", layersTitle: "Layers",
+  grpNazi: "Nazi-era Vienna", grpTransports: "Transports", grpMap: "Map", grpOn: "{n} on",
   aboutIntro: "Every pin is a Vienna address with one or more people or businesses listed in <i>Lehmann's Wohnungsanzeiger</i>, Vienna's address book. The year picker switches between full layers for 1938–1942. Each record popup shows the scanned row it came from.",
   aboutLead: "This is a map of residents of Vienna over the years of 1938 through 1942. It shows movements of population, and includes information about streets that were renamed during and after the war.",
   moreLabel: "more",
@@ -1063,6 +1080,7 @@ de: {
   legendExact: "exakter Registereintrag", legendNazi: "NS-Stätte", legendRegistry: "Registertreffer",
   legendFuzzy: "ungefähre Straßenübereinstimmung", legendInferred: "abgeleiteter Straßenname",
   keyBtn: "Legende", keyBtnAria: "Pin-Legende anzeigen", layersBtn: "Ebenen", layersBtnAria: "Ebenensteuerung anzeigen", layersTitle: "Ebenen",
+  grpNazi: "Wien in der NS-Zeit", grpTransports: "Transporte", grpMap: "Karte", grpOn: "{n} an",
   aboutIntro: "Jede Markierung steht für eine Wiener Adresse, unter der in Lehmanns Wohnungsanzeiger – dem Wiener Adressbuch – eine oder mehrere Personen bzw. Firmen verzeichnet sind. Über die Jahresauswahl können Sie zwischen den vollständigen Karten für 1938 bis 1942 wechseln. Zu jedem Eintrag lässt sich außerdem die entsprechende Zeile des Originalscans anzeigen.",
   aboutLead: "Dies ist eine Karte der Bewohner Wiens in den Jahren 1938 bis 1942. Sie zeigt Bevölkerungsbewegungen und enthält Informationen über Straßen, die während und nach dem Krieg umbenannt wurden.",
   moreLabel: "mehr",
@@ -1305,6 +1323,7 @@ function applyI18n(){
   refreshSearchPlaceholder();
   buildYearPicker(); // rebuilds the Research optgroup label
   if (typeof placeExpRows === 'function') placeExpRows();
+  if (typeof updateGroupCounts === 'function') updateGroupCounts();
   if (typeof tsRender === 'function') tsRender();
   if (typeof tlBuildRows === 'function') { tlBuildRows(); if (!$('tlReview').hidden) tlOpenReview(); }
   updateCount(allFeatures);
@@ -1784,8 +1803,36 @@ $('keyFab').addEventListener('click', () => {
 });
 // Layer control: tap the button to open/close the layer toggles. Opening
 // one flyout closes the other, so Key and Layers never overlap.
+// ---- layer groups: collapsible sections in the Layers panel ---------------
+// Each <details class="lyrGroup"> keeps its open/closed state in
+// localStorage, and its heading shows how many of its layers are on, so a
+// closed section still says what it is showing.
+const GRP_KEY = 'lehmann.layerGroups';
+function grpLoad(){ try { return JSON.parse(localStorage.getItem(GRP_KEY) || '{}') || {}; } catch (e) { return {}; } }
+function grpCount(el){ return el.querySelectorAll('.setrow input[type="checkbox"]:checked').length; }
+function updateGroupCounts(){
+  document.querySelectorAll('#layersPanel .lyrGroup').forEach(g => {
+    const n = grpCount(g);
+    g.querySelector('.grpOn').textContent = n ? t('grpOn', {n: String(n)}) : '';
+  });
+}
+(function initGroups(){
+  const saved = grpLoad();
+  document.querySelectorAll('#layersPanel .lyrGroup').forEach(g => {
+    const id = g.getAttribute('data-group');
+    if (Object.prototype.hasOwnProperty.call(saved, id)) g.open = !!saved[id];
+    g.addEventListener('toggle', () => {
+      const st = grpLoad();
+      st[id] = g.open;
+      try { localStorage.setItem(GRP_KEY, JSON.stringify(st)); } catch (e) {}
+    });
+  });
+  $('layersPanel').addEventListener('change', () => setTimeout(updateGroupCounts, 0));
+  updateGroupCounts();
+})();
 $('layersFab').addEventListener('click', () => {
   const open = $('layersPanel').classList.toggle('open');
+  if (open) updateGroupCounts();
   $('layersFab').setAttribute('aria-expanded', open ? 'true' : 'false');
   if (open) { $('mapKey').classList.remove('open'); $('keyFab').setAttribute('aria-expanded', 'false'); }
 });
@@ -2735,11 +2782,11 @@ function tlBuildRows(){
   let h = '';
   for (const tid of ts)
     h += '<div class="setrow"><input type="checkbox" id="tlOn-' + esc(tid) + '" data-tl-t="' + esc(tid) + '"' + (tlLayerOn[tid] ? ' checked' : '') + '>' +
-      '<label for="tlOn-' + esc(tid) + '"><b><span class="tl-dot" style="border-color:' + tlColor(tid) + '"></span>' + esc(tlTrLabel(tid)) + '</b>' +
-      '<small>' + esc(t('tlLayerD')) + '</small></label></div>';
+      '<label for="tlOn-' + esc(tid) + '"><b><span class="tl-dot" style="border-color:' + tlColor(tid) + '"></span>' + esc(tlTrLabel(tid)) + '</b></label></div>';
   if (ts.length)
     h += '<div class="setrow"><button id="tlReviewBtn" class="tl-btn">' + esc(t('tlReviewOpen')) + '</button></div>';
   box.innerHTML = h;
+  if (typeof updateGroupCounts === 'function') updateGroupCounts();
 }
 $('tlRows').addEventListener('change', async e => {
   const tid = e.target.getAttribute('data-tl-t');
@@ -2748,7 +2795,12 @@ $('tlRows').addEventListener('change', async e => {
   if (!ok) e.target.checked = false;
 });
 $('tlRows').addEventListener('click', e => {
-  if (e.target.id === 'tlReviewBtn') { closeSheet(); tlOpenReview(); }
+  if (e.target.id === 'tlReviewBtn') {
+    closeSheet();
+    $('layersPanel').classList.remove('open');
+    $('layersFab').setAttribute('aria-expanded', 'false');
+    tlOpenReview();
+  }
 });
 transportsReady.then(() => { tlEff = tlEffective(TRANSPORTS, tlLocal, tlIdx); tlBuildRows(); });
 

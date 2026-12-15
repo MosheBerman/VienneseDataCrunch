@@ -131,6 +131,15 @@ Beyond the scans, the site is built on these public sources:
 - `research/` — draft explorers and experiments (unreviewed work in progress)
 - `pipeline/` — build scripts
 
+## Layer picker
+
+The Layers panel groups its layers into sections that open and close: Nazi-era
+Vienna (historical sites and Sammellager, Sammelwohnungen, street renames),
+Transports (one switch per transport list, plus the transport layers once
+promoted), Map (district borders) and, when shown, Experimental. Each
+section's heading counts the layers turned on in it, and the panel remembers
+which sections are closed.
+
 ## Trying new layers
 
 New map layers start as experiments. A layer row marked `data-stage="exp"` in
