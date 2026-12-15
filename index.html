@@ -390,6 +390,7 @@ header>*{pointer-events:auto;}
 .ts-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px;}
 .ts-dot-now{background:#9f1239;}
 .ts-dot-past{background:#9ca3af;}
+.hp-pop .mapboxgl-popup-content{max-height:50vh;overflow:auto;}
 .fw-head{display:flex;align-items:center;gap:8px;}
 .fw-title{flex:1;min-width:0;}
 .fw-name{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -640,6 +641,7 @@ header>*{pointer-events:auto;}
 <div class="setrow"><input type="checkbox" id="setSites"><label for="setSites"><b data-i18n="setSitesT">Historical sites — Sammellager &amp; deportations</b><small data-i18n="setSitesD">Hand-picked: collection camps, the Aspangbahnhof deportation point, Gestapo HQ.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setSwohn"><label for="setSwohn"><b data-i18n="setSwohnT">Sammelwohnungen — collective flats</b><small data-i18n="setSwohnD">Houses where Jews were forced to share flats before deportation (1939–42), from memorials and published research. Far from complete.</small></label></div>
 <div class="setrow" data-stage="exp"><input type="checkbox" id="setTime"><label for="setTime"><b data-i18n="setTimeT">Deportations over time</b><small data-i18n="setTimeD">The transport lists one after another, with a slider and a play button. Pins are possible last addresses from the directories, mostly unreviewed.</small></label></div>
+<div class="setrow" data-stage="exp"><input type="checkbox" id="setHouses"><label for="setHouses"><b data-i18n="setHousesT">Deportees per house</b><small data-i18n="setHousesD">One circle per house, sized by how many people on the transport lists may have lived there. Addresses are possible matches from the directories, mostly unreviewed.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setDistricts"><label for="setDistricts"><b data-i18n="setDistrictsT">District borders in the book's year</b><small data-i18n="setDistrictsD">The 1938 book uses Vienna's 21 districts; from 1939 the books use Greater Vienna's 26. The 1939–42 lines are approximate, and the outer districts added in 1938 are not drawn.</small></label></div>
 <div id="expSection" hidden>
 <h3 data-i18n="expTitle">Experimental</h3>
@@ -795,7 +797,7 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.14.1</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.15.0</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -809,7 +811,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.14.1';
+const SITE_VERSION = 'v1.15.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -895,6 +897,13 @@ en: {
   tsKeyNow: "This transport",
   tsKeyPast: "Earlier transports",
   tsAlert: "The transport lists could not be loaded.",
+  setHousesT: "Deportees per house",
+  setHousesD: "One circle per house, sized by how many people on the transport lists may have lived there. Addresses are possible matches from the directories, mostly unreviewed.",
+  hpHead: "{n} people on the transport lists with this possible last address",
+  hpOne: "1 person on the transport lists with this possible last address",
+  hpNote: "Matched from the directories by name and birth date. Unless marked confirmed, a match is not reviewed.",
+  hpMore: "and {n} more",
+  hpTr: "{transport}, {date}",
   setInferT: "Rose ring — inferred street names",
   setInferD: "Pins whose address was placed through an inferred historical→modern street mapping get a rose ring. The pin's own color still shows match quality.",
   setRenamesT: "Renamed streets — Nazi-era → modern",
@@ -1115,6 +1124,13 @@ de: {
   tsKeyNow: "Dieser Transport",
   tsKeyPast: "Frühere Transporte",
   tsAlert: "Die Transportlisten konnten nicht geladen werden.",
+  setHousesT: "Deportierte pro Haus",
+  setHousesD: "Ein Kreis pro Haus, so groß wie die Zahl der Personen auf den Transportlisten, die dort gewohnt haben könnten. Die Adressen sind mögliche Zuordnungen aus den Verzeichnissen, meist ungeprüft.",
+  hpHead: "{n} Personen auf den Transportlisten mit dieser möglichen letzten Adresse",
+  hpOne: "1 Person auf den Transportlisten mit dieser möglichen letzten Adresse",
+  hpNote: "Aus den Verzeichnissen nach Name und Geburtsdatum zugeordnet. Ohne den Vermerk bestätigt ist eine Zuordnung ungeprüft.",
+  hpMore: "und {n} weitere",
+  hpTr: "{transport}, {date}",
   setInferT: "Rosaring — abgeleitete Straßennamen",
   setInferD: "Markierungen, deren Adresse über eine abgeleitete historisch→modern-Straßenzuordnung verortet wurde, erhalten einen rosafarbenen Ring. Die Farbe der Markierung zeigt weiterhin die Trefferqualität.",
   setRenamesT: "Umbenannte Straßen — NS-Zeit → heute",
@@ -1854,8 +1870,10 @@ map.on('load', async () => {
     if (b2Which) for (const ft of near(e.point, 'b2-' + b2Which, TAP_R)) consider(ft, 'b2');
     for (const lt of tlOnList()) for (const ft of near(e.point, 'tl-' + lt, TAP_R)) consider(ft, 'tl');
     if (tsSt.on) for (const lid of ['ts-now', 'ts-past']) for (const ft of near(e.point, lid, TAP_R)) consider(ft, 'tl');
+    if (hpSt.on) for (const ft of near(e.point, 'hp', TAP_R)) consider(ft, 'hp');
     if (best) {
       if (bestTag === 'tl') { openTlPopup(best); return; }
+      if (bestTag === 'hp') { openHpPopup(best); return; }
       if (bestTag === 'addr') { openGroupPopup(best, null); return; }
       if (bestTag === 'b2') { openB2Popup(b2Which, best); return; }
       // Touch devices have no hover: tapping a landmark toggles its label.
@@ -2686,6 +2704,7 @@ function tlSaveLocal(){
   tlEff = tlEffective(TRANSPORTS, tlLocal, tlIdx);
   for (const tid of Object.keys(tlIdx)) if (map.getSource('tl-' + tid)) map.getSource('tl-' + tid).setData(tlFeatures(tid, tlIdx[tid], tlEff));
   if (typeof tsRefresh === 'function') tsRefresh();
+  if (typeof hpRefresh === 'function') hpRefresh();
 }
 async function tlSetLayer(tid, on){
   try {
@@ -2863,6 +2882,101 @@ $('tsClose').addEventListener('click', () => {
   tsSetOn(false);
 });
 
+// ---- deportees per house (experimental) -------------------------------------
+// One circle per address, sized by how many people across all transport
+// lists have it as their pinned (likely or confirmed) address. Inferred:
+// most matches are unreviewed.
+const HP_KEY = 'lehmann.showHouses';
+const hpSt = {on: false, ready: false, groups: []};
+function hpGroups(order, idx, eff){
+  const by = new Map();
+  for (const tid of order){
+    const ix = idx[tid];
+    if (!ix) continue;
+    for (const p of ix.people){
+      const g = tlPinAddress(tid, p, eff);
+      if (!g || g.la == null || g.lo == null) continue;
+      const key = (+g.la).toFixed(5) + ',' + (+g.lo).toFixed(5);
+      if (!by.has(key)) by.set(key, {la: +g.la, lo: +g.lo, g: g, people: []});
+      by.get(key).people.push({t: String(tid), k: String(tlNum(p)), c: tlStatus(tid, p, eff) === 'confirmed' ? 1 : 0});
+    }
+  }
+  return Array.from(by.values()).sort((a, b) => b.people.length - a.people.length);
+}
+function hpCollect(groups){
+  return {type: 'FeatureCollection', features: groups.map((h, i) => ({type: 'Feature',
+    geometry: {type: 'Point', coordinates: [h.lo, h.la]},
+    properties: {h: i, n: h.people.length, c: h.people.filter(x => x.c).length}}))};
+}
+function hpWanted(){
+  if (!isExpRow('setHouses') || !showExp()) return false;
+  try { return localStorage.getItem(HP_KEY) === '1'; } catch (e) { return false; }
+}
+function hpRefresh(){
+  if (!hpSt.ready) return;
+  hpSt.groups = hpGroups(tsOrder(TRANSPORTS), tlIdx, tlEff);
+  if (map.getSource('hp')) map.getSource('hp').setData(hpCollect(hpSt.groups));
+}
+async function hpSetOn(on){
+  try {
+    if (on && !hpSt.ready){
+      await transportsReady;
+      const order = tsOrder(TRANSPORTS);
+      if (!order.length) throw new Error('no transports');
+      for (const tid of order) await tlLoad(tid);
+      hpSt.groups = hpGroups(order, tlIdx, tlEff);
+      if (!map.getSource('hp')){
+        map.addSource('hp', {type: 'geojson', data: hpCollect(hpSt.groups)});
+        map.addLayer({id: 'hp', type: 'circle', source: 'hp',
+          paint: {'circle-radius': ['interpolate', ['linear'], ['sqrt', ['get', 'n']], 1, 5, 2, 8, 4, 14, 6, 20],
+                  'circle-color': '#7f1d1d', 'circle-opacity': 0.55, 'circle-stroke-width': 1.5, 'circle-stroke-color': '#ffffff'}});
+        map.addLayer({id: 'hp-n', type: 'symbol', source: 'hp', filter: ['>=', ['get', 'n'], 2],
+          layout: {'text-field': ['to-string', ['get', 'n']], 'text-size': 11, 'text-font': LBL_FONT, 'text-allow-overlap': true},
+          paint: {'text-color': '#ffffff'}});
+      }
+      hpSt.ready = true;
+    }
+    for (const lid of ['hp', 'hp-n']) if (map.getLayer(lid)) map.setLayoutProperty(lid, 'visibility', on ? 'visible' : 'none');
+    hpSt.on = on;
+    return true;
+  } catch (err) {
+    alert(t('tsAlert'));
+    return false;
+  }
+}
+function openHpPopup(f){
+  const h = hpSt.groups[f.properties.h];
+  if (!h) return;
+  const n = h.people.length, max = 30;
+  let rows = '';
+  for (const x of h.people.slice(0, max)){
+    const p = tlIdx[x.t] && tlIdx[x.t].byN[x.k];
+    if (!p) continue;
+    const tr = TRANSPORTS.transports[x.t] || {};
+    rows += '<div class="pp-row"><div class="pp-name">' + esc(p.s) + (p.g ? ', ' + esc(p.g) : '') + '</div>' +
+      '<div class="pp-occ">' + (p.b ? esc(t('tlBorn', {date: fmtDeportDate(p.b)})) + ' · ' : '') +
+      esc(t('hpTr', {transport: LANG === 'de' ? (tr.label_de || tr.label) : tr.label, date: fmtDeportDate(tr.date)})) + ' · ' +
+      esc(tlStatusText(x.c ? 'confirmed' : 'likely')) + '</div>' +
+      '<div class="pp-actbtns"><button class="pp-abtn" data-tl-review="' + esc(tlPk(x.t, x.k)) + '">' + esc(t('tlReviewThis')) + '</button></div></div>';
+  }
+  if (n > max) rows += '<div class="pp-occ">' + esc(t('hpMore', {n: String(n - max)})) + '</div>';
+  const html = '<div class="pp"><div class="pp-addr">' + esc(tlAddrText(h.g)) + '</div>' +
+    '<div class="pp-meta" style="margin:4px 0">' + esc(n === 1 ? t('hpOne') : t('hpHead', {n: String(n)})) + '</div>' +
+    '<div class="pp-meta" style="margin:0 0 6px;color:#6b7280">' + esc(t('hpNote')) + '</div>' + rows + '</div>';
+  new mapboxgl.Popup({offset: 14, maxWidth: '320px', className: 'hp-pop'}).setLngLat(f.geometry.coordinates).setHTML(html).addTo(map);
+}
+$('setHouses').checked = hpWanted();
+$('setHouses').addEventListener('change', async e => {
+  try { localStorage.setItem(HP_KEY, e.target.checked ? '1' : '0'); } catch (err) {}
+  const ok = await hpSetOn(e.target.checked);
+  if (!ok) e.target.checked = false;
+});
+$('setExp').addEventListener('change', () => {
+  const on = hpWanted();
+  $('setHouses').checked = on;
+  if (on || hpSt.on) hpSetOn(on);
+});
+
 function tlRecLines(g){
   return g.r.map(r => '<div class="tl-rec">' + esc(r[0].slice(0, 4)) + ' · ' + esc(r[1]) + (r[2] ? ' <span class="tl-occ">(' + esc(r[2]) + ')</span>' : '') + '</div>').join('');
 }
@@ -3020,6 +3134,7 @@ map.on('load', async () => {
   for (const tt of tlSaved) if (TRANSPORTS.transports[tt] && TRANSPORTS.transports[tt].people) await tlSetLayer(tt, true);
   tlBuildRows();
   if (tsWanted()) await tsSetOn(true);
+  if (hpWanted()) await hpSetOn(true);
 });
 
 function popupHTML(r){

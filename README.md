@@ -148,6 +148,9 @@ Current experiments:
   colour, earlier transports' pins in grey. Pins are possible last addresses
   from the directories (inferred, mostly unreviewed), the same as the transport
   research layers.
+- **Deportees per house** (v1.15.0): one circle per address, sized by how many
+  people on the transport lists have it as a possible last address (same
+  inferred matches); tapping a circle lists them.
 
 ## Access policy
 
