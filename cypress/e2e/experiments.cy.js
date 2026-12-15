@@ -13,7 +13,7 @@ describe('Experimental layers section', () => {
     cy.get('#expSection').should('not.be.visible');
     cy.get('#setExp').check({force: true});
     cy.window().its('localStorage').invoke('getItem', 'lehmann.showExp').should('eq', '1');
-    cy.get('#expSection').should('be.visible');
+    cy.get('#expSection').scrollIntoView().should('be.visible');
     cy.get('#setExp').uncheck({force: true});
     cy.get('#expSection').should('not.be.visible');
   });
@@ -21,7 +21,7 @@ describe('Experimental layers section', () => {
   it('is shown for one visit with ?exp=1', () => {
     cy.visitApp('/?exp=1');
     cy.get('#layersFab').click();
-    cy.get('#expSection').should('be.visible');
+    cy.get('#expSection').scrollIntoView().should('be.visible');
     cy.get('#setExp').should('be.checked');
     cy.window().its('localStorage').invoke('getItem', 'lehmann.showExp').should('eq', null);
   });
