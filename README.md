@@ -141,6 +141,14 @@ Promoting a layer means removing `data-stage="exp"` from its row (it joins the
 main list, off by default); making it part of the default view means setting
 `def: true` on its overlay. Each step ships as its own release.
 
+Current experiments:
+
+- **Deportations over time** (v1.14.0): a slider and play button step through
+  the transport lists in date order. The chosen transport's pins show in its
+  colour, earlier transports' pins in grey. Pins are possible last addresses
+  from the directories (inferred, mostly unreviewed), the same as the transport
+  research layers.
+
 ## Access policy
 
 Automated and AI use of this site and its data is not permitted. Bots,
