@@ -5,9 +5,10 @@
 // resolving stub is enough) and wait for the boot overlay to finish.
 // The real worker's cache-first asset handling could otherwise serve
 // stale files between test runs.
-Cypress.Commands.add('visitApp', (path = '/') => {
+Cypress.Commands.add('visitApp', (path = '/', before) => {
   cy.visit(path, {
     onBeforeLoad(win) {
+      if (before) before(win);
       // Cloudflare's always-pass Turnstile test key, so the person check at
       // the door passes on its own (see the gate script in index.html).
       win.__TURNSTILE_SITEKEY = '1x00000000000000000000AA';

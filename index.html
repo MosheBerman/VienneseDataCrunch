@@ -373,6 +373,23 @@ header>*{pointer-events:auto;}
 #followPanel{position:fixed;left:10px;right:10px;bottom:10px;z-index:15;background:#fff;border-radius:14px;
   box-shadow:0 8px 30px rgba(0,0,0,.3);padding:12px 12px 14px;max-height:48vh;overflow:auto;}
 @media(min-width:641px){#followPanel{left:auto;right:12px;bottom:12px;width:410px;}}
+/* ---- Deportations over time (experimental) ---------------------------- */
+#timeBar{position:fixed;left:50%;transform:translateX(-50%);bottom:60px;width:min(460px,calc(100vw - 24px));z-index:14;
+  background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.3);padding:10px 12px 10px;box-sizing:border-box;}
+#timeBar[hidden]{display:none;}
+@media(max-width:640px){#timeBar{bottom:calc(78px + env(safe-area-inset-bottom,0px));}}
+.ts-head{display:flex;align-items:center;gap:10px;}
+.ts-title{flex:1;min-width:0;}
+.ts-name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ts-sub{color:#4b5563;font-size:12px;margin-top:2px;line-height:1.3;}
+#tsPlay,#tsClose{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:1px solid #d1d5db;background:#fff;font-size:15px;cursor:pointer;color:#111827;padding:0;}
+#tsPlay{background:#111827;color:#fff;border-color:#111827;}
+#tsRange{width:100%;margin:10px 0 2px;}
+.ts-ends{display:flex;justify-content:space-between;font-size:11px;color:#6b7280;}
+.ts-key{display:flex;gap:14px;font-size:11px;color:#4b5563;margin-top:6px;}
+.ts-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px;}
+.ts-dot-now{background:#9f1239;}
+.ts-dot-past{background:#9ca3af;}
 .fw-head{display:flex;align-items:center;gap:8px;}
 .fw-title{flex:1;min-width:0;}
 .fw-name{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -622,6 +639,7 @@ header>*{pointer-events:auto;}
 <div class="setrow"><input type="checkbox" id="setBookNames"><label for="setBookNames"><b data-i18n="setBookNamesT">Nazi-era names from the book</b><small data-i18n="setBookNamesD">The Nazi street renames, traced for the current year's book — 1938 shows what the book's streets were renamed to; 1939–41 show the book's Nazi-era names against modern names.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setSites"><label for="setSites"><b data-i18n="setSitesT">Historical sites — Sammellager &amp; deportations</b><small data-i18n="setSitesD">Hand-picked: collection camps, the Aspangbahnhof deportation point, Gestapo HQ.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setSwohn"><label for="setSwohn"><b data-i18n="setSwohnT">Sammelwohnungen — collective flats</b><small data-i18n="setSwohnD">Houses where Jews were forced to share flats before deportation (1939–42), from memorials and published research. Far from complete.</small></label></div>
+<div class="setrow" data-stage="exp"><input type="checkbox" id="setTime"><label for="setTime"><b data-i18n="setTimeT">Deportations over time</b><small data-i18n="setTimeD">The transport lists one after another, with a slider and a play button. Pins are possible last addresses from the directories, mostly unreviewed.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setDistricts"><label for="setDistricts"><b data-i18n="setDistrictsT">District borders in the book's year</b><small data-i18n="setDistrictsD">The 1938 book uses Vienna's 21 districts; from 1939 the books use Greater Vienna's 26. The 1939–42 lines are approximate, and the outer districts added in 1938 are not drawn.</small></label></div>
 <div id="expSection" hidden>
 <h3 data-i18n="expTitle">Experimental</h3>
@@ -656,6 +674,16 @@ header>*{pointer-events:auto;}
   <div class="fw-years"></div>
   <div class="fw-deport"></div>
   <div class="fw-alts" style="display:none"></div>
+</div>
+<div id="timeBar" hidden role="region" aria-label="Deportations over time" data-i18n-aria="tsAria">
+  <div class="ts-head">
+    <button id="tsPlay" aria-label="Play" data-i18n-aria="tsPlayAria">&#9654;</button>
+    <div class="ts-title"><div class="ts-name"></div><div class="ts-sub"></div></div>
+    <button id="tsClose" aria-label="Close" data-i18n-aria="tsCloseAria">&#10005;</button>
+  </div>
+  <input type="range" id="tsRange" min="0" max="0" step="1" value="0" aria-label="Transport" data-i18n-aria="tsRangeAria">
+  <div class="ts-ends"><span class="ts-first"></span><span class="ts-last"></span></div>
+  <div class="ts-key"><span><i class="ts-dot ts-dot-now"></i><span data-i18n="tsKeyNow">This transport</span></span><span><i class="ts-dot ts-dot-past"></i><span data-i18n="tsKeyPast">Earlier transports</span></span></div>
 </div>
 <div id="tlReview" class="tl-review" hidden role="dialog" aria-labelledby="tlRvTitle">
   <div class="tl-rv-head"><b id="tlRvTitle" data-i18n="tlRvTitle">Review transport links</b><button id="tlRvClose" aria-label="Close" data-i18n-aria="tlClose">&#10005;</button></div>
@@ -767,7 +795,7 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.13.0</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.14.0</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -781,7 +809,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.13.0';
+const SITE_VERSION = 'v1.14.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -855,6 +883,18 @@ en: {
   expNote: "Layers being tried out before they join the list above. Unreviewed; they may change or go away.",
   expEmpty: "No experiments right now.",
   expBadge: "Experiment",
+  setTimeT: "Deportations over time",
+  setTimeD: "The transport lists one after another, with a slider and a play button. Pins are possible last addresses from the directories, mostly unreviewed.",
+  tsAria: "Deportations over time",
+  tsPlayAria: "Play",
+  tsStopAria: "Stop",
+  tsCloseAria: "Close",
+  tsRangeAria: "Transport",
+  tsName: "{transport}: Vienna to {to}",
+  tsSub: "{date} · {listed} people on the list, {pinned} with a possible address · so far {total} people on {n} transports",
+  tsKeyNow: "This transport",
+  tsKeyPast: "Earlier transports",
+  tsAlert: "The transport lists could not be loaded.",
   setInferT: "Rose ring — inferred street names",
   setInferD: "Pins whose address was placed through an inferred historical→modern street mapping get a rose ring. The pin's own color still shows match quality.",
   setRenamesT: "Renamed streets — Nazi-era → modern",
@@ -1063,6 +1103,18 @@ de: {
   expNote: "Ebenen in Erprobung, bevor sie in die Liste oben kommen. Ungeprüft; sie können sich ändern oder wegfallen.",
   expEmpty: "Derzeit keine Experimente.",
   expBadge: "Experiment",
+  setTimeT: "Deportationen im Zeitverlauf",
+  setTimeD: "Die Transportlisten nacheinander, mit Schieberegler und Abspielknopf. Die Markierungen sind mögliche letzte Adressen aus den Verzeichnissen, meist ungeprüft.",
+  tsAria: "Deportationen im Zeitverlauf",
+  tsPlayAria: "Abspielen",
+  tsStopAria: "Anhalten",
+  tsCloseAria: "Schließen",
+  tsRangeAria: "Transport",
+  tsName: "{transport}: Wien nach {to}",
+  tsSub: "{date} · {listed} Personen auf der Liste, {pinned} mit möglicher Adresse · bisher {total} Personen in {n} Transporten",
+  tsKeyNow: "Dieser Transport",
+  tsKeyPast: "Frühere Transporte",
+  tsAlert: "Die Transportlisten konnten nicht geladen werden.",
   setInferT: "Rosaring — abgeleitete Straßennamen",
   setInferD: "Markierungen, deren Adresse über eine abgeleitete historisch→modern-Straßenzuordnung verortet wurde, erhalten einen rosafarbenen Ring. Die Farbe der Markierung zeigt weiterhin die Trefferqualität.",
   setRenamesT: "Umbenannte Straßen — NS-Zeit → heute",
@@ -1236,6 +1288,8 @@ function applyI18n(){
   document.querySelectorAll('.fw-play-btn').forEach(b => b.setAttribute('aria-label', t(fwPlaying ? 'stopTimeline' : 'playTimeline')));
   refreshSearchPlaceholder();
   buildYearPicker(); // rebuilds the Research optgroup label
+  if (typeof placeExpRows === 'function') placeExpRows();
+  if (typeof tsRender === 'function') tsRender();
   if (typeof tlBuildRows === 'function') { tlBuildRows(); if (!$('tlReview').hidden) tlOpenReview(); }
   updateCount(allFeatures);
   if ($('results').style.display === 'block' && resIds.length) renderResPage(searchSeq);
@@ -1799,6 +1853,7 @@ map.on('load', async () => {
     for (const ft of near(e.point, 'unclustered-point', TAP_R)) consider(ft, 'addr');
     if (b2Which) for (const ft of near(e.point, 'b2-' + b2Which, TAP_R)) consider(ft, 'b2');
     for (const lt of tlOnList()) for (const ft of near(e.point, 'tl-' + lt, TAP_R)) consider(ft, 'tl');
+    if (tsSt.on) for (const lid of ['ts-now', 'ts-past']) for (const ft of near(e.point, lid, TAP_R)) consider(ft, 'tl');
     if (best) {
       if (bestTag === 'tl') { openTlPopup(best); return; }
       if (bestTag === 'addr') { openGroupPopup(best, null); return; }
@@ -2630,6 +2685,7 @@ function tlSaveLocal(){
   try { localStorage.setItem(TL_LOCAL_KEY, JSON.stringify(tlLocal)); } catch (e) {}
   tlEff = tlEffective(TRANSPORTS, tlLocal, tlIdx);
   for (const tid of Object.keys(tlIdx)) if (map.getSource('tl-' + tid)) map.getSource('tl-' + tid).setData(tlFeatures(tid, tlIdx[tid], tlEff));
+  if (typeof tsRefresh === 'function') tsRefresh();
 }
 async function tlSetLayer(tid, on){
   try {
@@ -2676,6 +2732,130 @@ $('tlRows').addEventListener('click', e => {
   if (e.target.id === 'tlReviewBtn') { closeSheet(); tlOpenReview(); }
 });
 transportsReady.then(() => { tlEff = tlEffective(TRANSPORTS, tlLocal, tlIdx); tlBuildRows(); });
+
+// ---- deportations over time (experimental) ---------------------------------
+// All transport lists on one source, in date order. The slider picks a
+// transport: its pins show in its colour, earlier transports' pins in grey.
+// Pins are the same possible addresses as the research layers (inferred,
+// mostly unreviewed); each feature carries i, its transport's place in order.
+const TS_KEY = 'lehmann.showTime';
+const tsSt = {on: false, ready: false, order: [], cur: 0, timer: null};
+function tsOrder(tr){
+  const all = (tr && tr.transports) || {};
+  return Object.keys(all).filter(k => all[k].people)
+    .sort((a, b) => String(all[a].date).localeCompare(String(all[b].date)) || (+a) - (+b));
+}
+function tsCollect(order, idx, eff){
+  const feats = [];
+  order.forEach((tid, i) => {
+    if (!idx[tid]) return;
+    for (const f of tlFeatures(tid, idx[tid], eff).features){ f.properties.i = i; feats.push(f); }
+  });
+  return {type: 'FeatureCollection', features: feats};
+}
+// Counts for the bar: people listed on the current transport, how many of
+// them have a pin, and everyone listed up to and including it.
+function tsStats(order, idx, eff, cur){
+  let total = 0, listed = 0, pinned = 0;
+  order.forEach((tid, i) => {
+    if (i > cur || !idx[tid]) return;
+    total += idx[tid].people.length;
+    if (i === cur){ listed = idx[tid].people.length; pinned = tlFeatures(tid, idx[tid], eff).features.length; }
+  });
+  return {total, listed, pinned, n: Math.min(cur + 1, order.length)};
+}
+function tsWanted(){
+  if (!isExpRow('setTime') || !showExp()) return false;
+  try { return localStorage.getItem(TS_KEY) === '1'; } catch (e) { return false; }
+}
+function tsRender(){
+  if (!tsSt.ready || !tsSt.order.length) return;
+  const tid = tsSt.order[tsSt.cur], tr = TRANSPORTS.transports[tid] || {};
+  const nf = v => Number(v).toLocaleString(locale());
+  const st = tsStats(tsSt.order, tlIdx, tlEff, tsSt.cur);
+  $('timeBar').querySelector('.ts-name').textContent = t('tsName', {transport: LANG === 'de' ? (tr.label_de || tr.label) : tr.label, to: tr.to});
+  $('timeBar').querySelector('.ts-sub').textContent = t('tsSub', {date: fmtDeportDate(tr.date), listed: nf(st.listed), pinned: nf(st.pinned), total: nf(st.total), n: nf(st.n)});
+  const first = TRANSPORTS.transports[tsSt.order[0]], last = TRANSPORTS.transports[tsSt.order[tsSt.order.length - 1]];
+  $('timeBar').querySelector('.ts-first').textContent = fmtDeportDate(first.date);
+  $('timeBar').querySelector('.ts-last').textContent = fmtDeportDate(last.date);
+  $('tsRange').max = String(tsSt.order.length - 1);
+  $('tsRange').value = String(tsSt.cur);
+  $('tsRange').setAttribute('aria-valuetext', $('timeBar').querySelector('.ts-name').textContent);
+  $('tsPlay').innerHTML = tsSt.timer ? '&#9632;' : '&#9654;';
+  $('tsPlay').setAttribute('aria-label', t(tsSt.timer ? 'tsStopAria' : 'tsPlayAria'));
+  $('timeBar').querySelector('.ts-dot-now').style.background = tlColor(tid);
+  if (map.getLayer('ts-now')){
+    map.setFilter('ts-now', ['==', ['get', 'i'], tsSt.cur]);
+    map.setFilter('ts-past', ['<', ['get', 'i'], tsSt.cur]);
+    const col = tlColor(tid);
+    map.setPaintProperty('ts-now', 'circle-stroke-color', col);
+    map.setPaintProperty('ts-now', 'circle-color', ['case', ['==', ['get', 'c'], 1], col, '#ffffff']);
+  }
+}
+function tsRefresh(){
+  if (tsSt.ready && map.getSource('ts')) map.getSource('ts').setData(tsCollect(tsSt.order, tlIdx, tlEff));
+  tsRender();
+}
+function tsStop(){
+  if (tsSt.timer) clearInterval(tsSt.timer);
+  tsSt.timer = null;
+  tsRender();
+}
+function tsPlay(){
+  if (tsSt.timer) { tsStop(); return; }
+  if (tsSt.cur >= tsSt.order.length - 1) tsSt.cur = 0;
+  tsSt.timer = setInterval(() => {
+    if (tsSt.cur >= tsSt.order.length - 1) { tsStop(); return; }
+    tsSt.cur++;
+    tsRender();
+  }, 1800);
+  tsRender();
+}
+async function tsSetOn(on){
+  try {
+    if (on && !tsSt.ready){
+      await transportsReady;
+      tsSt.order = tsOrder(TRANSPORTS);
+      if (!tsSt.order.length) throw new Error('no transports');
+      for (const tid of tsSt.order) await tlLoad(tid);
+      if (!map.getSource('ts')){
+        map.addSource('ts', {type: 'geojson', data: tsCollect(tsSt.order, tlIdx, tlEff)});
+        map.addLayer({id: 'ts-past', type: 'circle', source: 'ts', filter: ['<', ['get', 'i'], 0],
+          paint: {'circle-radius': 4, 'circle-color': '#9ca3af', 'circle-opacity': 0.55, 'circle-stroke-width': 1, 'circle-stroke-color': '#ffffff'}});
+        map.addLayer({id: 'ts-now', type: 'circle', source: 'ts', filter: ['==', ['get', 'i'], 0],
+          paint: {'circle-radius': 6, 'circle-stroke-width': 2.5, 'circle-stroke-color': '#9f1239', 'circle-color': '#ffffff', 'circle-opacity': 0.95}});
+      }
+      tsSt.ready = true;
+    }
+    if (!on) tsStop();
+    for (const lid of ['ts-now', 'ts-past']) if (map.getLayer(lid)) map.setLayoutProperty(lid, 'visibility', on ? 'visible' : 'none');
+    tsSt.on = on;
+    $('timeBar').hidden = !on;
+    tsRender();
+    return true;
+  } catch (err) {
+    alert(t('tsAlert'));
+    return false;
+  }
+}
+$('setTime').checked = tsWanted();
+$('setTime').addEventListener('change', async e => {
+  try { localStorage.setItem(TS_KEY, e.target.checked ? '1' : '0'); } catch (err) {}
+  const ok = await tsSetOn(e.target.checked);
+  if (!ok) e.target.checked = false;
+});
+$('setExp').addEventListener('change', () => {
+  const on = tsWanted();
+  $('setTime').checked = on;
+  if (on || tsSt.on) tsSetOn(on);
+});
+$('tsRange').addEventListener('input', e => { tsStop(); tsSt.cur = +e.target.value || 0; tsRender(); });
+$('tsPlay').addEventListener('click', tsPlay);
+$('tsClose').addEventListener('click', () => {
+  try { localStorage.setItem(TS_KEY, '0'); } catch (err) {}
+  $('setTime').checked = false;
+  tsSetOn(false);
+});
 
 function tlRecLines(g){
   return g.r.map(r => '<div class="tl-rec">' + esc(r[0].slice(0, 4)) + ' · ' + esc(r[1]) + (r[2] ? ' <span class="tl-occ">(' + esc(r[2]) + ')</span>' : '') + '</div>').join('');
@@ -2833,6 +3013,7 @@ map.on('load', async () => {
   await transportsReady;
   for (const tt of tlSaved) if (TRANSPORTS.transports[tt] && TRANSPORTS.transports[tt].people) await tlSetLayer(tt, true);
   tlBuildRows();
+  if (tsWanted()) await tsSetOn(true);
 });
 
 function popupHTML(r){
