@@ -405,6 +405,16 @@ header>*{pointer-events:auto;}
 .ts-dot-now{background:#9f1239;}
 .ts-dot-past{background:#9ca3af;}
 .hp-pop .mapboxgl-popup-content{max-height:50vh;overflow:auto;}
+.pd{margin:8px 0 2px;padding:8px 10px;border-left:3px solid #7f1d1d;background:#fef2f2;border-radius:6px;font-size:13px;line-height:1.4;}
+.pd-h{font-weight:700;color:#7f1d1d;margin:0 0 2px;}
+.pd-conf{font-size:11px;color:#92400e;margin:0 0 6px;}
+.pd-conf.c-strong{color:#166534;}
+.pd-steps{margin:0 0 6px;padding-left:20px;}
+.pd-steps li{margin:0 0 5px;}
+.pd-steps b{display:block;color:#1f2937;}
+.pd-steps small{color:#6b7280;margin-left:4px;}
+.pd-sw{display:block;font-style:normal;color:#9a3412;font-size:12px;margin-top:2px;}
+.pd-who{font-size:11px;color:#6b7280;margin:0 0 6px;}
 .hs-sub{margin:2px 0 6px;color:#6b7280;}
 .hs-sw{margin:4px 0 6px;padding:4px 8px;border-radius:6px;background:#fff7ed;color:#9a3412;font-size:12px;font-weight:600;}
 .hs-src{font-weight:400;color:#6b7280;}
@@ -688,6 +698,7 @@ header>*{pointer-events:auto;}
 <div id="tlRows"></div>
 <div class="setrow" data-stage="exp"><input type="checkbox" id="setTime"><label for="setTime"><b data-i18n="setTimeT">Deportations over time</b><small data-i18n="setTimeD">The transport lists one after another, with a slider and a play button. Pins are possible last addresses from the directories, mostly unreviewed.</small></label></div>
 <div class="setrow" data-stage="exp"><input type="checkbox" id="setHouses"><label for="setHouses"><b data-i18n="setHousesT">Deportees per house</b><small data-i18n="setHousesD">One circle per house, sized by how many people on the transport lists may have lived there. Addresses are possible matches from the directories, mostly unreviewed.</small></label></div>
+<div class="setrow" data-stage="exp"><input type="checkbox" id="setPath"><label for="setPath"><b data-i18n="setPathT">Path to deportation</b><small data-i18n="setPathD">In “Follow this person”, when someone may be on a transport list: their last address in the books, whether the house was a Sammelwohnung, the collection camps, the Aspangbahnhof on the day of the transport and where the train went. Possible matches are marked as not reviewed.</small></label></div>
 </details>
 <details class="lyrGroup" data-group="map" open><summary><span class="grpName" data-i18n="grpMap">Map</span><span class="grpOn"></span></summary>
 <div class="setrow"><input type="checkbox" id="setDistricts"><label for="setDistricts"><b data-i18n="setDistrictsT">District borders in the book's year</b><small data-i18n="setDistrictsD">The 1938 book uses Vienna's 21 districts; from 1939 the books use Greater Vienna's 26. The 1939–42 lines are approximate, and the outer districts added in 1938 are not drawn.</small></label></div>
@@ -852,7 +863,7 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.19.1</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.20.0</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -866,7 +877,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.19.1';
+const SITE_VERSION = 'v1.20.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -953,6 +964,21 @@ en: {
   tsKeyNow: "This transport",
   tsKeyPast: "Earlier transports",
   tsAlert: "The transport lists could not be loaded.",
+  setPathT: "Path to deportation",
+  setPathD: "In “Follow this person”, when someone may be on a transport list: their last address in the books, whether the house was a Sammelwohnung, the collection camps, the Aspangbahnhof on the day of the transport and where the train went. Possible matches are marked as not reviewed.",
+  pdHead: "Path to deportation",
+  pdLikely: "Possible match on a transport list, not reviewed",
+  pdConfirmed: "Confirmed match on a transport list",
+  pdAddr: "Last address in the books",
+  pdBook: "{year} book",
+  pdSwohn: "This house is on the list of Sammelwohnungen, flats Jews were forced to share.",
+  pdLager: "Collection camp",
+  pdLagerD: "Before a transport, people were usually held for some days in a collection camp in Leopoldstadt. The lists do not say which one.",
+  pdStation: "Aspangbahnhof",
+  pdStationD: "{transport} left from here on {date}.",
+  pdDestD: "Where the train went.",
+  pdWho: "On the list of {transport} as {name}, born {born}, no. {n}.",
+  pdMap: "Show the path on the map",
   setTodayT: "Today’s address, then",
   setTodayD: "Type an address as it is today and open the story of that house in the 1938–1942 books. Streets the Nazis renamed are found under today’s name too.",
   tdAria: "Today’s address, then",
@@ -1215,6 +1241,21 @@ de: {
   tsKeyNow: "Dieser Transport",
   tsKeyPast: "Frühere Transporte",
   tsAlert: "Die Transportlisten konnten nicht geladen werden.",
+  setPathT: "Weg zur Deportation",
+  setPathD: "In „Dieser Person folgen“, wenn jemand auf einer Transportliste stehen könnte: die letzte Adresse in den Büchern, ob das Haus eine Sammelwohnung war, die Sammellager, der Aspangbahnhof am Tag des Transports und das Ziel des Zuges. Mögliche Treffer sind als nicht geprüft gekennzeichnet.",
+  pdHead: "Weg zur Deportation",
+  pdLikely: "Möglicher Treffer auf einer Transportliste, nicht geprüft",
+  pdConfirmed: "Bestätigter Treffer auf einer Transportliste",
+  pdAddr: "Letzte Adresse in den Büchern",
+  pdBook: "Buch {year}",
+  pdSwohn: "Dieses Haus steht auf der Liste der Sammelwohnungen, in die Juden zwangsweise ziehen mussten.",
+  pdLager: "Sammellager",
+  pdLagerD: "Vor einem Transport wurden die Menschen meist einige Tage in einem Sammellager in der Leopoldstadt festgehalten. Die Listen sagen nicht, in welchem.",
+  pdStation: "Aspangbahnhof",
+  pdStationD: "{transport} fuhr am {date} von hier ab.",
+  pdDestD: "Das Ziel des Zuges.",
+  pdWho: "Auf der Liste von {transport} als {name}, geboren {born}, Nr. {n}.",
+  pdMap: "Weg auf der Karte zeigen",
   setTodayT: "Heutige Adresse, damals",
   setTodayD: "Eine Adresse von heute eingeben und die Geschichte dieses Hauses in den Büchern 1938–1942 öffnen. Von den Nazis umbenannte Straßen werden auch unter ihrem heutigen Namen gefunden.",
   tdAria: "Heutige Adresse, damals",
@@ -3533,6 +3574,161 @@ $('setToday').addEventListener('change', e => {
 });
 $('setExp').addEventListener('change', () => { const on = tdWanted(); $('setToday').checked = on; tdSetOn(on); });
 
+// ---- path to deportation (experimental) -------------------------------------
+// In Follow this person: when a record found for the person is one a
+// transport-list person is pinned to (a likely or a confirmed match), the
+// follow view ends with the steps from that address to the train: the last
+// address in the books (marked when the house is on our Sammelwohnungen
+// list), the collection camps, the Aspangbahnhof on the transport's date and
+// where the train went. The lists do not say which camp held whom, so that
+// step is general. A likely match is marked as not reviewed.
+const PD_KEY = 'lehmann.showPath';
+const PD_STATION = {la: 48.19285, lo: 16.39036};
+const pdSt = {ready: null, done: false, idx: null, eff: null, swohn: null};
+function pdWanted(){
+  if (!isExpRow('setPath') || !showExp()) return false;
+  try { return localStorage.getItem(PD_KEY) === '1'; } catch (e) { return false; }
+}
+// record key "year:id" -> [{t, i, p, g, st}], likely and confirmed people only;
+// i is the transport's place in date order.
+function pdIndex(order, idx, eff, statusOf, pinOf){
+  const out = {};
+  order.forEach((tid, i) => {
+    const ix = idx[tid];
+    if (!ix) return;
+    for (const p of ix.people){
+      const st = statusOf(tid, p, eff);
+      if (st !== 'likely' && st !== 'confirmed') continue;
+      const g = pinOf(tid, p, eff);
+      if (!g) continue;
+      for (const r of g.r || []) (out[r[0]] = out[r[0]] || []).push({t: String(tid), i: i, p: p, g: g, st: st});
+    }
+  });
+  return out;
+}
+// The best link among the follow stops: a confirmed one first, then the earliest transport.
+function pdFind(stops, index){
+  let best = null;
+  const rank = h => (h.st === 'confirmed' ? 0 : 1000) + h.i;
+  for (const s of stops || []){
+    if (s.id == null) continue;
+    for (const h of index[s.year + ':' + s.id] || []) if (!best || rank(h) < rank(best)) best = h;
+  }
+  return best;
+}
+function pdLastYear(g){
+  let y = '';
+  for (const r of (g && g.r) || []){ const k = String(r[0]).split(':')[0]; if (k > y) y = k; }
+  return y;
+}
+// The Sammelwohnung at the address, if the house is on our list (same number, within 60 m).
+function pdSwohn(g, gj){
+  if (!gj || !g || g.la == null) return null;
+  const k = hsHnKey(g.hn);
+  for (const f of gj.features || []){
+    const m = String(f.properties.name || '').match(/(\d+\s*[a-zA-Z]?)\s*$/);
+    const c = f.geometry.coordinates;
+    if (m && hsHnKey(m[1]) === k && hsDist(+g.la, +g.lo, c[1], c[0]) <= 60) return f;
+  }
+  return null;
+}
+function pdSteps(hit, tr, sw){
+  const g = hit.g;
+  return [
+    {k: 'addr', st: g.st, hn: g.hn, d: g.d, la: +g.la, lo: +g.lo, year: pdLastYear(g), sw: sw ? sw.properties.name : null},
+    {k: 'lager'},
+    {k: 'station', date: tr.date, la: PD_STATION.la, lo: PD_STATION.lo},
+    {k: 'dest', to: tr.to}
+  ];
+}
+function pdHTML(hit, tr, steps){
+  const de = LANG === 'de';
+  const p = hit.p;
+  const conf = hit.st === 'confirmed';
+  const li = (h, body) => '<li><b>' + esc(h) + '</b><span>' + body + '</span></li>';
+  let h = '<div class="pd"><div class="pd-h">' + esc(t('pdHead')) + '</div>' +
+    '<div class="pd-conf' + (conf ? ' c-strong' : ' c-likely') + '">' + esc(t(conf ? 'pdConfirmed' : 'pdLikely')) + '</div><ol class="pd-steps">';
+  const transport = de ? (tr.label_de || tr.label) : tr.label;
+  for (const s of steps){
+    if (s.k === 'addr'){
+      const a = [s.st, s.hn].filter(Boolean).join(' ') + (s.d ? ', ' + s.d : '');
+      h += li(t('pdAddr'), esc(a) + (s.year ? ' <small>' + esc(t('pdBook', {year: s.year})) + '</small>' : '') +
+        (s.sw ? '<em class="pd-sw">' + esc(t('pdSwohn')) + '</em>' : ''));
+    } else if (s.k === 'lager'){
+      h += li(t('pdLager'), esc(t('pdLagerD')));
+    } else if (s.k === 'station'){
+      h += li(t('pdStation'), esc(t('pdStationD', {date: fmtDeportDate(s.date), transport: transport})));
+    } else if (s.k === 'dest'){
+      h += li(s.to, esc(t('pdDestD')));
+    }
+  }
+  h += '</ol><div class="pd-who">' + esc(t('pdWho', {name: [p.s, p.g].filter(Boolean).join(', '),
+    born: p.b ? fmtDeportDate(p.b) : '?', n: String(tlNum(p)), transport: transport})) + '</div>';
+  const a = steps[0];
+  if (a.la && a.lo) h += '<button class="pp-abtn pd-map" data-pd-ll="' + a.la.toFixed(6) + ',' + a.lo.toFixed(6) + '">' + esc(t('pdMap')) + '</button>';
+  return h + '</div>';
+}
+function pdEnsure(){
+  if (!pdSt.ready) pdSt.ready = (async () => {
+    await transportsReady;
+    for (const tid of tsOrder(TRANSPORTS)) await tlLoad(tid);
+    pdSt.swohn = await fetch('layers/sammelwohnungen.geojson').then(r => r.ok ? r.json() : null).catch(() => null);
+    return true;
+  })().catch(() => { pdSt.ready = null; return false; });
+  return pdSt.ready;
+}
+function pdIndexNow(){
+  if (pdSt.eff !== tlEff){ pdSt.idx = pdIndex(tsOrder(TRANSPORTS), tlIdx, tlEff, tlStatus, tlPinAddress); pdSt.eff = tlEff; }
+  return pdSt.idx;
+}
+// What the follow view shows under its year boxes: the path when the
+// experiment is on and a stop links to a transport, else the confirmed line.
+function pdBoxHTML(stops, rerender){
+  if (pdWanted()){
+    if (pdSt.done){
+      const hit = pdFind(stops, pdIndexNow());
+      const tr = hit && TRANSPORTS.transports[hit.t];
+      if (tr) return pdHTML(hit, tr, pdSteps(hit, tr, pdSwohn(hit.g, pdSt.swohn)));
+    } else pdEnsure().then(ok => { if (ok){ pdSt.done = true; if (rerender) rerender(); } });
+  }
+  return followDeportHTML(stops);
+}
+function pdClear(){
+  for (const l of ['pd-path-line', 'pd-path-dots']) if (map.getLayer(l)) map.removeLayer(l);
+  if (map.getSource('pd-path')) map.removeSource('pd-path');
+}
+function pdDraw(la, lo){
+  pdClear();
+  const a = [lo, la], b = [PD_STATION.lo, PD_STATION.la];
+  map.addSource('pd-path', {type: 'geojson', data: {type: 'FeatureCollection', features: [
+    {type: 'Feature', geometry: {type: 'LineString', coordinates: [a, b]}, properties: {}},
+    {type: 'Feature', geometry: {type: 'Point', coordinates: a}, properties: {}},
+    {type: 'Feature', geometry: {type: 'Point', coordinates: b}, properties: {}}]}});
+  map.addLayer({id: 'pd-path-line', type: 'line', source: 'pd-path', filter: ['==', ['geometry-type'], 'LineString'],
+    paint: {'line-color': '#7f1d1d', 'line-width': 3, 'line-dasharray': [2, 1.5], 'line-opacity': 0.85}});
+  map.addLayer({id: 'pd-path-dots', type: 'circle', source: 'pd-path', filter: ['==', ['geometry-type'], 'Point'],
+    paint: {'circle-radius': 6, 'circle-color': '#7f1d1d', 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2}});
+  const bounds = new mapboxgl.LngLatBounds(a, a).extend(b);
+  map.fitBounds(bounds, {padding: 80, maxZoom: 15, duration: 900});
+}
+document.addEventListener('click', e => {
+  const btn = e.target.closest && e.target.closest('.pd-map');
+  if (!btn) return;
+  const ll = String(btn.getAttribute('data-pd-ll') || '').split(',').map(Number);
+  if (ll.length !== 2 || !isFinite(ll[0]) || !isFinite(ll[1])) return;
+  if (!isDesktop() && typeof closePointSheet === 'function') closePointSheet();
+  pdDraw(ll[0], ll[1]);
+});
+function pdRefresh(){
+  if (!pdWanted()) pdClear();
+  if ($('followPanel').style.display === 'block') renderFwCells();
+}
+$('setPath').checked = pdWanted();
+$('setPath').addEventListener('change', e => {
+  try { localStorage.setItem(PD_KEY, e.target.checked ? '1' : '0'); } catch (err) {}
+  pdRefresh();
+});
+$('setExp').addEventListener('change', () => { $('setPath').checked = pdWanted(); pdRefresh(); });
 function tlRecLines(g){
   return g.r.map(r => '<div class="tl-rec">' + esc(r[0].slice(0, 4)) + ' · ' + esc(r[1]) + (r[2] ? ' <span class="tl-occ">(' + esc(r[2]) + ')</span>' : '') + '</div>').join('');
 }
@@ -3963,7 +4159,7 @@ async function renderInlineFollow(src, tok, slot){
       });
       yearsBox.appendChild(b);
     }
-    deportBox.innerHTML = followDeportHTML(stops);
+    deportBox.innerHTML = pdBoxHTML(stops, renderCells);
   };
   slot._renderFwCells = renderCells;
   // Play button for the year-by-year animation. The floating follow
@@ -5181,6 +5377,7 @@ function fwClearAnim(){
   fwHaltAnim();
   for (const l of ['fw-path-line', 'fw-stop-dots', 'fw-stop-labels']) if (map.getLayer(l)) map.removeLayer(l);
   if (map.getSource('fw-path')) map.removeSource('fw-path');
+  if (typeof pdClear === 'function') pdClear();
 }
 function fwPause(ms){
   // Interruptible pause: resolves early when playback stops.
@@ -5385,7 +5582,7 @@ function renderFwCells(){
     box.appendChild(b);
   }
   const dep = document.querySelector('#followPanel .fw-deport');
-  if (dep) dep.innerHTML = followDeportHTML(fwStops);
+  if (dep) dep.innerHTML = pdBoxHTML(fwStops, renderFwCells);
   // A pushed detail open behind the panel keeps its own year boxes in
   // step (its renderer highlights the travelling year via fwActiveYear).
   document.querySelectorAll('.is-detail-follow').forEach(s => { if (s._renderFwCells) s._renderFwCells(); });

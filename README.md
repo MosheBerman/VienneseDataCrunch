@@ -179,6 +179,14 @@ Current experiments:
   under today's street name: the printed name, or the later name the renames
   table knows (so Althanplatz is found under Julius-Tandler-Platz). Streets
   renamed for other reasons after 1945 are not yet covered.
+- **Path to deportation** (v1.20.0): in Follow this person, when one of the
+  person's records is the address a transport-list person is pinned to (a
+  likely or a confirmed match), the view ends with the steps: the last address
+  in the books (noted when the house is on the Sammelwohnungen list), the
+  collection camps in Leopoldstadt (named in general, since the lists do not
+  say which camp held whom), the Aspangbahnhof on the transport's date, and
+  where the train went. Likely matches are marked as not reviewed. A button
+  draws the way from the address to the station on the map.
 
 ## Access policy
 
