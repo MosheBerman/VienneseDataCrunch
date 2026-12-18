@@ -160,6 +160,11 @@ Current experiments:
 - **Deportees per house** (v1.15.0): one circle per address, sized by how many
   people on the transport lists have it as a possible last address (same
   inferred matches); tapping a circle lists them.
+- **Names printed with "Sara" or "Israel"** (v1.17.0): for the year in view,
+  addresses whose entries include Sara or Israel among the first names
+  (`layers/names-sara-israel.json`, built by `pipeline/names/build_sara_israel.py`).
+  From 1939 the regime forced these names on many Jews; some people simply had
+  them, so the layer shows what the book printed, not who was Jewish.
 
 ## Access policy
 
