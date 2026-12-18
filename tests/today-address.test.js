@@ -74,3 +74,8 @@ test('short or unknown input finds nothing', () => {
   assert.deepEqual(J(c.search(data, keys, 'ha', 8)), []);
   assert.deepEqual(J(c.search(data, keys, 'Qqqqxyz 3', 8)), []);
 });
+
+test('a list that has not changed is not drawn again, so a tap in flight lands', () => {
+  const src = fnSource('tdRender');
+  assert.match(src, /if \(box\._html === html\) return;/);
+});
