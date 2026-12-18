@@ -97,8 +97,10 @@ def year_houses(d):
             k = (hk, round(float(r['la']), 5), round(float(r['lo']), 5))
             h = by.get(k)
             if h is None:
-                h = by[k] = {'hk': hk, 'pt': (float(r['la']), float(r['lo'])), 'st': Counter(), 'hn': Counter(), 'people': {}}
+                h = by[k] = {'hk': hk, 'pt': (float(r['la']), float(r['lo'])), 'st': Counter(), 'hn': Counter(), 'd': Counter(), 'people': {}}
             h['st'][r.get('st') or ''] += 1
+            if r.get('d'):
+                h['d'][r['d']] += 1
             h['hn'][(r.get('hn') or '').strip()] += 1
             pk = person_key(r.get('s'), r.get('g'))
             if pk not in h['people']:
@@ -130,6 +132,7 @@ def merge_close(groups, within=15.0):
             h = out[hit]
             h['st'].update(g['st'])
             h['hn'].update(g['hn'])
+            h['d'].update(g['d'])
             for pk, v in g['people'].items():
                 h['people'].setdefault(pk, v)
     return out
@@ -203,5 +206,52 @@ def write(houses, out_dir):
     print(len(houses), 'houses in', len(cells), 'files,', total, 'bytes', file=sys.stderr)
 
 
+def renames():
+    """Printed name -> today's name, from layers/renames.geojson: the Nazi-era
+    name (old) and the name before it (pre) both lead to today's (new)."""
+    out = {}
+    gj = json.load(open(os.path.join(ROOT, 'layers', 'renames.geojson'), encoding='utf-8'))
+    for f in gj['features']:
+        p = f['properties']
+        for k in ('old', 'pre'):
+            if p.get(k) and p.get('new') and p[k] != p['new']:
+                out[p[k]] = p['new']
+    return out
+
+
+def write_today(houses, path):
+    """layers/today-addresses.json for "Today's address, then": every house
+    under today's street name (the printed name, or the name it has today
+    when the renames table knows one), with the names the books printed.
+      {"v": 1, "streets": [[today, [printed, ...], [[hn, la, lo, district], ...]], ...]}"""
+    ren = renames()
+    ys = [y for y, _ in YEARS]
+    streets = {}
+    for h in houses:
+        printed = [h['years'][y]['st'].most_common(1)[0][0] for y in ys if y in h['years']]
+        printed = [p for p in printed if p]
+        if not printed:
+            continue
+        today = next((ren[p] for p in printed if p in ren), None) or Counter(printed).most_common(1)[0][0]
+        last = h['years'][[y for y in ys if y in h['years']][-1]]
+        d = Counter()
+        for yh in h['years'].values():
+            d.update(yh['d'])
+        s = streets.setdefault(today, {'printed': Counter(), 'houses': []})
+        s['printed'].update(p for p in printed if p != today)
+        s['houses'].append([last['hn'].most_common(1)[0][0], round(h['pt'][0], 6), round(h['pt'][1], 6),
+                            d.most_common(1)[0][0] if d else ''])
+    def num(hn):
+        m = re.match(r'\s*(\d+)', hn)
+        return (int(m.group(1)) if m else 0, hn)
+    out = [[k, [p for p, _ in v['printed'].most_common()], sorted(v['houses'], key=lambda e: num(e[0]))]
+           for k, v in sorted(streets.items())]
+    with open(path, 'w', encoding='utf-8') as fh:
+        json.dump({'v': 1, 'streets': out}, fh, ensure_ascii=False, separators=(',', ':'))
+    print(len(out), 'streets,', os.path.getsize(path), 'bytes', file=sys.stderr)
+
+
 if __name__ == '__main__':
-    write(build(), os.path.join(ROOT, 'layers', 'houses'))
+    hs = build()
+    write(hs, os.path.join(ROOT, 'layers', 'houses'))
+    write_today(hs, os.path.join(ROOT, 'layers', 'today-addresses.json'))

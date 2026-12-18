@@ -173,6 +173,12 @@ Current experiments:
   placed at their own address. People are matched between books by spelling
   (a letter or two may differ). A share link (`?exp=1&house=lat,lon,number`)
   opens a house's story.
+- **Today's address, then** (v1.19.0): a box at the bottom of the map takes an
+  address as it is today and opens the story of that house.
+  `layers/today-addresses.json` (built with the house files) lists every house
+  under today's street name: the printed name, or the later name the renames
+  table knows (so Althanplatz is found under Julius-Tandler-Platz). Streets
+  renamed for other reasons after 1945 are not yet covered.
 
 ## Access policy
 
