@@ -203,6 +203,7 @@ header>*{pointer-events:auto;}
 .pill-ez{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;}
 .pill-bez{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;}
 .pill-tuer{background:#fffbeb;color:#92400e;border:1px solid #fde68a;}
+.pill-snd{background:#ecfeff;color:#155e75;border:1px solid #a5f3fc;}
 .pill-site{background:#111827;color:#f9fafb;border:1px solid #111827;}
 .pp-name .pill{margin-left:6px;}
 .pp-addr .pill{margin-left:6px;}
@@ -702,6 +703,7 @@ header>*{pointer-events:auto;}
 </details>
 <details class="lyrGroup" data-group="map" open><summary><span class="grpName" data-i18n="grpMap">Map</span><span class="grpOn"></span></summary>
 <div class="setrow"><input type="checkbox" id="setDistricts"><label for="setDistricts"><b data-i18n="setDistrictsT">District borders in the book's year</b><small data-i18n="setDistrictsD">The 1938 book uses Vienna's 21 districts; from 1939 the books use Greater Vienna's 26. The 1939–42 lines are approximate, and the outer districts added in 1938 are not drawn.</small></label></div>
+<div class="setrow" data-stage="exp"><input type="checkbox" id="setSounds"><label for="setSounds"><b data-i18n="setSoundsT">Sounds-like search</b><small data-i18n="setSoundsD">Search also finds surnames that sound like the one you type, spelled another way: Bermann finds Berman, Schwarz finds Szwarc, Kohn finds Cohn. Uses the Daitch–Mokotoff method. These rows are marked “sounds like” and come after closer matches.</small></label></div>
 <div class="setrow" data-stage="exp"><input type="checkbox" id="setToday"><label for="setToday"><b data-i18n="setTodayT">Today’s address, then</b><small data-i18n="setTodayD">Type an address as it is today and open the story of that house in the 1938–1942 books. Streets the Nazis renamed are found under today’s name too.</small></label></div>
 <div class="setrow" data-stage="exp"><input type="checkbox" id="setStory"><label for="setStory"><b data-i18n="setStoryT">Story of one house</b><small data-i18n="setStoryD">Adds a button to each house: who the books list there from 1938 to 1942, who is new and who is no longer listed, the street’s name each year, and possible links to Sammelwohnungen and the transport lists.</small></label></div>
 </details>
@@ -863,7 +865,7 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.20.0</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.21.0</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -877,7 +879,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.20.0';
+const SITE_VERSION = 'v1.21.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -979,6 +981,9 @@ en: {
   pdDestD: "Where the train went.",
   pdWho: "On the list of {transport} as {name}, born {born}, no. {n}.",
   pdMap: "Show the path on the map",
+  setSoundsT: "Sounds-like search",
+  setSoundsD: "Search also finds surnames that sound like the one you type, spelled another way: Bermann finds Berman, Schwarz finds Szwarc, Kohn finds Cohn. Uses the Daitch–Mokotoff method. These rows are marked “sounds like” and come after closer matches.",
+  smPill: "sounds like",
   setTodayT: "Today’s address, then",
   setTodayD: "Type an address as it is today and open the story of that house in the 1938–1942 books. Streets the Nazis renamed are found under today’s name too.",
   tdAria: "Today’s address, then",
@@ -1256,6 +1261,9 @@ de: {
   pdDestD: "Das Ziel des Zuges.",
   pdWho: "Auf der Liste von {transport} als {name}, geboren {born}, Nr. {n}.",
   pdMap: "Weg auf der Karte zeigen",
+  setSoundsT: "Suche nach Klang",
+  setSoundsD: "Die Suche findet auch Familiennamen, die wie der eingegebene klingen, aber anders geschrieben sind: Bermann findet Berman, Schwarz findet Szwarc, Kohn findet Cohn. Nach dem Daitch-Mokotoff-Verfahren. Diese Zeilen sind mit „klingt ähnlich“ markiert und stehen nach den genaueren Treffern.",
+  smPill: "klingt ähnlich",
   setTodayT: "Heutige Adresse, damals",
   setTodayD: "Eine Adresse von heute eingeben und die Geschichte dieses Hauses in den Büchern 1938–1942 öffnen. Von den Nazis umbenannte Straßen werden auch unter ihrem heutigen Namen gefunden.",
   tdAria: "Heutige Adresse, damals",
@@ -1768,12 +1776,104 @@ function followBtn(r){
 let searchIdx = null;
 let searchFields = null; // folded token -> field bitmask (1 name, 2 street, 4 occupation)
 let nameRank = null; // record id -> name-sort rank (surname, then given name)
+let resSound = null; // ids found only by sounds-like search (experimental)
 let searchKeys = null; // [rawKey, foldedKey] pairs, built lazily on first search
 const foldUmlaut = s => s.replace(/ſ/g, 's').replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/ü/g, 'u').replace(/ß/g, 's').replace(/ss/g, 's').replace(/ck/g, 'k').replace(/c/g, 'k').replace(/y/g, 'j').replace(/^i/, 'j').replace(/(^|[^a-z])zosef/g, '$1josef'); // systematic OCR misread: Zosef = Josef (also Zosefa, Zosefine). Folds: long-s/ss/ß→s, ck/c→k (Carl/Karl, Jacob/Jakob), y→j and initial i→j (Yosef/Josef)
 // Given-name spelling variants: the book's spelling isn't always the family's
 // (e.g. Josef Bermann is listed as "Jossel Bermann" in 1938). Variant tokens
 // match at half weight so exact spellings still rank first.
 const NAME_VAR = {josef: ['jossel', 'josel'], jossel: ['josef', 'josel'], josel: ['josef', 'jossel']};
+// ---- sounds-like search (experimental) --------------------------------------
+// Daitch–Mokotoff Soundex, made for Jewish and Central European surnames:
+// names that sound alike get the same 6-digit code (Bermann, Berman and
+// Bärmann; Schwarz and Szwarc; Kohn and Cohn). A letter group can have two
+// readings (C as K or as TS), so a name can have several codes. When the
+// experiment is on, search also finds the names that share a code with a
+// typed word, and marks those rows "sounds like".
+const SM_KEY = 'lehmann.showSounds';
+const DM_RULES = (`schtsch 2 4 4,schtsh 2 4 4,schtch 2 4 4,shtch 2 4 4,shtsh 2 4 4,stsch 2 4 4,ttsch 4 4 4,zhdzh 2 4 4,` +
+  `shch 2 4 4,scht 2 43 43,schd 2 43 43,stch 2 4 4,strz 2 4 4,strs 2 4 4,stsh 2 4 4,szcz 2 4 4,szcs 2 4 4,ttch 4 4 4,` +
+  `tsch 4 4 4,ttsz 4 4 4,zdzh 2 4 4,zsch 4 4 4,chs 5 54 54,csz 4 4 4,czs 4 4 4,drz 4 4 4,drs 4 4 4,dsh 4 4 4,dsz 4 4 4,` +
+  `dzh 4 4 4,dzs 4 4 4,sch 4 4 4,sht 2 43 43,szt 2 43 43,shd 2 43 43,szd 2 43 43,tch 4 4 4,trz 4 4 4,trs 4 4 4,tsh 4 4 4,` +
+  `tts 4 4 4,ttz 4 4 4,tzs 4 4 4,tsz 4 4 4,zdz 2 4 4,zhd 2 43 43,zsh 4 4 4,ai 0 1 -,aj 0 1 -,ay 0 1 -,au 0 7 -,` +
+  `ch 5|4 5|4 5|4,ck 5|45 5|45 5|45,cz 4 4 4,cs 4 4 4,ds 4 4 4,dz 4 4 4,dt 3 3 3,ei 0 1 -,ej 0 1 -,ey 0 1 -,eu 1 1 -,` +
+  `fb 7 7 7,ia 1 - -,ie 1 - -,io 1 - -,iu 1 - -,ks 5 54 54,kh 5 5 5,mn - 66 66,nm - 66 66,oi 0 1 -,oj 0 1 -,oy 0 1 -,` +
+  `pf 7 7 7,ph 7 7 7,rs 94|4 94|4 94|4,rz 94|4 94|4 94|4,sh 4 4 4,sc 2 4 4,st 2 43 43,sd 2 43 43,sz 4 4 4,th 3 3 3,` +
+  `ts 4 4 4,tc 4 4 4,tz 4 4 4,ui 0 1 -,uj 0 1 -,uy 0 1 -,ue 0 - -,zd 2 43 43,zh 4 4 4,zs 4 4 4,a 0 - -,b 7 7 7,` +
+  `c 5|4 5|4 5|4,d 3 3 3,e 0 - -,f 7 7 7,g 5 5 5,h 5 5 -,i 0 - -,j 1|4 -|4 -|4,k 5 5 5,l 8 8 8,m 6 6 6,n 6 6 6,o 0 - -,` +
+  `p 7 7 7,q 5 5 5,r 9 9 9,s 4 4 4,t 3 3 3,u 0 - -,v 7 7 7,w 7 7 7,x 5 54 54,y 1 - -,z 4 4 4`)
+  .split(',').map(r => { const a = r.split(' '); return [a[0]].concat(a.slice(1).map(c => c.split('|').map(x => x === '-' ? '' : x))); })
+  .sort((a, b) => b[0].length - a[0].length);
+const DM_BY = {};
+for (const r of DM_RULES) (DM_BY[r[0][0]] = DM_BY[r[0][0]] || []).push(r);
+// All codes of one word: [start, before a vowel, elsewhere] picks the column;
+// a sound repeated next to itself is coded once, a vowel in between counts.
+function dmCodes(word){
+  const w = String(word || '').toLowerCase().replace(/ſ/g, 's').replace(/ß/g, 'ss')
+    .replace(/[äá]/g, 'a').replace(/[öó]/g, 'o').replace(/[üú]/g, 'u').replace(/[éè]/g, 'e').replace(/[^a-z]/g, '');
+  if (!w) return [];
+  let br = [{c: '', l: null}];
+  for (let i = 0; i < w.length;){
+    const r = (DM_BY[w[i]] || []).find(x => w.startsWith(x[0], i));
+    if (!r){ i++; continue; }
+    const nx = w[i + r[0].length];
+    const alts = r[i === 0 ? 1 : (nx && 'aeiou'.indexOf(nx) >= 0 ? 2 : 3)];
+    const seen = {}, next = [];
+    for (const b of br) for (const a of alts){
+      const n = a === '' ? {c: b.c, l: null} : a === b.l ? {c: b.c, l: a} : {c: b.c + a, l: a};
+      const k = n.c + '/' + n.l;
+      if (!seen[k] && next.length < 16){ seen[k] = 1; next.push(n); }
+    }
+    br = next;
+    i += r[0].length;
+  }
+  const out = [];
+  for (const b of br){ const c = (b.c + '000000').slice(0, 6); if (out.indexOf(c) < 0) out.push(c); }
+  return out;
+}
+// code -> [name keys], for the keys the fields map marks as names (bit 1).
+function dmIndex(keys, fields){
+  const m = new Map();
+  for (const k of keys){
+    if (!fields || !(fields[k] & 1) || !/^[a-zäöüßſáéóú]{2,}$/.test(k)) continue;
+    for (const c of dmCodes(k)){ const a = m.get(c); if (a) a.push(k); else m.set(c, [k]); }
+  }
+  return m;
+}
+// The first sound of a word, for short codes: Cohn and Kohn start alike,
+// Chaim (a German Ch) and Weiß and Vajs too.
+function dmHead(w){
+  const s = String(w || '').toLowerCase().replace(/^sch|^sz/, 's').replace(/^ch/, 'h');
+  const f = s[0] || '';
+  return ({c: 'k', q: 'k', x: 'k', v: 'w', y: 'j', z: 's', ä: 'a', ö: 'o', ü: 'u'})[f] || f;
+}
+// Name keys that sound like the word (not the word itself). Keys of 4+
+// letters within two letters of the word's length. A short code (fewer
+// than three digits before the zeros, as for Kohn or Weiß) is broad, so
+// there the key must also start with the same sound and differ in length
+// by one letter at most.
+function dmMatches(word, m){
+  const out = new Set();
+  for (const c of dmCodes(word)){
+    const short = c.replace(/0+$/, '').length < 3;
+    for (const k of m.get(c) || []){
+      if (k === word || k.length < 4) continue;
+      const dl = Math.abs(k.length - word.length);
+      if (short ? (dl > 1 || dmHead(k) !== dmHead(word)) : dl > 2) continue;
+      out.add(k);
+    }
+  }
+  return [...out];
+}
+const smSt = {m: null, of: null};
+function smWanted(){
+  if (!isExpRow('setSounds') || !showExp()) return false;
+  try { return localStorage.getItem(SM_KEY) === '1'; } catch (e) { return false; }
+}
+function smIndexNow(){
+  if (smSt.of !== searchIdx){ smSt.m = dmIndex(Object.keys(searchIdx), searchFields); smSt.of = searchIdx; }
+  return smSt.m;
+}
 function levLim(a, b, lim) {
   if (a === b) return 0;
   let n = a.length, m = b.length;
@@ -3729,6 +3829,11 @@ $('setPath').addEventListener('change', e => {
   pdRefresh();
 });
 $('setExp').addEventListener('change', () => { $('setPath').checked = pdWanted(); pdRefresh(); });
+$('setSounds').checked = smWanted();
+$('setSounds').addEventListener('change', e => {
+  try { localStorage.setItem(SM_KEY, e.target.checked ? '1' : '0'); } catch (err) {}
+});
+$('setExp').addEventListener('change', () => { $('setSounds').checked = smWanted(); });
 function tlRecLines(g){
   return g.r.map(r => '<div class="tl-rec">' + esc(r[0].slice(0, 4)) + ' · ' + esc(r[1]) + (r[2] ? ' <span class="tl-occ">(' + esc(r[2]) + ')</span>' : '') + '</div>').join('');
 }
@@ -4716,6 +4821,7 @@ async function renderResPage(seq){
     const d = document.createElement('div');
     d.className = 'rrow';
     d.innerHTML = '<b>' + esc(rec.s || '') + '</b>' + (rec.g ? ', ' + esc(rec.g) : '') + ezPill(rec) + corrPill(rec) +
+      (resSound && resSound.has(+id) ? ' <span class="pill pill-snd">' + esc(t('smPill')) + '</span>' : '') +
       '<div class="r-sub">' + esc(rec.st || '') + ' ' + esc(rec.hn || '') +
       (rec.d ? ' ' + bezPill(rec) : '') + (rec.o ? ' \u00b7 ' + esc(rec.o) : '') + '</div>';
     const row = {el: d, id: +id, rec: rec};
@@ -4958,6 +5064,24 @@ async function executeSearchRun(token){
         }
       }
     }
+    // Sounds-like (experimental): names sharing a Daitch–Mokotoff code
+    // with a typed word of 4+ letters join as the weakest near matches.
+    resSound = null;
+    if (smWanted() && searchFields){
+      const words = q.split(/[^a-zäöüßſ*?]+/).filter(w => w.length >= 4 && !/[*?]/.test(w));
+      if (words.length){
+        const m = smIndexNow(), snd = new Set();
+        for (const w of words) for (const key of dmMatches(w, m)){
+          const ids = searchIdx[key] || [];
+          for (let i = 0; i < ids.length; i++){
+            const id = ids[i];
+            if (hits[id]) continue;
+            hits[id] = 0.5; fHits[id] = (fHits[id] || 0) | 1; snd.add(+id);
+          }
+        }
+        resSound = snd;
+      }
+    }
     if (!token.isCurrent()) return;
     // Historic-site matches join the result list under negative ids.
     await loadSiteFeatures();
@@ -4972,7 +5096,7 @@ async function executeSearchRun(token){
     // within each tier by surname, then given name (precomputed rank)
     resIds = Object.keys(hits).map(id => {
       const n = +id, ec = exactCnt[id] || 0;
-      return [n, hits[id], ec >= ntok ? 0 : ec > 0 ? 1 : 2];
+      return [n, hits[id], ec >= ntok ? 0 : ec > 0 ? 1 : (resSound && resSound.has(n) ? 3 : 2)];
     });
     if (nameRank) {
       const rk = id => { const r = nameRank[id]; return (r == null) ? 2147483647 : r; };

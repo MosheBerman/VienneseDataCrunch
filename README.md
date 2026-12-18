@@ -187,6 +187,11 @@ Current experiments:
   say which camp held whom), the Aspangbahnhof on the transport's date, and
   where the train went. Likely matches are marked as not reviewed. A button
   draws the way from the address to the station on the map.
+- **Sounds-like search** (v1.21.0): search also finds names that sound like a
+  typed word of four or more letters, using Daitch–Mokotoff Soundex (Bermann
+  finds Berman and Birmann, Szwarc finds Schwarz, Kohn finds Cohn). Those rows
+  are marked "sounds like" and come last. The method is broad on short names
+  (Katz also finds Koch), so a short code must also start with the same sound.
 
 ## Access policy
 
