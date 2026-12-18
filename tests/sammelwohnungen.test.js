@@ -50,3 +50,18 @@ test('index.html has the switch, the overlay and EN and DE text', () => {
   }
   assert.match(html, /data-i18n-html="licItem13"/);
 });
+
+test('every note reads as text in its own language, with the full source link', () => {
+  for (const f of fc.features){
+    for (const n of f.properties.notes){
+      const where = f.properties.name;
+      assert.ok(n.en && n.de, where + ' has both notes');
+      assert.notEqual(n.en, n.de, where + ': the German note is not the English one');
+      assert.doesNotMatch(n.en, /^_|%[0-9A-F]{2}|https?:/, where + ': the English note is not part of a link');
+      assert.doesNotMatch(n.de, /^_|%[0-9A-F]{2}|https?:/, where + ': the German note is not part of a link');
+    }
+  }
+  const rem = fc.features.find(f => f.properties.name === 'Rembrandtstraße 2');
+  assert.equal(rem.properties.notes[0].url, 'https://www.geschichtewiki.wien.gv.at/Stein_der_Erinnerung_-_Sammelwohnungen_2,_Rembrandtstra%C3%9Fe_2');
+  assert.match(rem.properties.notes[0].de, /Stein der Erinnerung/);
+});
