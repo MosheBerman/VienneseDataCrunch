@@ -649,6 +649,7 @@ header>*{pointer-events:auto;}
 <div class="setrow"><input type="checkbox" id="setSwohn"><label for="setSwohn"><b data-i18n="setSwohnT">Sammelwohnungen — collective flats</b><small data-i18n="setSwohnD">Houses where Jews were forced to share flats before deportation (1939–42), from memorials and published research. Far from complete.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setRenames"><label for="setRenames"><b data-i18n="setRenamesT">Renamed streets — Nazi-era &rarr; modern</b><small data-i18n="setRenamesD">Streets the Nazis renamed, traced as lines through directory addresses that used the old name.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setBookNames"><label for="setBookNames"><b data-i18n="setBookNamesT">Nazi-era names from the book</b><small data-i18n="setBookNamesD">The Nazi street renames, traced for the current year's book — 1938 shows what the book's streets were renamed to; 1939–41 show the book's Nazi-era names against modern names.</small></label></div>
+<div class="setrow" data-stage="exp"><input type="checkbox" id="setNames"><label for="setNames"><b data-i18n="setNamesT">Names printed with “Sara” or “Israel”</b><small data-i18n="setNamesD">People the book lists with Sara or Israel among their first names, for the year shown. From 1939 the regime forced these names on many Jews, but some people simply had them, so a name alone does not show who was Jewish.</small></label></div>
 </details>
 <details class="lyrGroup" data-group="transports" open><summary><span class="grpName" data-i18n="grpTransports">Transports</span><span class="grpOn"></span></summary>
 <p class="expNote" data-i18n="tlLayerD">Unreviewed: people on the deportation list matched to directory addresses. Solid pins are confirmed links; hollow pins are a single possible address, not yet reviewed.</p>
@@ -813,7 +814,7 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.16.0</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.17.0</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -827,7 +828,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.16.0';
+const SITE_VERSION = 'v1.17.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -914,6 +915,12 @@ en: {
   tsKeyNow: "This transport",
   tsKeyPast: "Earlier transports",
   tsAlert: "The transport lists could not be loaded.",
+  setNamesT: "Names printed with “Sara” or “Israel”",
+  setNamesD: "People the book lists with Sara or Israel among their first names, for the year shown. From 1939 the regime forced these names on many Jews, but some people simply had them, so a name alone does not show who was Jewish.",
+  nmHead: "{n} people listed with “Sara” or “Israel” in the {year} book",
+  nmOne: "1 person listed with “Sara” or “Israel” in the {year} book",
+  nmYear: "In the {year} book: {n} people at {h} addresses.",
+  nmNote: "What the book printed. From January 1939 a decree forced Jews without a listed “Jewish” first name to add Sara or Israel; some people simply had these names.",
   setHousesT: "Deportees per house",
   setHousesD: "One circle per house, sized by how many people on the transport lists may have lived there. Addresses are possible matches from the directories, mostly unreviewed.",
   hpHead: "{n} people on the transport lists with this possible last address",
@@ -1142,6 +1149,12 @@ de: {
   tsKeyNow: "Dieser Transport",
   tsKeyPast: "Frühere Transporte",
   tsAlert: "Die Transportlisten konnten nicht geladen werden.",
+  setNamesT: "Namen mit „Sara“ oder „Israel“",
+  setNamesD: "Personen, die das Buch mit Sara oder Israel unter ihren Vornamen führt, für das gezeigte Jahr. Ab 1939 zwang das Regime vielen Juden diese Namen auf, doch manche hießen einfach so; der Name allein zeigt also nicht, wer jüdisch war.",
+  nmHead: "{n} Personen mit „Sara“ oder „Israel“ im Buch {year}",
+  nmOne: "1 Person mit „Sara“ oder „Israel“ im Buch {year}",
+  nmYear: "Im Buch {year}: {n} Personen an {h} Adressen.",
+  nmNote: "So im Buch gedruckt. Ab Januar 1939 mussten Juden ohne einen als „jüdisch“ gelisteten Vornamen Sara oder Israel hinzufügen; manche hießen einfach so.",
   setHousesT: "Deportierte pro Haus",
   setHousesD: "Ein Kreis pro Haus, so groß wie die Zahl der Personen auf den Transportlisten, die dort gewohnt haben könnten. Die Adressen sind mögliche Zuordnungen aus den Verzeichnissen, meist ungeprüft.",
   hpHead: "{n} Personen auf den Transportlisten mit dieser möglichen letzten Adresse",
@@ -1778,6 +1791,7 @@ async function switchYear(year){
   updateCount(feats);
   if (overlayOn('booknames')) setOverlayLayer('booknames', true); // per-year layer follows the picker
   if (districtsOn()) setDistrictLayer(true); // district scheme follows the book's year
+  if (nmSt.on) nmSetYear(); // printed names follow the book's year
   $('boot').classList.add('gone');
   // The query text belongs to the user: a year switch does not clear
   // it. Old-year results and in-flight work are dismissed, and a query
@@ -1918,9 +1932,11 @@ map.on('load', async () => {
     for (const lt of tlOnList()) for (const ft of near(e.point, 'tl-' + lt, TAP_R)) consider(ft, 'tl');
     if (tsSt.on) for (const lid of ['ts-now', 'ts-past']) for (const ft of near(e.point, lid, TAP_R)) consider(ft, 'tl');
     if (hpSt.on) for (const ft of near(e.point, 'hp', TAP_R)) consider(ft, 'hp');
+    if (nmSt.on) for (const ft of near(e.point, 'nm', TAP_R)) consider(ft, 'nm');
     if (best) {
       if (bestTag === 'tl') { openTlPopup(best); return; }
       if (bestTag === 'hp') { openHpPopup(best); return; }
+      if (bestTag === 'nm') { openNmPopup(best); return; }
       if (bestTag === 'addr') { openGroupPopup(best, null); return; }
       if (bestTag === 'b2') { openB2Popup(b2Which, best); return; }
       // Touch devices have no hover: tapping a landmark toggles its label.
@@ -3029,6 +3045,80 @@ $('setExp').addEventListener('change', () => {
   if (on || hpSt.on) hpSetOn(on);
 });
 
+// ---- names printed with "Sara" or "Israel" (experimental) -------------------
+// layers/names-sara-israel.json (pipeline/names/build_sara_israel.py): per
+// book year, addresses whose entries include Sara or Israel among the first
+// names. What the book printed, not a count of who was Jewish.
+const NM_KEY = 'lehmann.showNames';
+const nmSt = {on: false, data: null};
+function nmYearData(data, year){
+  const y = data && data.years && data.years[String(year).slice(0, 4)];
+  return y || {people: 0, houses: []};
+}
+function nmCollect(yd){
+  return {type: 'FeatureCollection', features: (yd.houses || []).map((h, i) => ({type: 'Feature',
+    geometry: {type: 'Point', coordinates: [h[1], h[0]]}, properties: {h: i, n: h[5].length}}))};
+}
+function nmWanted(){
+  if (!isExpRow('setNames') || !showExp()) return false;
+  try { return localStorage.getItem(NM_KEY) === '1'; } catch (e) { return false; }
+}
+function nmSetYear(){
+  if (map.getSource('nm')) map.getSource('nm').setData(nmCollect(nmYearData(nmSt.data, CUR_YEAR)));
+}
+async function nmSetOn(on){
+  try {
+    if (on && !nmSt.data){
+      const res = await fetch('layers/names-sara-israel.json');
+      if (!res.ok) throw new Error('no data');
+      nmSt.data = await res.json();
+    }
+    if (on && !map.getSource('nm')){
+      map.addSource('nm', {type: 'geojson', data: nmCollect(nmYearData(nmSt.data, CUR_YEAR))});
+      map.addLayer({id: 'nm', type: 'circle', source: 'nm',
+        paint: {'circle-radius': ['interpolate', ['linear'], ['sqrt', ['get', 'n']], 1, 4.5, 2, 7, 4, 12, 7, 18],
+                'circle-color': '#b45309', 'circle-opacity': 0.6, 'circle-stroke-width': 1.5, 'circle-stroke-color': '#ffffff'}});
+      map.addLayer({id: 'nm-n', type: 'symbol', source: 'nm', filter: ['>=', ['get', 'n'], 2],
+        layout: {'text-field': ['to-string', ['get', 'n']], 'text-size': 11, 'text-font': LBL_FONT, 'text-allow-overlap': true},
+        paint: {'text-color': '#ffffff'}});
+    } else if (on) nmSetYear();
+    for (const lid of ['nm', 'nm-n']) if (map.getLayer(lid)) map.setLayoutProperty(lid, 'visibility', on ? 'visible' : 'none');
+    nmSt.on = on;
+    return true;
+  } catch (err) {
+    alert(t('tlAlert'));
+    return false;
+  }
+}
+function openNmPopup(f){
+  const yd = nmYearData(nmSt.data, CUR_YEAR);
+  const h = yd.houses[f.properties.h];
+  if (!h) return;
+  const yr = String(CUR_YEAR).slice(0, 4), n = h[5].length, max = 30;
+  let rows = '';
+  for (const p of h[5].slice(0, max))
+    rows += '<div class="pp-row"><div class="pp-name">' + esc(p[0]) + (p[1] ? ', ' + esc(p[1]) : '') + '</div>' +
+      (p[2] ? '<div class="pp-occ">' + esc(p[2]) + '</div>' : '') + '</div>';
+  if (n > max) rows += '<div class="pp-occ">' + esc(t('hpMore', {n: String(n - max)})) + '</div>';
+  const nf = v => Number(v).toLocaleString(locale());
+  const html = '<div class="pp"><div class="pp-addr">' + esc(h[2] + (h[3] ? ' ' + h[3] : '') + (h[4] ? ', ' + h[4] : '')) + '</div>' +
+    '<div class="pp-meta" style="margin:4px 0">' + esc(n === 1 ? t('nmOne', {year: yr}) : t('nmHead', {n: String(n), year: yr})) + '</div>' +
+    rows +
+    '<div class="pp-meta" style="margin:8px 0 0;color:#6b7280">' + esc(t('nmYear', {year: yr, n: nf(yd.people), h: nf(yd.houses.length)})) + ' ' + esc(t('nmNote')) + '</div></div>';
+  new mapboxgl.Popup({offset: 14, maxWidth: '320px', className: 'hp-pop'}).setLngLat(f.geometry.coordinates).setHTML(html).addTo(map);
+}
+$('setNames').checked = nmWanted();
+$('setNames').addEventListener('change', async e => {
+  try { localStorage.setItem(NM_KEY, e.target.checked ? '1' : '0'); } catch (err) {}
+  const ok = await nmSetOn(e.target.checked);
+  if (!ok) e.target.checked = false;
+});
+$('setExp').addEventListener('change', () => {
+  const on = nmWanted();
+  $('setNames').checked = on;
+  if (on || nmSt.on) nmSetOn(on);
+});
+
 function tlRecLines(g){
   return g.r.map(r => '<div class="tl-rec">' + esc(r[0].slice(0, 4)) + ' · ' + esc(r[1]) + (r[2] ? ' <span class="tl-occ">(' + esc(r[2]) + ')</span>' : '') + '</div>').join('');
 }
@@ -3187,6 +3277,7 @@ map.on('load', async () => {
   tlBuildRows();
   if (tsWanted()) await tsSetOn(true);
   if (hpWanted()) await hpSetOn(true);
+  if (nmWanted()) await nmSetOn(true);
 });
 
 function popupHTML(r){
