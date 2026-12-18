@@ -852,7 +852,7 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.19.0</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.19.1</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -866,7 +866,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.19.0';
+const SITE_VERSION = 'v1.19.1';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -3491,13 +3491,17 @@ function tdSetOn(on){
 function tdRender(){
   const box = $('tdList');
   const q = $('tdInput').value;
-  if (!tdSt.data || tdParse(q).street.length < 3){ box.innerHTML = ''; return; }
+  if (!tdSt.data || tdParse(q).street.length < 3){ box.innerHTML = ''; box._html = ''; return; }
   const res = tdSearch(tdSt.data, tdSt.keys, q, 8);
-  if (!res.length){ box.innerHTML = '<div class="td-none">' + esc(t('tdNone')) + '</div>'; return; }
-  box.innerHTML = res.map((r, i) => '<button class="td-hit" data-td="' + i + '"><b>' + esc(r.today + ' ' + r.hn) + '</b>' +
+  // Typing fires one render per key, and a load can finish after the last
+  // key: an unchanged list keeps its buttons, so a tap in flight still lands.
+  const html = !res.length ? '<div class="td-none">' + esc(t('tdNone')) + '</div>' : res.map((r, i) => '<button class="td-hit" data-td="' + i + '"><b>' + esc(r.today + ' ' + r.hn) + '</b>' +
     (r.d ? ' <span class="td-d">' + esc(r.d) + '</span>' : '') +
     (r.printed ? '<span class="td-was">' + esc(t('tdPrinted', {name: r.printed})) + '</span>' : '') + '</button>').join('');
   box._res = res;
+  if (box._html === html) return;
+  box._html = html;
+  box.innerHTML = html;
 }
 $('tdInput').addEventListener('input', async () => {
   try { await tdLoad(); } catch (e) { $('tdList').innerHTML = '<div class="td-none">' + esc(t('tdFail')) + '</div>'; return; }
@@ -3513,7 +3517,7 @@ $('tdList').addEventListener('click', e => {
   const res = $('tdList')._res;
   if (!b || !res) return;
   const r = res[+b.getAttribute('data-td')];
-  $('tdList').innerHTML = '';
+  $('tdList').innerHTML = ''; $('tdList')._html = '';
   map.flyTo({center: [r.lo, r.la], zoom: 17, duration: 1100});
   map.once('moveend', () => openHouseStory(r.la, r.lo, r.hn));
 });
