@@ -391,6 +391,24 @@ header>*{pointer-events:auto;}
 .ts-dot-now{background:#9f1239;}
 .ts-dot-past{background:#9ca3af;}
 .hp-pop .mapboxgl-popup-content{max-height:50vh;overflow:auto;}
+.hs-sub{margin:2px 0 6px;color:#6b7280;}
+.hs-sw{margin:4px 0 6px;padding:4px 8px;border-radius:6px;background:#fff7ed;color:#9a3412;font-size:12px;font-weight:600;}
+.hs-src{font-weight:400;color:#6b7280;}
+.hs-bars{margin:4px 0 8px;}
+.hs-bar{display:flex;align-items:center;gap:6px;font-size:11px;color:#4b5563;margin:2px 0;}
+.hs-y{width:32px;}
+.hs-track{flex:1;height:8px;background:#f3f4f6;border-radius:4px;overflow:hidden;}
+.hs-fill{display:block;height:100%;background:#1e3a8a;border-radius:4px;}
+.hs-n{width:34px;text-align:right;}
+.hs-yr{border-top:1px solid #e5e7eb;padding:6px 0;font-size:12px;}
+.hs-ren{color:#b45309;margin:2px 0;}
+.hs-absent,.hs-same{color:#6b7280;}
+.hs-d summary{cursor:pointer;color:#1d4ed8;}
+.hs-lab{font-weight:600;margin:6px 0 2px;font-size:12px;}
+.hs-names{line-height:1.45;}
+.hs-more{color:#6b7280;}
+.hs-note{margin:8px 0 6px;color:#6b7280;}
+.hs-open-row{margin:6px 0 2px;}
 .fw-head{display:flex;align-items:center;gap:8px;}
 .fw-title{flex:1;min-width:0;}
 .fw-name{font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -659,6 +677,7 @@ header>*{pointer-events:auto;}
 </details>
 <details class="lyrGroup" data-group="map" open><summary><span class="grpName" data-i18n="grpMap">Map</span><span class="grpOn"></span></summary>
 <div class="setrow"><input type="checkbox" id="setDistricts"><label for="setDistricts"><b data-i18n="setDistrictsT">District borders in the book's year</b><small data-i18n="setDistrictsD">The 1938 book uses Vienna's 21 districts; from 1939 the books use Greater Vienna's 26. The 1939–42 lines are approximate, and the outer districts added in 1938 are not drawn.</small></label></div>
+<div class="setrow" data-stage="exp"><input type="checkbox" id="setStory"><label for="setStory"><b data-i18n="setStoryT">Story of one house</b><small data-i18n="setStoryD">Adds a button to each house: who the books list there from 1938 to 1942, who is new and who is no longer listed, the street’s name each year, and possible links to Sammelwohnungen and the transport lists.</small></label></div>
 </details>
 <div id="expSection" hidden>
 <details class="lyrGroup" data-group="exp" open><summary><span class="grpName" data-i18n="expTitle">Experimental</span><span class="grpOn"></span></summary>
@@ -814,7 +833,7 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.17.0</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.18.0</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -828,7 +847,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.17.0';
+const SITE_VERSION = 'v1.18.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -915,6 +934,27 @@ en: {
   tsKeyNow: "This transport",
   tsKeyPast: "Earlier transports",
   tsAlert: "The transport lists could not be loaded.",
+  setStoryT: "Story of one house",
+  setStoryD: "Adds a button to each house: who the books list there from 1938 to 1942, who is new and who is no longer listed, the street’s name each year, and possible links to Sammelwohnungen and the transport lists.",
+  hsBtn: "Story of this house, 1938–1942",
+  hsSub: "Who the address books list here, book by book",
+  hsListed: "{n} listed",
+  hsWho: "Who is listed",
+  hsNew: "{n} new",
+  hsGone: "{n} no longer listed",
+  hsNewH: "New in this book",
+  hsGoneH: "No longer listed",
+  hsSame: "The same names as the book before",
+  hsAbsent: "Not among this book’s matched addresses.",
+  hsRenamed: "This book prints the street as {name} (before: {was}).",
+  hsSwohn: "Listed among the Sammelwohnungen",
+  hsAwg: "Listed as a shared flat for older Jews",
+  hsTrHead: "On the transport lists (possible matches by address, mostly unreviewed)",
+  hsNote: "People are matched between books by spelling, allowing a letter or two of difference. A name spelled more differently in another year shows as one person leaving and another arriving.",
+  hsCopy: "Copy link to this house",
+  hsCopied: "Link copied",
+  hsNone: "No story for this house yet: its address could not be matched across the books.",
+  hsLoadFail: "The story of this house could not be loaded.",
   setNamesT: "Names printed with “Sara” or “Israel”",
   setNamesD: "People the book lists with Sara or Israel among their first names, for the year shown. From 1939 the regime forced these names on many Jews, but some people simply had them, so a name alone does not show who was Jewish.",
   nmHead: "{n} people listed with “Sara” or “Israel” in the {year} book",
@@ -1149,6 +1189,27 @@ de: {
   tsKeyNow: "Dieser Transport",
   tsKeyPast: "Frühere Transporte",
   tsAlert: "Die Transportlisten konnten nicht geladen werden.",
+  setStoryT: "Geschichte eines Hauses",
+  setStoryD: "Fügt jedem Haus eine Schaltfläche hinzu: wen die Bücher dort von 1938 bis 1942 verzeichnen, wer neu ist und wer nicht mehr verzeichnet ist, den Straßennamen in jedem Jahr und mögliche Verbindungen zu Sammelwohnungen und den Transportlisten.",
+  hsBtn: "Geschichte dieses Hauses, 1938–1942",
+  hsSub: "Wen die Adressbücher hier verzeichnen, Buch für Buch",
+  hsListed: "{n} verzeichnet",
+  hsWho: "Wer verzeichnet ist",
+  hsNew: "{n} neu",
+  hsGone: "{n} nicht mehr verzeichnet",
+  hsNewH: "Neu in diesem Buch",
+  hsGoneH: "Nicht mehr verzeichnet",
+  hsSame: "Dieselben Namen wie im Buch davor",
+  hsAbsent: "Nicht unter den zugeordneten Adressen dieses Buchs.",
+  hsRenamed: "Dieses Buch druckt die Straße als {name} (davor: {was}).",
+  hsSwohn: "Unter den Sammelwohnungen verzeichnet",
+  hsAwg: "Als Alterswohngemeinschaft verzeichnet",
+  hsTrHead: "Auf den Transportlisten (mögliche Treffer nach Adresse, meist ungeprüft)",
+  hsNote: "Personen werden zwischen den Büchern nach der Schreibweise zugeordnet, wobei ein oder zwei Buchstaben abweichen dürfen. Ein stärker abweichend geschriebener Name erscheint als eine Person, die geht, und eine, die kommt.",
+  hsCopy: "Link zu diesem Haus kopieren",
+  hsCopied: "Link kopiert",
+  hsNone: "Für dieses Haus gibt es noch keine Geschichte: seine Adresse ließ sich nicht über die Bücher hinweg zuordnen.",
+  hsLoadFail: "Die Geschichte dieses Hauses konnte nicht geladen werden.",
   setNamesT: "Namen mit „Sara“ oder „Israel“",
   setNamesD: "Personen, die das Buch mit Sara oder Israel unter ihren Vornamen führt, für das gezeigte Jahr. Ab 1939 zwang das Regime vielen Juden diese Namen auf, doch manche hießen einfach so; der Name allein zeigt also nicht, wer jüdisch war.",
   nmHead: "{n} Personen mit „Sara“ oder „Israel“ im Buch {year}",
@@ -3119,6 +3180,213 @@ $('setExp').addEventListener('change', () => {
   if (on || nmSt.on) nmSetOn(on);
 });
 
+// ---- story of one house (experimental) ---------------------------------------
+// layers/houses/<la>_<lo>.json (pipeline/houses/build_house_story.py): per
+// 0.005 degree cell, each house with the people every book lists there,
+// 1938-1942. People are matched between books by spelling (a letter or two
+// may differ), so the card
+// says "no longer listed", never why. Transport and Sammelwohnung links are
+// possible matches by address.
+const HS_KEY = 'lehmann.showStory';
+const HS_CELL = 200;
+const hsSt = {cells: {}, swohn: null, cur: null};
+function hsCellKey(la, lo){ return Math.floor(la * HS_CELL) + '_' + Math.floor(lo * HS_CELL); }
+function hsHnKey(hn){
+  const m = String(hn == null ? '' : hn).match(/^\s*(\d+)\s*([a-zA-Z]?)/);
+  return m ? m[1] + m[2].toLowerCase() : '';
+}
+function hsDist(la1, lo1, la2, lo2){
+  return Math.hypot((la1 - la2) * 111320, (lo1 - lo2) * 111320 * Math.cos(la1 * Math.PI / 180));
+}
+// The cells to read for a point: its own, plus a neighbour when the point
+// lies within about 30 m of that cell's edge (a house sits where it was
+// first listed, which can be a few metres from where it is tapped).
+function hsCellKeys(la, lo){
+  const e = 0.0003, keys = [];
+  for (const a of [la - e, la, la + e]) for (const b of [lo - e, lo, lo + e]){
+    const k = hsCellKey(a, b);
+    if (!keys.includes(k)) keys.push(k);
+  }
+  return keys;
+}
+// The house a tap means: same house number, nearest within 40 m.
+function hsPick(houses, la, lo, hn){
+  const hk = hsHnKey(hn);
+  let best = null, bd = 40;
+  for (const h of houses){
+    if (hk && !h[3].some(y => y && hsHnKey(y[1]) === hk)) continue;
+    const d = hsDist(la, lo, h[0], h[1]);
+    if (d <= bd){ best = h; bd = d; }
+  }
+  return best;
+}
+// One entry per book year: street and number as printed, who is listed,
+// who is new since the last book that listed the house, who is no longer.
+function hsTimeline(h, years){
+  const out = [];
+  let prev = null, prevSt = null;
+  years.forEach((y, i) => {
+    const e = h[3][i];
+    if (!e){ out.push({year: y, absent: true}); return; }
+    const ids = e[2], cur = new Set(ids);
+    const row = {year: y, st: e[0], hn: e[1], ids: ids, n: ids.length, first: prev === null,
+      added: prev ? ids.filter(x => !prev.has(x)) : [], gone: prev ? Array.from(prev).filter(x => !cur.has(x)) : [],
+      renamed: prevSt !== null && e[0] && prevSt && e[0] !== prevSt ? prevSt : null};
+    out.push(row);
+    prev = cur; prevSt = e[0] || prevSt;
+  });
+  return out;
+}
+async function hsLoadCell(k){
+  if (!(k in hsSt.cells)){
+    hsSt.cells[k] = fetch('layers/houses/' + k + '.json').then(r => r.ok ? r.json() : (r.status === 404 ? {houses: []} : null)).catch(() => null);
+  }
+  return hsSt.cells[k];
+}
+async function hsFind(la, lo, hn){
+  const cells = await Promise.all(hsCellKeys(la, lo).map(hsLoadCell));
+  if (cells.some(c => c === null)) throw new Error('load');
+  const years = (cells.find(c => c && c.years) || {}).years || Object.keys(YEARS);
+  const all = [];
+  for (const c of cells) for (const h of c.houses || []) all.push(h);
+  return {house: hsPick(all, la, lo, hn), years};
+}
+function hsWanted(){
+  if (!isExpRow('setStory') || !showExp()) return false;
+  try { return localStorage.getItem(HS_KEY) === '1'; } catch (e) { return false; }
+}
+function hsBtnHTML(la, lo, hn){
+  if (!hsWanted()) return '';
+  return '<div class="pp-actbtns hs-open-row"><button class="pp-abtn hs-open" data-hs-la="' + (+la).toFixed(6) + '" data-hs-lo="' + (+lo).toFixed(6) +
+    '" data-hs-hn="' + esc(hn || '') + '">' + esc(t('hsBtn')) + '</button></div>';
+}
+async function hsSwohnFor(h){
+  if (!hsSt.swohn) hsSt.swohn = fetch('layers/sammelwohnungen.geojson').then(r => r.ok ? r.json() : null).catch(() => null);
+  const gj = await hsSt.swohn;
+  if (!gj) return [];
+  const hks = new Set(h[3].filter(Boolean).map(y => hsHnKey(y[1])));
+  return gj.features.filter(f => {
+    const m = String(f.properties.name || '').match(/(\d+\s*[a-zA-Z]?)\s*$/);
+    const c = f.geometry.coordinates;
+    return m && hks.has(hsHnKey(m[1])) && hsDist(h[0], h[1], c[1], c[0]) <= 60;
+  });
+}
+async function hsTransportsFor(h){
+  try {
+    await transportsReady;
+    const order = tsOrder(TRANSPORTS);
+    for (const tid of order) await tlLoad(tid);
+    const hks = new Set(h[3].filter(Boolean).map(y => hsHnKey(y[1])));
+    const out = [];
+    for (const tid of order){
+      const ix = tlIdx[tid];
+      if (!ix) continue;
+      for (const p of ix.people){
+        const g = tlPinAddress(tid, p, tlEff);
+        if (!g || g.la == null || !hks.has(hsHnKey(g.hn)) || hsDist(h[0], h[1], +g.la, +g.lo) > 30) continue;
+        out.push({t: String(tid), p: p, st: tlStatus(tid, p, tlEff)});
+      }
+    }
+    return out;
+  } catch (e) { return []; }
+}
+function hsNames(h, ids, max){
+  const shown = ids.slice(0, max).map(i => { const n = h[2][i] || ['', '']; return esc(n[0]) + (n[1] ? ', ' + esc(n[1]) : ''); });
+  return '<div class="hs-names">' + shown.join('<br>') + (ids.length > max ? '<br><span class="hs-more">' + esc(t('hpMore', {n: String(ids.length - max)})) + '</span>' : '') + '</div>';
+}
+function hsHTML(h, years, sw, tr){
+  const tl = hsTimeline(h, years);
+  const last = tl.slice().reverse().find(r => !r.absent) || {};
+  const max = Math.max(1, ...tl.map(r => r.n || 0));
+  let html = '<div class="pp hs"><div class="pp-addr"><b>' + esc((last.st || '') + ' ' + (last.hn || '')) + '</b></div>' +
+    '<div class="pp-meta hs-sub">' + esc(t('hsSub')) + '</div>';
+  for (const f of sw){
+    const p = f.properties, note = (p.notes || [])[0] || {};
+    html += '<div class="hs-sw">' + esc(t(p.kind === 'awg' ? 'hsAwg' : 'hsSwohn')) +
+      (note.short ? ' <span class="hs-src">(' + esc(note.short) + ')</span>' : '') + '</div>';
+  }
+  html += '<div class="hs-bars">';
+  for (const r of tl){
+    const w = r.absent ? 0 : Math.max(3, Math.round(100 * r.n / max));
+    html += '<div class="hs-bar"><span class="hs-y">' + esc(r.year) + '</span><span class="hs-track"><span class="hs-fill" style="width:' + w + '%"></span></span>' +
+      '<span class="hs-n">' + (r.absent ? '–' : esc(String(r.n))) + '</span></div>';
+  }
+  html += '</div>';
+  for (const r of tl){
+    html += '<div class="hs-yr" data-hs-year="' + esc(r.year) + '"><div class="hs-yh"><b>' + esc(r.year) + '</b>';
+    if (r.absent){ html += '</div><div class="hs-absent">' + esc(t('hsAbsent', {year: r.year})) + '</div></div>'; continue; }
+    html += ' · ' + esc(t('hsListed', {n: String(r.n)})) + '</div>';
+    if (r.renamed) html += '<div class="hs-ren">' + esc(t('hsRenamed', {name: r.st + ' ' + r.hn, was: r.renamed})) + '</div>';
+    if (r.first){
+      html += '<details class="hs-d"><summary>' + esc(t('hsWho')) + '</summary>' + hsNames(h, r.ids, 60) + '</details>';
+    } else if (r.added.length || r.gone.length){
+      const parts = [];
+      if (r.added.length) parts.push(t('hsNew', {n: String(r.added.length)}));
+      if (r.gone.length) parts.push(t('hsGone', {n: String(r.gone.length)}));
+      html += '<details class="hs-d"><summary>' + esc(parts.join(', ')) + '</summary>' +
+        (r.added.length ? '<div class="hs-lab">' + esc(t('hsNewH')) + '</div>' + hsNames(h, r.added, 40) : '') +
+        (r.gone.length ? '<div class="hs-lab">' + esc(t('hsGoneH')) + '</div>' + hsNames(h, r.gone, 40) : '') + '</details>';
+    } else html += '<div class="hs-same">' + esc(t('hsSame')) + '</div>';
+    html += '</div>';
+  }
+  if (tr.length){
+    html += '<div class="hs-lab hs-trh">' + esc(t('hsTrHead')) + '</div>';
+    for (const x of tr.slice(0, 30)){
+      const trn = TRANSPORTS.transports[x.t] || {};
+      html += '<div class="pp-row"><div class="pp-name">' + esc(x.p.s) + (x.p.g ? ', ' + esc(x.p.g) : '') + '</div>' +
+        '<div class="pp-occ">' + esc(t('hpTr', {transport: LANG === 'de' ? (trn.label_de || trn.label) : trn.label, date: fmtDeportDate(trn.date)})) +
+        ' · ' + esc(tlStatusText(x.st)) + '</div></div>';
+    }
+    if (tr.length > 30) html += '<div class="pp-occ">' + esc(t('hpMore', {n: String(tr.length - 30)})) + '</div>';
+  }
+  html += '<div class="pp-meta hs-note">' + esc(t('hsNote')) + '</div>' +
+    '<div class="pp-actbtns"><button class="pp-abtn hs-copy" data-hs-copy="1">' + esc(t('hsCopy')) + '</button></div></div>';
+  return html;
+}
+function hsLink(h){
+  const hn = (h[3].find(Boolean) || [])[1] || '';
+  return location.origin + location.pathname + '?exp=1&house=' + h[0].toFixed(6) + ',' + h[1].toFixed(6) + ',' + encodeURIComponent(hn) +
+    '#' + CUR_YEAR + '/17.00/' + h[0].toFixed(5) + '/' + h[1].toFixed(5);
+}
+function hsParseLink(search){
+  const m = String(search == null ? location.search : search).match(/[?&]house=(-?[\d.]+),(-?[\d.]+)(?:,([^&]*))?/);
+  if (!m) return null;
+  let hn = '';
+  try { hn = decodeURIComponent(m[3] || ''); } catch (e) { hn = m[3] || ''; }
+  return {la: +m[1], lo: +m[2], hn: hn};
+}
+function hsShow(html, la, lo){
+  if (!isDesktop()){ closeInfoSheet(); showPointSheet(html); return; }
+  document.querySelectorAll('.mapboxgl-popup').forEach(p => p.remove());
+  new mapboxgl.Popup({offset: 14, maxWidth: '340px', className: 'hp-pop hs-pop'}).setLngLat([lo, la]).setHTML(html).addTo(map);
+}
+async function openHouseStory(la, lo, hn){
+  hsShow('<div class="pp"><div class="pp-load"><div class="spin sm"></div></div></div>', la, lo);
+  let found;
+  try { found = await hsFind(la, lo, hn); }
+  catch (e) { hsShow('<div class="pp"><div class="pp-addr">' + esc(t('hsLoadFail')) + '</div></div>', la, lo); return; }
+  if (!found.house){ hsShow('<div class="pp"><div class="pp-addr">' + esc(t('hsNone')) + '</div></div>', la, lo); return; }
+  const h = found.house;
+  hsSt.cur = h;
+  const [sw, tr] = await Promise.all([hsSwohnFor(h), hsTransportsFor(h)]);
+  hsShow(hsHTML(h, found.years, sw, tr), la, lo);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.hs-open');
+  if (b){ e.preventDefault(); openHouseStory(+b.getAttribute('data-hs-la'), +b.getAttribute('data-hs-lo'), b.getAttribute('data-hs-hn') || ''); return; }
+  const c = e.target.closest && e.target.closest('[data-hs-copy]');
+  if (!c || !hsSt.cur) return;
+  const url = hsLink(hsSt.cur);
+  (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject())
+    .then(() => { c.textContent = t('hsCopied'); })
+    .catch(() => prompt(t('copyLinkPrompt'), url));
+});
+$('setStory').checked = hsWanted();
+$('setStory').addEventListener('change', e => {
+  try { localStorage.setItem(HS_KEY, e.target.checked ? '1' : '0'); } catch (err) {}
+});
+$('setExp').addEventListener('change', () => { $('setStory').checked = hsWanted(); });
+
 function tlRecLines(g){
   return g.r.map(r => '<div class="tl-rec">' + esc(r[0].slice(0, 4)) + ' · ' + esc(r[1]) + (r[2] ? ' <span class="tl-occ">(' + esc(r[2]) + ')</span>' : '') + '</div>').join('');
 }
@@ -3278,6 +3546,8 @@ map.on('load', async () => {
   if (tsWanted()) await tsSetOn(true);
   if (hpWanted()) await hpSetOn(true);
   if (nmWanted()) await nmSetOn(true);
+  const hl = hsParseLink();
+  if (hl) openHouseStory(hl.la, hl.lo, hl.hn);
 });
 
 function popupHTML(r){
@@ -3639,7 +3909,7 @@ async function groupPopupHTML(f, highlightId){
   const hidden = recs.length - list.length;
   const r0 = list[0];
   let h = '<div class="pp"><div class="pp-addr"><b>' + esc(r0.st || '') + ' ' + esc(r0.hn || '') +
-          '</b> ' + bezPill(r0) + '</div><div class="pp-list">';
+          '</b> ' + bezPill(r0) + '</div>' + hsBtnHTML(f.geometry.coordinates[1], f.geometry.coordinates[0], r0.hn) + '<div class="pp-list">';
   for (let ri = 0; ri < list.length; ri++) {
     const r = list[ri];
     const hl = (highlightId !== null && r._id === highlightId ? ' hl' : '');

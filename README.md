@@ -165,6 +165,14 @@ Current experiments:
   (`layers/names-sara-israel.json`, built by `pipeline/names/build_sara_israel.py`).
   From 1939 the regime forced these names on many Jews; some people simply had
   them, so the layer shows what the book printed, not who was Jewish.
+- **Story of one house** (v1.18.0): a button on each house opens who the books
+  list there from 1938 to 1942, who is new and who is no longer listed in each
+  book, the street's printed name each year, and possible links to the
+  Sammelwohnungen list and the transport lists. `layers/houses/` holds one file
+  per 0.005° cell, built by `pipeline/houses/build_house_story.py` from records
+  placed at their own address. People are matched between books by spelling
+  (a letter or two may differ). A share link (`?exp=1&house=lat,lon,number`)
+  opens a house's story.
 
 ## Access policy
 
