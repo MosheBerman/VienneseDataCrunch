@@ -701,6 +701,7 @@ header>*{pointer-events:auto;}
 <div class="setrow"><input type="checkbox" id="setRenames"><label for="setRenames"><b data-i18n="setRenamesT">Renamed streets — Nazi-era &rarr; modern</b><small data-i18n="setRenamesD">Streets the Nazis renamed, traced as lines through directory addresses that used the old name.</small></label></div>
 <div class="setrow"><input type="checkbox" id="setBookNames"><label for="setBookNames"><b data-i18n="setBookNamesT">Nazi-era names from the book</b><small data-i18n="setBookNamesD">The Nazi street renames, traced for the current year's book — 1938 shows what the book's streets were renamed to; 1939–41 show the book's Nazi-era names against modern names.</small></label></div>
 <div class="setrow" data-stage="exp"><input type="checkbox" id="setNames"><label for="setNames"><b data-i18n="setNamesT">Names printed with “Sara” or “Israel”</b><small data-i18n="setNamesD">People the book lists with Sara or Israel among their first names, for the year shown. From 1939 the regime forced these names on many Jews, but some people simply had them, so a name alone does not show who was Jewish.</small></label></div>
+<div class="setrow" data-stage="exp"><input type="checkbox" id="setArrests"><label for="setArrests"><b data-i18n="setArrestsT">Arrests in the police daily reports</b><small data-i18n="setArrestsD">People the Vienna criminal police reported arresting, pinned at the address the report gives. A small sample from two reports, 1940 and 1942. The charges are the Nazi-era police’s own claims, and an arrest says nothing about a person’s character. People under 18 and people harmed in the reported cases are left out.</small></label></div>
 </details>
 <details class="lyrGroup" data-group="transports" open><summary><span class="grpName" data-i18n="grpTransports">Transports</span><span class="grpOn"></span></summary>
 <p class="expNote" data-i18n="tlLayerD">Unreviewed: people on the deportation list matched to directory addresses. Solid pins are confirmed links; hollow pins are a single possible address, not yet reviewed.</p>
@@ -870,10 +871,11 @@ header>*{pointer-events:auto;}
 <li data-i18n-html="licItem10">Courtyard view, Malzgasse 16: Bmartens via <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</li>
 <li data-i18n-html="licItem12">District borders: 1920–1938 outlines from TU Wien, <a href="https://zenodo.org/records/5428983" target="_blank" rel="noopener">City boundary and urban district boundaries, Vienna, 1920</a> (Kral, Sönmez, Reimer), and today's districts 14 and 22 from <a href="https://www.data.wien.gv.at" target="_blank" rel="noopener">Stadt Wien &ndash; data.wien.gv.at</a>, both <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; simplified and, for 1939&ndash;42, recombined.</li>
 <li data-i18n-html="licItem13">Sammelwohnungen: memorial entries in the <a href="https://www.geschichtewiki.wien.gv.at" target="_blank" rel="noopener">Wien Geschichte Wiki</a> (Stadt Wien; entry data as Open Government Data, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) and addresses cited from Michaela Raggam-Blesch, <a href="https://www.doew.at/cms/download/6cpms/jb2018_raggam-blesch.pdf" target="_blank" rel="noopener">&bdquo;Sammelwohnungen&ldquo; f&uuml;r J&uuml;dinnen und Juden als Zwischenstation vor der Deportation, Wien 1938&ndash;1942</a>, D&Ouml;W Jahrbuch 2018. Pins placed from this map's directory addresses.</li>
+<li data-i18n-html="licItem14">Arrests: transcribed from the daily reports of the Kriminalpolizeileitstelle Wien (Österreichisches Staatsarchiv, Archiv der Republik), from copies at the Yad Vashem Archives, M.69. No images are reproduced. Pins placed from this map's directory addresses.</li>
 <li data-i18n-html="licItem11">Visitor statistics: <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> (no cookies).</li>
 </ul>
 <h3 data-i18n="siteVersion">Site version</h3>
-<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.21.1</code></p>
+<p data-i18n-html="sourceLine">Source: <a href="https://github.com/MosheBerman/VienneseDataCrunch" target="_blank" rel="noopener">github.com/MosheBerman/VienneseDataCrunch</a> @ <code>v1.22.0</code></p>
 <h3 data-i18n="codeLibs">Code libraries</h3>
 <p><a href="https://github.com/mapbox/mapbox-gl-js" target="_blank" rel="noopener">Mapbox GL JS</a> v3.30.0 — BSD 3-Clause.</p>
 <h3 data-i18n="creditTitle">Credit</h3>
@@ -887,7 +889,7 @@ header>*{pointer-events:auto;}
 // LANG drives every user-facing string via t(). Static markup carries
 // data-i18n (text), data-i18n-html (rich text), data-i18n-ph (placeholder) or
 // Release version (bumped with each tagged semver release).
-const SITE_VERSION = 'v1.21.1';
+const SITE_VERSION = 'v1.22.0';
 // data-i18n-aria (aria-label); applyI18n() walks them on every switch.
 // Record content (names, streets, occupations from the book) is never
 // translated. Persisted in localStorage; defaults to the browser language.
@@ -1022,6 +1024,15 @@ en: {
   hsLoadFail: "The story of this house could not be loaded.",
   setNamesT: "Names printed with “Sara” or “Israel”",
   setNamesD: "People the book lists with Sara or Israel among their first names, for the year shown. From 1939 the regime forced these names on many Jews, but some people simply had them, so a name alone does not show who was Jewish.",
+  setArrestsT: "Arrests in the police daily reports",
+  setArrestsD: "People the Vienna criminal police reported arresting, pinned at the address the report gives. A small sample from two reports, 1940 and 1942. The charges are the Nazi-era police’s own claims, and an arrest says nothing about a person’s character. People under 18 and people harmed in the reported cases are left out.",
+  arArrested: "Arrested {date}",
+  arReported: "Arrest reported {date}",
+  arBorn: "born {date}",
+  arCharge: "The police’s charge:",
+  arClaim: "This is the Nazi-era police’s own account, not an established fact. An arrest says nothing about the person’s character.",
+  arStreet: "Pin placed on the street; the books list no entry for this house number.",
+  licItem14: "Arrests: transcribed from the daily reports of the Kriminalpolizeileitstelle Wien (Österreichisches Staatsarchiv, Archiv der Republik), from copies at the Yad Vashem Archives, M.69. No images are reproduced. Pins placed from this map's directory addresses.",
   nmHead: "{n} people listed with “Sara” or “Israel” in the {year} book",
   nmOne: "1 person listed with “Sara” or “Israel” in the {year} book",
   nmYear: "In the {year} book: {n} people at {h} addresses.",
@@ -1302,6 +1313,15 @@ de: {
   hsLoadFail: "Die Geschichte dieses Hauses konnte nicht geladen werden.",
   setNamesT: "Namen mit „Sara“ oder „Israel“",
   setNamesD: "Personen, die das Buch mit Sara oder Israel unter ihren Vornamen führt, für das gezeigte Jahr. Ab 1939 zwang das Regime vielen Juden diese Namen auf, doch manche hießen einfach so; der Name allein zeigt also nicht, wer jüdisch war.",
+  setArrestsT: "Festnahmen in den Polizei-Tagesberichten",
+  setArrestsD: "Personen, deren Festnahme die Wiener Kriminalpolizei meldete, an der Adresse aus dem Bericht. Eine kleine Stichprobe aus zwei Berichten, 1940 und 1942. Die Vorwürfe sind die Angaben der NS-Polizei selbst, und eine Festnahme sagt nichts über den Charakter eines Menschen. Personen unter 18 und Geschädigte der gemeldeten Fälle sind nicht aufgenommen.",
+  arArrested: "Festgenommen am {date}",
+  arReported: "Festnahme gemeldet am {date}",
+  arBorn: "geb. {date}",
+  arCharge: "Vorwurf der Polizei:",
+  arClaim: "Das ist die Darstellung der NS-Polizei, keine gesicherte Tatsache. Eine Festnahme sagt nichts über den Charakter eines Menschen.",
+  arStreet: "Stecknadel auf der Straße gesetzt; die Bücher führen diese Hausnummer nicht.",
+  licItem14: "Festnahmen: abgeschrieben aus den Tagesberichten der Kriminalpolizeileitstelle Wien (Österreichisches Staatsarchiv, Archiv der Republik), nach Kopien im Yad Vashem Archiv, M.69. Es werden keine Bilder wiedergegeben. Stecknadeln nach den Adressen dieser Karte gesetzt.",
   nmHead: "{n} Personen mit „Sara“ oder „Israel“ im Buch {year}",
   nmOne: "1 Person mit „Sara“ oder „Israel“ im Buch {year}",
   nmYear: "Im Buch {year}: {n} Personen an {h} Adressen.",
@@ -2191,7 +2211,7 @@ map.on('load', async () => {
       openOverlayPopup('sites', best, e.lngLat); return;
     }
     // Rename point clusters: tapping one zooms to expansion, like places.
-    for (const id of ['renames', 'booknames', 'swohn']){
+    for (const id of ['renames', 'booknames', 'swohn', 'arrests']){
       const rst = overlayState[id];
       if (!rst || !rst.ready) continue;
       if (!map.getLayer('ovl-' + id + '-cluster')) continue;
@@ -2554,6 +2574,8 @@ const OVERLAYS = {
   sites:     {box: 'setSites',     key: 'lehmann.showSites',     file: 'layers/historic-sites.geojson',  color: '#111827', r: 7, def: true},
   // Sammelwohnungen: houses with forced shared flats; own clusters, white rim.
   swohn:     {box: 'setSwohn',     key: 'lehmann.showSwohn',     file: 'layers/sammelwohnungen.geojson', color: '#9a3412', r: 6, cluster: true, rim: '#ffffff'},
+  // Arrests from the criminal police's daily reports (experimental); own clusters.
+  arrests:   {box: 'setArrests',   key: 'lehmann.showArrests',   file: 'layers/arrests.geojson',         color: '#334155', r: 6, cluster: true, rim: '#ffffff'},
 };
 const overlayState = {};
 function overlayOn(id){
@@ -2890,6 +2912,8 @@ function overlayPopupHTML(id, f){
       '<div class="pp-meta">' + esc(t('bookNameMeta', {year: p.year, n: p.n, new: p.new})) + '</div></div>';
   } else if (id === 'swohn'){
     h = swohnPopupHTML(p);
+  } else if (id === 'arrests'){
+    h = arrestPopupHTML(p);
   } else {
     const desc = (LANG === 'de' && p.desc_de) ? p.desc_de : p.desc;
     h = '<div class="pp"><div class="pp-name">' + esc(p.name) + '</div>' +
@@ -2916,6 +2940,22 @@ function swohnPopupHTML(p){
     '<ul class="pp-swnotes">' + items + '</ul>' +
     (p.pos === 'interpolated' ? '<div class="pp-meta">' + esc(t('swPosApprox')) + '</div>' : '') +
     '<details class="pp-swcite"><summary>' + esc(t('swSourcesH')) + '</summary>' + cites + '</details></div>';
+}
+// Arrest popup: who, when and where as the report gives them, the police's
+// charge marked as their claim, and the report it comes from.
+function arrestPopupHTML(p){
+  const de = LANG === 'de';
+  const when = p.date ? t('arArrested', {date: fmtDeportDate(p.date)}) : t('arReported', {date: fmtDeportDate(p.rep)});
+  const who = [p.born ? t('arBorn', {date: p.born}) : '', p.occ || ''].filter(Boolean).join(' · ');
+  const book = de ? p.book_de : p.book_en;
+  return '<div class="pp"><div class="pp-name">' + esc(p.name) + '</div>' +
+    '<div class="pp-addr">' + esc(p.addr) + '</div>' +
+    '<div class="pp-meta"><b>' + esc(when) + '</b>' + (who ? '<br>' + esc(who) : '') + '</div>' +
+    '<div class="pp-meta">' + esc(t('arCharge')) + ' ' + esc(de ? p.charge_de : p.charge_en) + '</div>' +
+    '<div class="pp-meta pp-arclaim">' + esc(t('arClaim')) + '</div>' +
+    (book ? '<div class="pp-meta">' + esc(book) + '</div>' : '') +
+    (p.pos === 'street' ? '<div class="pp-meta">' + esc(t('arStreet')) + '</div>' : '') +
+    '<details class="pp-swcite"><summary>' + esc(t('swSourcesH')) + '</summary><div>' + esc(de ? p.src_de : p.src) + '</div></details></div>';
 }
 function openOverlayPopup(id, f, lngLat){
   // Mobile gets the bottom sheet, like address popups; desktop gets the popover.

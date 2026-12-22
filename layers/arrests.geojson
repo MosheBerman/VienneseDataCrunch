@@ -1,0 +1,109 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.3267,
+     48.1799
+    ]
+   },
+   "properties": {
+    "name": "Eduard Schiefer",
+    "born": "26.7.1922",
+    "occ": "Hilfsarbeiter",
+    "addr": "XIII., Tivoligasse 19",
+    "date": "1940-08-12",
+    "rep": "1940-08-14",
+    "year": "1940",
+    "charge_en": "Breaking into a changing cubicle at the Dianabad and stealing two soldiers' purses.",
+    "charge_de": "Aufbrechen einer Badekabine im Dianabad und Diebstahl der Geldbörsen zweier Soldaten.",
+    "pos": "directory",
+    "src": "Kriminalpolizeileitstelle Wien, Mitteilungen über wichtige kriminalpolizeiliche Ereignisse, 14 August 1940. Original: Österreichisches Staatsarchiv, Archiv der Republik; copy: Yad Vashem Archives, M.69.",
+    "src_de": "Kriminalpolizeileitstelle Wien, Mitteilungen über wichtige kriminalpolizeiliche Ereignisse, 14. August 1940. Original: Österreichisches Staatsarchiv, Archiv der Republik; Kopie: Yad Vashem Archiv, M.69.",
+    "book_en": "",
+    "book_de": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.4016,
+     48.2268
+    ]
+   },
+   "properties": {
+    "name": "Karl Klobucznik",
+    "born": "2.6.1922",
+    "occ": "berufslos",
+    "addr": "II., Admiral-Scheer-Straße 162",
+    "date": "1940-08-12",
+    "rep": "1940-08-14",
+    "year": "1940",
+    "charge_en": "Stealing a car parked outside the district party office in Daffingergasse.",
+    "charge_de": "Diebstahl eines Kraftfahrzeugs vor dem Kreisleitungsgebäude in der Daffingergasse.",
+    "pos": "directory",
+    "src": "Kriminalpolizeileitstelle Wien, Mitteilungen über wichtige kriminalpolizeiliche Ereignisse, 14 August 1940. Original: Österreichisches Staatsarchiv, Archiv der Republik; copy: Yad Vashem Archives, M.69.",
+    "src_de": "Kriminalpolizeileitstelle Wien, Mitteilungen über wichtige kriminalpolizeiliche Ereignisse, 14. August 1940. Original: Österreichisches Staatsarchiv, Archiv der Republik; Kopie: Yad Vashem Archiv, M.69.",
+    "book_en": "",
+    "book_de": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.3627,
+     48.2173
+    ]
+   },
+   "properties": {
+    "name": "Adele Fussi",
+    "born": "29.2.1892",
+    "occ": "",
+    "addr": "IX., Türkenstraße 8",
+    "date": "1940-08-12",
+    "rep": "1940-08-14",
+    "year": "1940",
+    "charge_en": "Suspected of hiding stolen food parcels and of black-market trading in coffee.",
+    "charge_de": "Verdacht der Hehlerei mit gestohlenen Lebensmittelpaketen und des Schleichhandels mit Bohnenkaffee.",
+    "pos": "directory",
+    "src": "Kriminalpolizeileitstelle Wien, Mitteilungen über wichtige kriminalpolizeiliche Ereignisse, 14 August 1940. Original: Österreichisches Staatsarchiv, Archiv der Republik; copy: Yad Vashem Archives, M.69.",
+    "src_de": "Kriminalpolizeileitstelle Wien, Mitteilungen über wichtige kriminalpolizeiliche Ereignisse, 14. August 1940. Original: Österreichisches Staatsarchiv, Archiv der Republik; Kopie: Yad Vashem Archiv, M.69.",
+    "book_en": "The 1940 book lists Ferdinand Fussi at this house.",
+    "book_de": "Das Buch von 1940 verzeichnet Ferdinand Fussi in diesem Haus."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     16.278,
+     48.169
+    ]
+   },
+   "properties": {
+    "name": "Rudolf Kollmer",
+    "born": "17.6.1907",
+    "occ": "Hilfsheizer",
+    "addr": "XIII., Hermesstraße 143",
+    "date": "",
+    "rep": "1942-10-07",
+    "year": "1942",
+    "charge_en": "Accused of activity “hostile to the state” and handed over to the Gestapo in Vienna.",
+    "charge_de": "Der „staatsfeindlichen Betätigung“ beschuldigt und der Staatspolizeileitstelle Wien überstellt.",
+    "pos": "street",
+    "src": "Kriminalpolizeileitstelle Wien, Mitteilungen über wichtige kriminalpolizeiliche Ereignisse, 7 October 1942. Original: Österreichisches Staatsarchiv, Archiv der Republik; copy: Yad Vashem Archives, M.69.",
+    "src_de": "Kriminalpolizeileitstelle Wien, Mitteilungen über wichtige kriminalpolizeiliche Ereignisse, 7. Oktober 1942. Original: Österreichisches Staatsarchiv, Archiv der Republik; Kopie: Yad Vashem Archiv, M.69.",
+    "book_en": "",
+    "book_de": ""
+   }
+  }
+ ]
+}

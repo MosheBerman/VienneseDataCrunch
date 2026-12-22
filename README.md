@@ -118,6 +118,12 @@ Beyond the scans, the site is built on these public sources:
   [DÖW Jahrbuch 2018](https://www.doew.at/cms/download/6cpms/jb2018_raggam-blesch.pdf),
   pp. 81–100. Pins are placed from this map's own directory addresses; see
   `pipeline/sammelwohnungen/`. The list is far from complete.
+- **Arrests (experimental)** — people the Vienna criminal police reported
+  arresting, transcribed from the daily reports of the Kriminalpolizeileitstelle
+  Wien (Österreichisches Staatsarchiv, Archiv der Republik), read from copies at
+  the Yad Vashem Archives, M.69. A small sample from two reports (14 Aug 1940,
+  7 Oct 1942). The charges are the Nazi-era police's own claims. People under 18
+  and people harmed in the reported cases are left out. No scans are in the repo.
 - **Landmark images** — via [Wikimedia Commons](https://commons.wikimedia.org):
   Aspangbahnhof c. 1905 (public domain); Hotel Métropole c. 1873, via the
   Rijksmuseum ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)).
