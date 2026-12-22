@@ -32,7 +32,7 @@ describe('transport research layers', () => {
     if (transports.length) cy.get('#tlReviewBtn').scrollIntoView().should('be.visible');
   });
 
-  it('includes Transport 6 to Łódź, without the people struck from its list', () => {
+  it('includes Transports 6 and 7 to Łódź, without the people struck from their lists', () => {
     openSettings();
     cy.get('#tlRows').should('contain', 'Łódź');
     cy.request('transports/transport-06-lodz-1941-10-15/people.json').then((res) => {
@@ -40,6 +40,12 @@ describe('transport research layers', () => {
       const names = res.body.people.map((p) => p.s);
       expect(names).to.include('ANDACHT');
       expect(names).not.to.include('FLASCHNER');
+    });
+    cy.request('transports/transport-07-lodz-1941-10-19/people.json').then((res) => {
+      expect(res.body.people).to.have.length(999);
+      const names = res.body.people.map((p) => p.s);
+      expect(names).to.include('PLATZEK');
+      expect(names).not.to.include('SCHWARZKOPF');
     });
   });
 
