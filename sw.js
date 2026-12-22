@@ -1,10 +1,10 @@
-const CACHE='lehmann1938-20261222160000';
+const CACHE='lehmann1938-20261222170000';
 const SHELL=['./','./index.html'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));
 });
 self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.indexOf('lehmann1938-')===0&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.indexOf('lehmann1938-20261222170000')===0&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
 });
 // Shell and the transport research files (reviewed links change often) are network-first.
 const isShell=u=>u.pathname.endsWith('/')||u.pathname.endsWith('/index.html')||u.pathname.indexOf('/transports/')>=0;

@@ -25,8 +25,13 @@ describe('Deportations over time', () => {
       expect(+max).to.be.at.least(1);
       cy.get('#tsRange').invoke('val', max).trigger('input');
       cy.get('#timeBar .ts-name').should('not.contain', 'Transport 1:');
-      // The last step is the newest list, Transport 6 to Łódź (Oct 1941).
-      cy.get('#timeBar .ts-name').should('contain', 'Transport 6').and('contain', 'Łódź');
+      // The last step is the newest list in transports/links.json.
+      cy.request('transports/links.json').then(res => {
+        const all = res.body.transports;
+        const last = Object.keys(all).filter(k => all[k].people)
+          .sort((a, b) => String(all[a].date).localeCompare(String(all[b].date)) || (+a) - (+b)).pop();
+        cy.get('#timeBar .ts-name').should('contain', all[last].label).and('contain', all[last].to);
+      });
     });
     cy.get('#tsClose').click();
     cy.get('#timeBar').should('not.be.visible');
