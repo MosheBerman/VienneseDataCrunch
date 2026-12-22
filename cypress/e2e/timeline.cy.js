@@ -25,6 +25,8 @@ describe('Deportations over time', () => {
       expect(+max).to.be.at.least(1);
       cy.get('#tsRange').invoke('val', max).trigger('input');
       cy.get('#timeBar .ts-name').should('not.contain', 'Transport 1:');
+      // The last step is the newest list, Transport 6 to Łódź (Oct 1941).
+      cy.get('#timeBar .ts-name').should('contain', 'Transport 6').and('contain', 'Łódź');
     });
     cy.get('#tsClose').click();
     cy.get('#timeBar').should('not.be.visible');

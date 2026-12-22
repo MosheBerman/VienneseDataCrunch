@@ -55,6 +55,16 @@
       "arolsen_ref": "12114005",
       "citation": "Transport 5: Deportation from Vienna to Opatów, 1941/03/12, 1.2.1.1/<doc>/ ITS Digital Archive, Arolsen Archives (originals: Austrian State Archive)",
       "people": "transports/transport-05-opatow-1941-03-12/people.json"
+    },
+    "6": {
+      "label": "Transport 6",
+      "label_de": "Transport 6",
+      "from": "Vienna",
+      "from_de": "Wien",
+      "to": "Łódź",
+      "date": "1941-10-15",
+      "citation": "Transport 6: Deportation from Vienna to Lodz, 1941/10/15, 1.2.1.1/<doc>/ ITS Digital Archive, Arolsen Archives (originals: Austrian State Archive)",
+      "people": "transports/transport-06-lodz-1941-10-15/people.json"
     }
   },
   "links": {

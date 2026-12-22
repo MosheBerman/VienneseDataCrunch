@@ -32,6 +32,17 @@ describe('transport research layers', () => {
     if (transports.length) cy.get('#tlReviewBtn').scrollIntoView().should('be.visible');
   });
 
+  it('includes Transport 6 to Łódź, without the people struck from its list', () => {
+    openSettings();
+    cy.get('#tlRows').should('contain', 'Łódź');
+    cy.request('transports/transport-06-lodz-1941-10-15/people.json').then((res) => {
+      expect(res.body.people).to.have.length(1000);
+      const names = res.body.people.map((p) => p.s);
+      expect(names).to.include('ANDACHT');
+      expect(names).not.to.include('FLASCHNER');
+    });
+  });
+
   it('turning a transport on adds its pins layer, off hides it', function () {
     if (!transports.length) this.skip();
     const t = transports[0];

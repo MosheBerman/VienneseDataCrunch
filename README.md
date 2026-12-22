@@ -23,7 +23,8 @@ and each record popup shows the scanned row it came from.
 - **Overlays** — Nazi-era street renames traced as lines, and historical sites
   (Sammellager, Aspangbahnhof, Gestapo HQ), and Sammelwohnungen (forced shared flats)
 - **Deportation links** — records matched to a transcribed transport list show
-  the transport (so far Transport 1, Vienna–Opole, 15 February 1941)
+  the transport (so far Transports 1 to 6, February to October 1941; the
+  newest is Transport 6, Vienna–Łódź, 15 October 1941)
 - **Bilingual UI** — English / Deutsch
 - **Person check** — a Cloudflare Turnstile check under the book on the
   loading screen; the map opens once the data has loaded and the check has

@@ -12,6 +12,11 @@ person found at the same flat in 1938 and 1939 has one address with two
 records. The tier is recomputed from the number of addresses:
 one -> "one", more -> "several", none -> "none".
 
+Rows the list itself strikes through (a flags note that starts
+"scan_note:struck through on the list") are left out: those people were
+taken off the list and replaced, so the map must not show them as
+deported. They stay in the transcription CSV.
+
 Nothing here confirms a link. Confirmed links live in transports/links.json
 and are written by the review mode on the map.
 
@@ -32,6 +37,7 @@ import sys
 YEAR_DIRS = {'1938': 'data', '1939': 'data39', '1940': 'data40', '1941': 'data41', '1942': 'data42'}
 CAND_RE = re.compile(r'(?:^|\|)\s*(\d{4}):(\d+)\s')
 MAX_ADDRESSES = 40  # very common names (e.g. 135 Josef Bergers) are capped
+STRUCK_RE = re.compile(r'(?:^|;)\s*scan_note:struck through on the list')
 M_RANK = {'exact': 0, 'registry': 1, 'fuzzy_number': 2, 'fuzzy_street': 3}
 
 
@@ -106,6 +112,8 @@ def build(rows, records, transport, page_docs=None, links=None):
         n_raw = (row.get('list_no') or '').strip()
         m = re.match(r'^(\d+)([a-z]?)$', n_raw)
         if not m:
+            continue
+        if STRUCK_RE.search(row.get('flags') or ''):
             continue
         keys = parse_keys(row.get('candidates'))
         if not m.group(2):
