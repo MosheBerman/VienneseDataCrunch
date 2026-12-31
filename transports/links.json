@@ -75,6 +75,16 @@
       "date": "1941-10-19",
       "citation": "Transport 7: Deportation from Vienna to Lodz, 1941/10/19, 1.2.1.1/<doc>/ ITS Digital Archive, Arolsen Archives (originals: Austrian State Archive)",
       "people": "transports/transport-07-lodz-1941-10-19/people.json"
+    },
+    "8": {
+      "label": "Transport 8",
+      "label_de": "Transport 8",
+      "from": "Vienna",
+      "from_de": "Wien",
+      "to": "Łódź",
+      "date": "1941-10-23",
+      "citation": "Transport 8: Deportation from Vienna to Lodz, 1941/10/23, 1.2.1.1/<doc>/ ITS Digital Archive, Arolsen Archives (originals: Austrian State Archive)",
+      "people": "transports/transport-08-lodz-1941-10-23/people.json"
     }
   },
   "links": {

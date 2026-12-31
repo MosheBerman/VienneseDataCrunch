@@ -1,4 +1,4 @@
-// Transports 6 and 7 (Vienna to Łódź, Oct 1941): each people file holds
+// Transports 6, 7 and 8 (Vienna to Łódź, Oct 1941): each people file holds
 // the people on the final list. People struck through on a list were
 // taken off it and must not show anywhere as deported.
 const test = require('node:test');
@@ -48,6 +48,9 @@ const CASES = [
   {t: '7', date: '1941-10-19', rows: 1005, struck: 6, total: 999, tiers: {one: 189, several: 308, none: 502},
     swapped: {'282b': 'WEISS', '533b': 'WEISS', '540b': 'SPITZ', '547b': 'PLATZEK', '710b': 'WEISS'},
     gone: ['13', '282', '533', '540', '547', '710']},
+  {t: '8', date: '1941-10-23', rows: 1006, struck: 6, total: 1000, tiers: {one: 231, several: 305, none: 464},
+    swapped: {'13b': 'NUHSBAUM', '290b': 'LAMBERG', '528b': 'NUHSBAUM', '567b': 'TAUSIK', '684b': 'KURZ', '768b': 'SCHARF'},
+    gone: ['13', '290', '528', '567', '684', '768'], faint: 70},
 ];
 
 for (const C of CASES) {
@@ -89,6 +92,10 @@ for (const C of CASES) {
     for (const n of C.gone) assert.ok(!by[n], n + ' is gone');
   });
 
+  if (C.faint) test('Transport ' + C.t + ': the faint-copy flags are kept', () => {
+    assert.equal(people.people.filter(p => /faint carbon copy/.test(p.f || '')).length, C.faint);
+  });
+
   test('Transport ' + C.t + ': every address has coordinates', () => {
     for (const p of people.people) for (const a of p.a)
       assert.ok(typeof a.la === 'number' && typeof a.lo === 'number', numOf(p) + ' ' + a.st);
@@ -99,6 +106,6 @@ test('transports sort by date and each gets its own colour', () => {
   const c = {LINKS: links};
   vm.runInNewContext(html.match(/const TL_COLORS = [^\n]+/)[0] + '\n' +
     ['tsOrder', 'tlColor'].map(fnSource).join('\n') + '\nthis.order = tsOrder(LINKS); this.colors = this.order.map(tlColor);', c);
-  assert.deepEqual(Array.from(c.order), ['1', '2', '3', '4', '5', '6', '7']);
+  assert.deepEqual(Array.from(c.order), ['1', '2', '3', '4', '5', '6', '7', '8']);
   assert.equal(new Set(c.colors).size, c.order.length, 'a different colour for each transport');
 });
